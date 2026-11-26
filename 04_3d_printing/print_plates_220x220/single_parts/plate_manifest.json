@@ -1,0 +1,416 @@
+[
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P13",
+  "orientation": "plate down",
+  "bounds": [
+   [
+    29.0,
+    64.0,
+    0.0
+   ],
+   [
+    72.0,
+    94.0,
+    55.3
+   ]
+  ],
+  "volume": 13513.16,
+  "extents": [
+   43.0,
+   30.0,
+   55.3
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P10",
+  "orientation": "open side down (cavity open to the bed)",
+  "bounds": [
+   [
+    87.0,
+    64.0,
+    0.0
+   ],
+   [
+    121.0,
+    92.0,
+    12.0
+   ]
+  ],
+  "volume": 5842.33,
+  "extents": [
+   34.0,
+   28.0,
+   12.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P06",
+  "orientation": "flat",
+  "bounds": [
+   [
+    136.0,
+    64.0,
+    0.0
+   ],
+   [
+    156.0,
+    84.0,
+    5.0
+   ]
+  ],
+  "volume": 1839.45,
+  "extents": [
+   20.0,
+   20.0,
+   5.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P06",
+  "orientation": "flat",
+  "bounds": [
+   [
+    171.0,
+    64.0,
+    0.0
+   ],
+   [
+    191.0,
+    84.0,
+    5.0
+   ]
+  ],
+  "volume": 1839.45,
+  "extents": [
+   20.0,
+   20.0,
+   5.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P14",
+  "orientation": "bridge down (arms up)",
+  "bounds": [
+   [
+    29.0,
+    109.0,
+    0.0
+   ],
+   [
+    121.0,
+    121.0,
+    53.0
+   ]
+  ],
+  "volume": 6893.25,
+  "extents": [
+   92.0,
+   12.0,
+   53.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P12",
+  "orientation": "cap down",
+  "bounds": [
+   [
+    136.0,
+    109.0,
+    0.0
+   ],
+   [
+    154.0,
+    127.0,
+    5.0
+   ]
+  ],
+  "volume": 836.41,
+  "extents": [
+   18.0,
+   18.0,
+   5.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P11",
+  "orientation": "L on its side (L profile on the bed)",
+  "bounds": [
+   [
+    169.0,
+    109.0,
+    0.0
+   ],
+   [
+    189.0,
+    119.0,
+    15.0
+   ]
+  ],
+  "volume": 1215.0,
+  "extents": [
+   20.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P07",
+  "orientation": "insert hole up",
+  "bounds": [
+   [
+    29.0,
+    142.0,
+    0.0
+   ],
+   [
+    45.0,
+    156.0,
+    20.0
+   ]
+  ],
+  "volume": 4369.48,
+  "extents": [
+   16.0,
+   14.0,
+   20.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P07",
+  "orientation": "insert hole up",
+  "bounds": [
+   [
+    60.0,
+    142.0,
+    0.0
+   ],
+   [
+    76.0,
+    156.0,
+    20.0
+   ]
+  ],
+  "volume": 4369.48,
+  "extents": [
+   16.0,
+   14.0,
+   20.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P07",
+  "orientation": "insert hole up",
+  "bounds": [
+   [
+    91.0,
+    142.0,
+    0.0
+   ],
+   [
+    107.0,
+    156.0,
+    20.0
+   ]
+  ],
+  "volume": 4369.48,
+  "extents": [
+   16.0,
+   14.0,
+   20.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P07",
+  "orientation": "insert hole up",
+  "bounds": [
+   [
+    122.0,
+    142.0,
+    0.0
+   ],
+   [
+    138.0,
+    156.0,
+    20.0
+   ]
+  ],
+  "volume": 4369.48,
+  "extents": [
+   16.0,
+   14.0,
+   20.0
+  ]
+ },
+ {
+  "plate": "PLATE_1_PLA_12_parts",
+  "part": "P11",
+  "orientation": "L on its side (L profile on the bed)",
+  "bounds": [
+   [
+    153.0,
+    142.0,
+    0.0
+   ],
+   [
+    173.0,
+    152.0,
+    15.0
+   ]
+  ],
+  "volume": 1215.0,
+  "extents": [
+   20.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P03",
+  "orientation": "flange down",
+  "bounds": [
+   [
+    49.0,
+    75.501,
+    0.0
+   ],
+   [
+    92.0,
+    105.501,
+    67.0
+   ]
+  ],
+  "volume": 36570.63,
+  "extents": [
+   43.0,
+   30.0,
+   67.0
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P08",
+  "orientation": "bridge down (U opening up)",
+  "bounds": [
+   [
+    107.0,
+    75.501,
+    0.0
+   ],
+   [
+    130.0,
+    100.501,
+    26.7
+   ]
+  ],
+  "volume": 7788.07,
+  "extents": [
+   23.0,
+   25.0,
+   26.7
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P09",
+  "orientation": "flat",
+  "bounds": [
+   [
+    145.0,
+    75.501,
+    0.0
+   ],
+   [
+    171.0,
+    97.501,
+    4.0
+   ]
+  ],
+  "volume": 2288.0,
+  "extents": [
+   26.0,
+   22.0,
+   4.0
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P15",
+  "orientation": "flat",
+  "bounds": [
+   [
+    49.0,
+    120.501,
+    0.0
+   ],
+   [
+    72.995,
+    144.499,
+    5.0
+   ]
+  ],
+  "volume": 1963.56,
+  "extents": [
+   23.995,
+   23.997,
+   5.0
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P04",
+  "orientation": "socket face down (as exported)",
+  "bounds": [
+   [
+    87.995,
+    120.501,
+    0.0
+   ],
+   [
+    99.995,
+    132.501,
+    12.0
+   ]
+  ],
+  "volume": 1709.07,
+  "extents": [
+   12.0,
+   12.0,
+   12.0
+  ]
+ },
+ {
+  "plate": "PLATE_2_PLA_6_parts",
+  "part": "P05",
+  "orientation": "socket down, needs TREE support",
+  "bounds": [
+   [
+    114.995,
+    120.501,
+    0.0
+   ],
+   [
+    128.53,
+    134.038,
+    13.451
+   ]
+  ],
+  "volume": 1278.91,
+  "extents": [
+   13.535,
+   13.537,
+   13.451
+  ]
+ }
+]

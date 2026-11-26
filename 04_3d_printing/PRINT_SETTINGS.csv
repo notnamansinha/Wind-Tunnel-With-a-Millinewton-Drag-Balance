@@ -1,0 +1,14 @@
+part,name,qty,status,material,orientation,layer_mm,walls,infill,supports,fit
+P03,Load-cell pedestal (fixed end) - UNIVERSAL,1,MAKE,PLA,flange down,0.2,4,60 %,none,"UNIVERSAL: 13.5 mm U (tape-shim if loose), cell screws + washers through the Ø5.5 cheek slots, cell end flush with the cradle end"
+P04,Model A - cube 12 mm,1,MAKE,PLA,socket face down,0.12,3,20 %,none,slip fit on the Ø2 rod
+P05,Model B - sphere Ø13.541,1,MAKE,PLA,"socket down, tree support",0.12,3,20 %,tree,slip fit on the Ø2 rod
+P06,Probe port collar,2,MAKE,PLA,flat,0.2,3,30 %,none,Ø6.4 bore - check the probe
+P07,Lid screw block,4,MAKE,PLA,insert hole up,0.2,4,40 %,none,press the insert with an iron
+P08,Sting clamp (cell free end) - UNIVERSAL,1,MAKE,PLA,bridge down (U opening up),0.12,4,100 %,none,"Ø2.05 socket: Ø2 sting + CA glue; Ø5.5 slot in the -X cheek only (screws from -X, M4 + standard washer), cell free end flush with the clamp end"
+P09,MPU6050 mount plate,1,MAKE,PLA,flat,0.2,3,30 %,none,plain plate - hot-glue the GY-521 on
+P10,Pressure pod (sealed),2,MAKE,PLA,open side down,0.2,4,100 %,none,"airtight: 4 walls, 100 % infill, glue bead all round"
+P11,Control panel bracket,2,MAKE,PLA,L on its side,0.2,3,30 %,none,CA glue
+P12,Anemometer port plug,1,MAKE,PLA,cap down,0.16,3,30 %,none,Ø11.8 in a Ø12 hole
+P13,Overload-stop frame,1,MAKE,PLA,plate down,0.2,4,60 %,none,M3 heat-set inserts pressed with an iron
+P14,Calibration pulley bracket,1,MAKE,PLA,bridge down,0.2,3,40 %,none,Ø2 press fit for the axle
+P15,Calibration pulley Ø24,1,MAKE,PLA,flat,0.12,3,100 %,none,Ø2.3 bore spins freely on the Ø2 rod
