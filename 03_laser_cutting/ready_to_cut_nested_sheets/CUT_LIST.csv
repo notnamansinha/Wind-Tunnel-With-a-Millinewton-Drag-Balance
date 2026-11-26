@@ -1,0 +1,11 @@
+file,material,parts,pieces,cut_shapes,engrave_shapes,material_needed_mm
+1_MDF_3mm/MDF_00_TEST_COUPON_cut_first.dxf,3 mm MDF,test coupon,1,13,38,offcut 100 x 60
+1_MDF_3mm/MDF_sheet_01_of_08.dxf,3 mm MDF,M02x1 M04x1 M30x1,3,23,15,full A3 sheet
+1_MDF_3mm/MDF_sheet_02_of_08.dxf,3 mm MDF,M01x1 M03x1,2,10,18,full A3 sheet
+1_MDF_3mm/MDF_sheet_03_of_08.dxf,3 mm MDF,M05x2 M19x1 M22x1,4,22,0,full A3 sheet
+1_MDF_3mm/MDF_sheet_04_of_08.dxf,3 mm MDF,M05x1 M06x1 M08x1 M28x1,4,24,7,full A3 sheet
+1_MDF_3mm/MDF_sheet_05_of_08.dxf,3 mm MDF,M04x1 M10x2 M16x1 M21x1 M29x1,6,10,21,full A3 sheet
+1_MDF_3mm/MDF_sheet_06_of_08.dxf,3 mm MDF,M09x4 M11x2 M12x1 M17x1 M20x1,9,15,0,full A3 sheet
+1_MDF_3mm/MDF_sheet_07_of_08.dxf,3 mm MDF,M08x1 M16x1 M17x1 M18x1 M25x1 M30x1,6,29,14,full A3 sheet
+1_MDF_3mm/MDF_sheet_08_of_08.dxf,3 mm MDF,M07x2 M12x3 M20x1 M28x1,7,24,14,full A3 sheet
+2_CLEAR_ACRYLIC_3mm/ACRYLIC_sheet_01_of_01.dxf,3 mm CLEAR acrylic,M13x1 M14x2 M15x1,4,12,18,offcut 340 x 240
