@@ -1,0 +1,28 @@
+ENR206 held heated probe - electrical divider limits only
+* 10 Re-run in ngspice of the old LTspice deck
+*    Draft_Design/Simulation/heated_probe_limits.cir (handoff 30 Oct 2026; LTspice 26.1.1 log saved beside it).
+* Circuit and values unchanged. Translations needed for ngspice only:
+*   .step param RT list ... -> foreach loop with alterparam + reset (ngspice has no .step)
+*   .meas op ... PARAM ...  -> echo of the same quantities after each .op (ngspice .meas has no op mode)
+* The original title line is kept as the first line.
+.param RT=10000
+V12 supply 0 12
+Rlimit supply heat 4700
+Rntc heat 0 {RT}
+Rtop heat adc 47000
+Rbottom adc 0 10000
+Cfilter adc 0 100n
+.control
+option numdgt=10
+foreach rt 100 1000 4700 10000 100000 1e12
+  alterparam RT=$rt
+  reset
+  op
+  let bead_power = v(heat)*v(heat)/$rt
+  echo "RESULT ltheat.RT{$rt}.adc_voltage $&v(adc)"
+  echo "RESULT ltheat.RT{$rt}.bead_power $&bead_power"
+  print v(adc) bead_power
+end
+quit
+.endc
+.end

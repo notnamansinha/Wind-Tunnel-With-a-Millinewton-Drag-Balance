@@ -1,0 +1,623 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * 11 power path: switch-on inrush, fan start surge and fan-node voltage (final parts, r3.1)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.7758e-07
+ctl                                          0
+sw12                                1.7758e-07
+c1x                                          0
+clx                                          0
+sw12b                              2.36773e-14
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.7758e-07
+fan12k                              1.7758e-07
+lcord#branch                       1.03519e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.03518e-08
+vad#branch                        -1.03519e-08
+
+
+No. of Data Rows : 40049
+ipk                 =  3.07650e+01 at=  2.21556e-08
+i2t1m               =  5.83894e-02
+i2t10m              =  6.34506e-02
+i2t2s               =  5.18856e-01
+isurge              =  7.39447e-01 at=  2.00237e-02
+ifanpk              =  1.08012e+01 at=  1.55619e-08
+ifanpk2             =  6.40559e-01 at=  2.00237e-02
+vswmax              =  1.15378e+01 at=  1.99996e+00
+vfanmin             =  1.13434e+01 at=  2.00237e-02
+vprot2              =  1.15463e+01
+vfused2             =  1.18692e+01
+vn22                =  1.19122e+01
+vh12                =  1.19101e+01
+vsw2                =  1.15378e+01
+vfan2               =  1.14981e+01
+ifuse2              =  4.24593e-01
+ifan2               =  3.30315e-01
+t90                 =  3.08564e-04
+RESULT inrush.c1.i_peak_A 30.765
+RESULT inrush.c1.i2t_1ms 0.0583894
+RESULT inrush.c1.i2t_10ms 0.0634506
+RESULT inrush.c1.i2t_2s 0.518856
+RESULT inrush.c1.i_fuse_max_after_20ms 0.739447
+RESULT inrush.c1.i_fan_branch_peak 10.8011
+RESULT inrush.c1.i_fan_branch_max_after_20ms 0.640559
+RESULT inrush.c1.v_sw_max 11.5378
+RESULT inrush.c1.v_fan_min_after_20ms 11.3434
+RESULT inrush.c1.v_jack_2s 11.9122
+RESULT inrush.c1.v_holder_out_2s 11.9101
+RESULT inrush.c1.v_fused_2s 11.8692
+RESULT inrush.c1.v_prot_2s 11.5463
+RESULT inrush.c1.v_diode_2s 0.3229
+RESULT inrush.c1.v_sw_2s 11.5378
+RESULT inrush.c1.v_fan_2s 11.4982
+RESULT inrush.c1.i_fuse_2s 0.424593
+RESULT inrush.c1.i_fan_2s 0.330315
+RESULT inrush.c1.t_sw_to_10v5 0.000308564
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.7758e-07
+ctl                                          0
+sw12                                1.7758e-07
+c1x                                          0
+clx                                          0
+sw12b                              2.36773e-14
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.7758e-07
+fan12k                              1.7758e-07
+lcord#branch                       1.03519e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.03518e-08
+vad#branch                        -1.03519e-08
+
+
+No. of Data Rows : 40046
+ipk                 =  3.07651e+01 at=  2.20636e-08
+i2t1m               =  1.34351e-01
+i2t10m              =  1.40350e-01
+i2t2s               =  5.95817e-01
+isurge              =  7.34724e-01 at=  2.00735e-02
+ifanpk              =  1.08003e+01 at=  1.56453e-08
+ifanpk2             =  6.38772e-01 at=  2.00735e-02
+vswmax              =  1.15377e+01 at=  2.00000e+00
+vfanmin             =  1.13433e+01 at=  2.00235e-02
+vprot2              =  1.15462e+01
+vfused2             =  1.18723e+01
+vn22                =  1.19154e+01
+vh12                =  1.19133e+01
+vsw2                =  1.15377e+01
+vfan2               =  1.14980e+01
+ifuse2              =  4.24927e-01
+ifan2               =  3.30434e-01
+t90                 =  7.62235e-04
+RESULT inrush.c2.i_peak_A 30.7651
+RESULT inrush.c2.i2t_1ms 0.134351
+RESULT inrush.c2.i2t_10ms 0.14035
+RESULT inrush.c2.i2t_2s 0.595817
+RESULT inrush.c2.i_fuse_max_after_20ms 0.734724
+RESULT inrush.c2.i_fan_branch_peak 10.8003
+RESULT inrush.c2.i_fan_branch_max_after_20ms 0.638772
+RESULT inrush.c2.v_sw_max 11.5377
+RESULT inrush.c2.v_fan_min_after_20ms 11.3433
+RESULT inrush.c2.v_jack_2s 11.9154
+RESULT inrush.c2.v_holder_out_2s 11.9133
+RESULT inrush.c2.v_fused_2s 11.8723
+RESULT inrush.c2.v_prot_2s 11.5462
+RESULT inrush.c2.v_diode_2s 0.32614
+RESULT inrush.c2.v_sw_2s 11.5377
+RESULT inrush.c2.v_fan_2s 11.498
+RESULT inrush.c2.i_fuse_2s 0.424927
+RESULT inrush.c2.i_fan_2s 0.330434
+RESULT inrush.c2.t_sw_to_10v5 0.000762235
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.5984e-07
+ctl                                          0
+sw12                                1.5984e-07
+c1x                                          0
+clx                                          0
+sw12b                               1.5984e-07
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.5984e-07
+fan12k                              1.5984e-07
+lcord#branch                       1.22145e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.22145e-08
+vad#branch                        -1.22145e-08
+
+
+No. of Data Rows : 40040
+ipk                 =  3.18675e+01 at=  1.85860e-08
+i2t1m               =  2.60695e-01
+i2t10m              =  2.76973e-01
+i2t2s               =  7.52432e-01
+isurge              =  7.46947e-01 at=  2.00438e-02
+ifanpk              =  7.80773e+00 at=  1.32016e-08
+ifanpk2             =  6.39113e-01 at=  2.00438e-02
+vswmax              =  1.15336e+01 at=  1.99997e+00
+vfanmin             =  1.13393e+01 at=  2.00438e-02
+vprot2              =  1.15423e+01
+vfused2             =  1.18679e+01
+vn22                =  1.19120e+01
+vh12                =  1.19098e+01
+vsw2                =  1.15335e+01
+vfan2               =  1.14939e+01
+ifuse2              =  4.35231e-01
+ifan2               =  3.30396e-01
+t90                 =  1.35454e-03
+RESULT inrush.c3.i_peak_A 31.8675
+RESULT inrush.c3.i2t_1ms 0.260695
+RESULT inrush.c3.i2t_10ms 0.276973
+RESULT inrush.c3.i2t_2s 0.752432
+RESULT inrush.c3.i_fuse_max_after_20ms 0.746947
+RESULT inrush.c3.i_fan_branch_peak 7.80774
+RESULT inrush.c3.i_fan_branch_max_after_20ms 0.639112
+RESULT inrush.c3.v_sw_max 11.5335
+RESULT inrush.c3.v_fan_min_after_20ms 11.3393
+RESULT inrush.c3.v_jack_2s 11.912
+RESULT inrush.c3.v_holder_out_2s 11.9098
+RESULT inrush.c3.v_fused_2s 11.8679
+RESULT inrush.c3.v_prot_2s 11.5423
+RESULT inrush.c3.v_diode_2s 0.32563
+RESULT inrush.c3.v_sw_2s 11.5335
+RESULT inrush.c3.v_fan_2s 11.4939
+RESULT inrush.c3.i_fuse_2s 0.435231
+RESULT inrush.c3.i_fan_2s 0.330396
+RESULT inrush.c3.t_sw_to_10v5 0.00135454
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.5984e-07
+ctl                                          0
+sw12                                1.5984e-07
+c1x                                          0
+clx                                          0
+sw12b                               1.5984e-07
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.5984e-07
+fan12k                              1.5984e-07
+lcord#branch                       1.22147e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.22145e-08
+vad#branch                        -1.22147e-08
+
+
+No. of Data Rows : 40040
+ipk                 =  6.30784e+01 at=  3.90967e-08
+i2t1m               =  5.45277e-01
+i2t10m              =  5.51567e-01
+i2t2s               =  1.02567e+00
+isurge              =  7.45285e-01 at=  2.00234e-02
+ifanpk              =  7.13558e-01 at=  3.23429e-04
+ifanpk2             =  6.38698e-01 at=  2.00234e-02
+vswmax              =  1.15990e+01 at=  1.99996e+00
+vfanmin             =  1.14513e+01 at=  2.00234e-02
+vprot2              =  1.16077e+01
+vfused2             =  1.19336e+01
+vn22                =  1.19777e+01
+vh12                =  1.19755e+01
+vsw2                =  1.15990e+01
+vfan2               =  1.15593e+01
+ifuse2              =  4.34679e-01
+ifan2               =  3.30420e-01
+t90                 =  6.64635e-04
+RESULT inrush.c4.i_peak_A 63.0784
+RESULT inrush.c4.i2t_1ms 0.545277
+RESULT inrush.c4.i2t_10ms 0.551567
+RESULT inrush.c4.i2t_2s 1.02567
+RESULT inrush.c4.i_fuse_max_after_20ms 0.745285
+RESULT inrush.c4.i_fan_branch_peak 0.713558
+RESULT inrush.c4.i_fan_branch_max_after_20ms 0.638698
+RESULT inrush.c4.v_sw_max 11.599
+RESULT inrush.c4.v_fan_min_after_20ms 11.4513
+RESULT inrush.c4.v_jack_2s 11.9777
+RESULT inrush.c4.v_holder_out_2s 11.9755
+RESULT inrush.c4.v_fused_2s 11.9336
+RESULT inrush.c4.v_prot_2s 11.6076
+RESULT inrush.c4.v_diode_2s 0.32594
+RESULT inrush.c4.v_sw_2s 11.599
+RESULT inrush.c4.v_fan_2s 11.5593
+RESULT inrush.c4.i_fuse_2s 0.434679
+RESULT inrush.c4.i_fan_2s 0.33042
+RESULT inrush.c4.t_sw_to_10v5 0.000664635
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.5984e-07
+ctl                                          0
+sw12                                1.5984e-07
+c1x                                          0
+clx                                          0
+sw12b                               1.5984e-07
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.5984e-07
+fan12k                              1.5984e-07
+lcord#branch                       1.40771e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.40771e-08
+vad#branch                        -1.40771e-08
+
+
+No. of Data Rows : 40040
+ipk                 =  3.52735e+01 at=  2.17439e-08
+i2t1m               =  2.90065e-01
+i2t10m              =  3.04110e-01
+i2t2s               =  7.79249e-01
+isurge              =  7.45963e-01 at=  2.00569e-02
+ifanpk              =  8.63497e+00 at=  1.54043e-08
+ifanpk2             =  6.38929e-01 at=  2.00569e-02
+vswmax              =  1.15489e+01 at=  2.00000e+00
+vfanmin             =  1.13655e+01 at=  2.00069e-02
+vprot2              =  1.15576e+01
+vfused2             =  1.18847e+01
+vn22                =  1.19136e+01
+vh12                =  1.19114e+01
+vsw2                =  1.15489e+01
+vfan2               =  1.15092e+01
+ifuse2              =  4.35255e-01
+ifan2               =  3.30436e-01
+t90                 =  1.20896e-03
+RESULT inrush.c5.i_peak_A 35.2735
+RESULT inrush.c5.i2t_1ms 0.290065
+RESULT inrush.c5.i2t_10ms 0.30411
+RESULT inrush.c5.i2t_2s 0.779249
+RESULT inrush.c5.i_fuse_max_after_20ms 0.745963
+RESULT inrush.c5.i_fan_branch_peak 8.63497
+RESULT inrush.c5.i_fan_branch_max_after_20ms 0.638929
+RESULT inrush.c5.v_sw_max 11.5489
+RESULT inrush.c5.v_fan_min_after_20ms 11.3655
+RESULT inrush.c5.v_jack_2s 11.9136
+RESULT inrush.c5.v_holder_out_2s 11.9114
+RESULT inrush.c5.v_fused_2s 11.8847
+RESULT inrush.c5.v_prot_2s 11.5576
+RESULT inrush.c5.v_diode_2s 0.32715
+RESULT inrush.c5.v_sw_2s 11.5489
+RESULT inrush.c5.v_fan_2s 11.5092
+RESULT inrush.c5.i_fuse_2s 0.435255
+RESULT inrush.c5.i_fan_2s 0.330436
+RESULT inrush.c5.t_sw_to_10v5 0.00120896
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.5984e-07
+ctl                                          0
+sw12                                1.5984e-07
+c1x                                          0
+clx                                          0
+sw12b                               1.5984e-07
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.5984e-07
+fan12k                              1.5984e-07
+lcord#branch                       1.22145e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.22145e-08
+vad#branch                        -1.22145e-08
+
+
+No. of Data Rows : 40040
+ipk                 =  7.79953e+01 at=  4.26051e-08
+i2t1m               =  6.74167e-01
+i2t10m              =  6.79788e-01
+i2t2s               =  1.15357e+00
+isurge              =  7.45976e-01 at=  2.00255e-02
+ifanpk              =  7.29724e-01 at=  2.75529e-04
+ifanpk2             =  6.38699e-01 at=  2.00255e-02
+vswmax              =  1.16142e+01 at=  1.99996e+00
+vfanmin             =  1.14775e+01 at=  2.00255e-02
+vprot2              =  1.16229e+01
+vfused2             =  1.19488e+01
+vn22                =  1.19776e+01
+vh12                =  1.19755e+01
+vsw2                =  1.16142e+01
+vfan2               =  1.15746e+01
+ifuse2              =  4.34541e-01
+ifan2               =  3.30420e-01
+t90                 =  5.32535e-04
+RESULT inrush.c6.i_peak_A 77.9954
+RESULT inrush.c6.i2t_1ms 0.674167
+RESULT inrush.c6.i2t_10ms 0.679788
+RESULT inrush.c6.i2t_2s 1.15357
+RESULT inrush.c6.i_fuse_max_after_20ms 0.745976
+RESULT inrush.c6.i_fan_branch_peak 0.729724
+RESULT inrush.c6.i_fan_branch_max_after_20ms 0.638699
+RESULT inrush.c6.v_sw_max 11.6142
+RESULT inrush.c6.v_fan_min_after_20ms 11.4775
+RESULT inrush.c6.v_jack_2s 11.9776
+RESULT inrush.c6.v_holder_out_2s 11.9755
+RESULT inrush.c6.v_fused_2s 11.9488
+RESULT inrush.c6.v_prot_2s 11.6229
+RESULT inrush.c6.v_diode_2s 0.3259
+RESULT inrush.c6.v_sw_2s 11.6142
+RESULT inrush.c6.v_fan_2s 11.5746
+RESULT inrush.c6.i_fuse_2s 0.434541
+RESULT inrush.c6.i_fan_2s 0.33042
+RESULT inrush.c6.t_sw_to_10v5 0.000532535
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                         12
+n1                                          12
+n2                                          12
+h1                                          12
+fused                                       12
+fusedk                                      12
+da                                          12
+prot                                   11.9999
+db                                     11.9999
+swx                                 1.7758e-07
+ctl                                          0
+sw12                                1.7758e-07
+c1x                                          0
+clx                                          0
+sw12b                              2.36773e-14
+clx2                                         0
+pl1                                       1.08
+pl2                                       0.12
+fan12                               1.7758e-07
+fan12k                              1.7758e-07
+lcord#branch                       1.03519e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.03518e-08
+vad#branch                        -1.03519e-08
+
+
+No. of Data Rows : 40046
+ipk                 =  2.80965e+01 at=  1.20112e-05
+i2t1m               =  1.34340e-01
+i2t10m              =  1.40322e-01
+i2t2s               =  5.95789e-01
+isurge              =  7.34429e-01 at=  2.00128e-02
+ifanpk              =  2.11865e+00 at=  1.21513e-06
+ifanpk2             =  6.38707e-01 at=  2.00128e-02
+vswmax              =  1.15377e+01 at=  2.00000e+00
+vfanmin             =  1.13433e+01 at=  2.00128e-02
+vprot2              =  1.15462e+01
+vfused2             =  1.18716e+01
+vn22                =  1.19147e+01
+vh12                =  1.19125e+01
+vsw2                =  1.15377e+01
+vfan2               =  1.14980e+01
+ifuse2              =  4.24888e-01
+ifan2               =  3.30420e-01
+t90                 =  7.58135e-04
+RESULT inrush.c7.i_peak_A 28.0965
+RESULT inrush.c7.i2t_1ms 0.13434
+RESULT inrush.c7.i2t_10ms 0.140322
+RESULT inrush.c7.i2t_2s 0.595789
+RESULT inrush.c7.i_fuse_max_after_20ms 0.734429
+RESULT inrush.c7.i_fan_branch_peak 2.11865
+RESULT inrush.c7.i_fan_branch_max_after_20ms 0.638707
+RESULT inrush.c7.v_sw_max 11.5377
+RESULT inrush.c7.v_fan_min_after_20ms 11.3433
+RESULT inrush.c7.v_jack_2s 11.9146
+RESULT inrush.c7.v_holder_out_2s 11.9125
+RESULT inrush.c7.v_fused_2s 11.8716
+RESULT inrush.c7.v_prot_2s 11.5462
+RESULT inrush.c7.v_diode_2s 0.32541
+RESULT inrush.c7.v_sw_2s 11.5377
+RESULT inrush.c7.v_fan_2s 11.498
+RESULT inrush.c7.i_fuse_2s 0.424888
+RESULT inrush.c7.i_fan_2s 0.33042
+RESULT inrush.c7.t_sw_to_10v5 0.000758135
+binary raw file "11_power_inrush.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vad                                       11.4
+n1                                        11.4
+n2                                        11.4
+h1                                        11.4
+fused                                     11.4
+fusedk                                    11.4
+da                                     11.3997
+prot                                   11.3997
+db                                        11.4
+swx                                 6.1524e-08
+ctl                                          0
+sw12                                6.1182e-08
+c1x                                          0
+clx                                          0
+sw12b                               6.1182e-08
+clx2                                         0
+pl1                                       1.08
+pl2                                        1.9
+fan12                               6.1182e-08
+fan12k                              6.1182e-08
+lcord#branch                       1.11758e-08
+vsfan#branch                                 0
+vpl2#branch                                  0
+vpl1#branch                                  0
+vctl#branch                                  0
+vsf#branch                         1.11759e-08
+vad#branch                        -1.11758e-08
+
+
+No. of Data Rows : 40039
+ipk                 =  2.13845e+01 at=  1.39433e-08
+i2t1m               =  1.60177e-01
+i2t10m              =  1.87288e-01
+i2t2s               =  1.06300e+00
+isurge              =  9.24103e-01 at=  2.00560e-02
+ifanpk              =  5.24408e+00 at=  9.92175e-09
+ifanpk2             =  6.38699e-01 at=  2.00060e-02
+vswmax              =  1.06604e+01 at=  2.00000e+00
+vfanmin             =  1.04229e+01 at=  2.00060e-02
+vprot2              =  1.06909e+01
+vfused2             =  1.11457e+01
+vn22                =  1.12168e+01
+vh12                =  1.12046e+01
+vsw2                =  1.06604e+01
+vfan2               =  1.06208e+01
+ifuse2              =  6.10755e-01
+ifan2               =  3.30420e-01
+t90                 =  2.09077e-02
+RESULT inrush.c8.i_peak_A 21.3846
+RESULT inrush.c8.i2t_1ms 0.160177
+RESULT inrush.c8.i2t_10ms 0.187288
+RESULT inrush.c8.i2t_2s 1.063
+RESULT inrush.c8.i_fuse_max_after_20ms 0.924103
+RESULT inrush.c8.i_fan_branch_peak 5.24408
+RESULT inrush.c8.i_fan_branch_max_after_20ms 0.638699
+RESULT inrush.c8.v_sw_max 10.6604
+RESULT inrush.c8.v_fan_min_after_20ms 10.4229
+RESULT inrush.c8.v_jack_2s 11.2168
+RESULT inrush.c8.v_holder_out_2s 11.2046
+RESULT inrush.c8.v_fused_2s 11.1457
+RESULT inrush.c8.v_prot_2s 10.6909
+RESULT inrush.c8.v_diode_2s 0.45473
+RESULT inrush.c8.v_sw_2s 10.6604
+RESULT inrush.c8.v_fan_2s 10.6208
+RESULT inrush.c8.i_fuse_2s 0.610755
+RESULT inrush.c8.i_fan_2s 0.33042
+RESULT inrush.c8.t_sw_to_10v5 0.0209077
+binary raw file "11_power_inrush.raw"
+ngspice-47 done

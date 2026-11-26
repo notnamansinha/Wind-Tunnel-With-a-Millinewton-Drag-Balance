@@ -1,0 +1,6 @@
+{
+  "name": "MOCK HX711 drag (1 kg cell, 12 mm cube)",
+  "author": "ENR206 R3.1 (test stimulus: drag-sized count steps + noise, follows the fan PWM on GPIO25)",
+  "pins": ["VCC", "GND", "SCK", "DOUT", "PWM"],
+  "controls": []
+}

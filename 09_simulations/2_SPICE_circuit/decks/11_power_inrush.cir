@@ -1,0 +1,191 @@
+* 11 Power path: switch-on inrush, fan start surge and fan-node voltage (final parts, R3.1)
+*
+* Path: RIVER FOX 12 V 2 A adapter -> DC jack (screw terminal) -> F1 1 A 5x20 mm fuse in a PCB 5x20 holder with
+* lid on the 5x7 cm perfboard -> D1 1N5822 = 12V_PROT -> SW1 KCD1-101 (closes at t = 0) -> 12V_SW:
+* C1 Rubycon 100 uF 25 V, LM2596 module #1 (5V_AUX) input capacitor + load, optional LM2596 module #2
+* (SG90 servo supply; C2 1000 uF NOT bought) ; 12V_SW -> INA219 0.1 ohm shunt -> 12V_FAN -> Arctic P12 Pro.
+*
+* Models and ASSUMPTIONS (values without a source are assumptions):
+*   Adapter : ideal source 12.0 V (11.4 V = -5 % in case 8) behind 0.2 ohm (output resistance incl. about
+*             1.5 m of 2 x 22 AWG cord, ~0.16 ohm); 0.05 ohm in the bounding cases; 0.3 ohm in case 8. No
+*             current limit or control loop (no datasheet for the RIVER FOX adapter).
+*   DC cord : 1 nH (negligible) except case 7 (1 uH).
+*   Holder  : PCB 5x20 holder with lid, both clip contacts together 5 mohm (Littelfuse 652 / Schurter OGN
+*             holders: <= 5 mohm contact resistance); 20 mohm in case 8 (generic holder listings <= 20 mohm).
+*   F1      : resistance only (no heating / opening modelled).
+*             F (fast)     : Littelfuse 217 001 (1 A, 5x20, IEC 60127-2 sheet 2) cold resistance 0.0964 ohm,
+*                            nominal melting I2t 1.045 A2s (217 Series datasheet rev. 10/30/20).
+*             T (time-lag) : Littelfuse 218 001 (1 A, 5x20, IEC 60127-2 sheet 3) cold resistance 0.0613 ohm,
+*                            nominal melting I2t 6.730 A2s (218 Series datasheet rev. 02/23/15).
+*             The I2t comparison itself is done in run_all.py.
+*   D1      : 1N5822 (ST model, typical) or 1N5822_VFMAX (same model at the 0.525 V / 3 A datasheet maximum),
+*             models/schottky.lib.
+*   SW1     : KCD1-101 contact 20 mohm (50 mohm in case 8; typical KCD1 listing "<= 50 mohm"), closes in
+*             1 ns at t = 0, no contact bounce.
+*   C1      : Rubycon 100 uF 25 V general-purpose electrolytic, ESR 0.2 ohm (series not identified).
+*   LM2596  : module input capacitor 220 uF or 680 uF (typical module range), ESR 0.1 ohm; load = constant
+*             input power, tapered to zero below 4 V (the buck's own output-capacitor charging is not modelled).
+*             #1 (5V_AUX): 1.08 W = 5V_AUX worst case from power_budget.py (134 mA / 0.70 + 10 mA quiescent).
+*             #2 (servo) : connected only in cases 3-6 and 8; 0.12 W idle (10 mA servo idle + quiescent),
+*                          1.9 W with the servo moving (250 mA, case 8).
+*   Fan     : 4.7 uF input capacitance; current = 0.33 A (Arctic P12 Pro spec sheet, "Current 0.33 A") plus
+*             a start surge to 2 x 0.33 A decaying with a 0.3 s time constant (assumed - no Arctic data);
+*             draws nothing below 4 V, full current above 8 V.
+*   Heated probe (HOLD): 12V_SW -> 4.7 k -> 10 k NTC, about 0.9 mA (deck 04) - included as 13.4 k.
+*   INA219  : 0.1 ohm shunt in the fan branch + 20 mohm module wiring/terminals (C1 and the LM2596 modules
+*             sit on 12V_SW before it).
+* Cases (loop index c):
+*   1: F, 1 x LM2596 Cin 220 uF            2: F, 1 x LM2596 Cin 680 uF
+*   3: F, 2 x LM2596 (680 uF each)         4: F, 2 x 680 uF, all ESR 1 mohm, adapter 0.05 ohm (bounding)
+*   5: T, 2 x 680 uF                       6: T, 2 x 680 uF, all ESR 1 mohm, adapter 0.05 ohm (bounding)
+*   7: F, 1 x 680 uF, 1 uH DC cord
+*   8: worst steady state: adapter 11.4 V / 0.3 ohm, holder 20 mohm, F (higher resistance), 1N5822_VFMAX,
+*      SW1 50 mohm, 2 x 680 uF, servo moving on LM2596 #2
+* Outputs: 11_power_inrush.raw (binary, one plot per case: fuse current, node voltages, running I2t),
+*          RESULT lines in the log.
+
+.include ../models/schottky.lib
+.model SWMOD SW(VT=0.5 VH=0.1 RON=0.02 ROFF=1e9)
+
+VAD   vad 0 DC 12
+RAD   vad n1 0.2
+LCORD n1 n2 1n
+RHOLD n2 h1 5m
+RFUSE h1 fused 0.0964
+VSF   fused fusedk 0
+* D1: model selected by the series resistors (1e-6 ohm = in circuit, 1e9 ohm = out)
+RSELA fusedk da 1e-6
+D1A   da prot 1N5822
+RSELB fusedk db 1e9
+D1B   db prot 1N5822_VFMAX
+* SW1 closes at t = 0 (contact resistance RSW in series)
+SW1   prot swx ctl 0 SWMOD
+RSW   swx sw12 1u
+VCTL  ctl 0 PWL(0 0 1n 1)
+* bulk capacitors on 12V_SW
+C1    sw12 c1x 100u
+RESR1 c1x 0 0.2
+CLM   sw12 clx 220u
+RESRL clx 0 0.1
+* LM2596 #2 (servo supply), connected through RSEL2 (1e-6 in / 1e9 out)
+RSEL2 sw12 sw12b 1e9
+CLM2  sw12b clx2 680u
+RESRL2 clx2 0 0.1
+* LM2596 loads as constant input power; node pl1 / pl2 carry the power in W
+VPL1  pl1 0 DC 1.08
+VPL2  pl2 0 DC 0.12
+BLM   sw12 0 I = V(pl1)*V(sw12)/pow(max(V(sw12),4),2)
+BLM2  sw12b 0 I = V(pl2)*V(sw12b)/pow(max(V(sw12b),4),2)
+* heated probe (HOLD) as 13.4 k
+RHEAT sw12 0 13.4k
+* INA219 shunt + wiring, fan
+RSH   sw12 fan12 0.12
+VSFAN fan12 fan12k 0
+CFAN  fan12k 0 4.7u
+BFAN  fan12k 0 I = 0.33*(1+exp(-time/0.3))*min(1,max(0,(V(fan12k)-4)/4))
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+foreach c 1 2 3 4 5 6 7 8
+  * ---- defaults
+  alter vad dc = 12
+  alter rad = 0.2
+  alter lcord = 1n
+  alter rhold = 5m
+  alter rfuse = 0.0964
+  alter rsela = 1e-6
+  alter rselb = 1e9
+  alter rsw = 1u
+  alter clm = 680u
+  alter resr1 = 0.2
+  alter resrl = 0.1
+  alter resrl2 = 0.1
+  alter rsel2 = 1e9
+  alter vpl2 dc = 0.12
+  if $c = 1
+    alter clm = 220u
+  end
+  if $c = 3
+    alter rsel2 = 1e-6
+  end
+  if $c = 4
+    alter rsel2 = 1e-6
+    alter resr1 = 1m
+    alter resrl = 1m
+    alter resrl2 = 1m
+    alter rad = 0.05
+  end
+  if $c = 5
+    alter rsel2 = 1e-6
+    alter rfuse = 0.0613
+  end
+  if $c = 6
+    alter rsel2 = 1e-6
+    alter rfuse = 0.0613
+    alter resr1 = 1m
+    alter resrl = 1m
+    alter resrl2 = 1m
+    alter rad = 0.05
+  end
+  if $c = 7
+    alter lcord = 1u
+  end
+  if $c = 8
+    alter vad dc = 11.4
+    alter rad = 0.3
+    alter rhold = 20m
+    alter rsela = 1e9
+    alter rselb = 1e-6
+    alter rsw = 30m
+    alter rsel2 = 1e-6
+    alter vpl2 dc = 1.9
+  end
+  tran 5u 2 0 50u
+  let ifuse = i(vsf)
+  let i2t = integ(i(vsf)*i(vsf))
+  meas tran ipk     max i(vsf)
+  meas tran i2t1m   find i2t at=1m
+  meas tran i2t10m  find i2t at=10m
+  meas tran i2t2s   find i2t at=2
+  meas tran isurge  max i(vsf) from=20m to=2
+  meas tran ifanpk  max i(vsfan)
+  meas tran ifanpk2 max i(vsfan) from=20m to=2
+  meas tran vswmax  max v(sw12)
+  meas tran vfanmin min v(fan12k) from=20m to=2
+  meas tran vprot2  find v(prot) at=2
+  meas tran vfused2 find v(fused) at=2
+  meas tran vn22    find v(n2) at=2
+  meas tran vh12    find v(h1) at=2
+  meas tran vsw2    find v(sw12) at=2
+  meas tran vfan2   find v(fan12k) at=2
+  meas tran ifuse2  find i(vsf) at=2
+  meas tran ifan2   find i(vsfan) at=2
+  meas tran t90     when v(sw12)=10.5 rise=1
+  let vd2 = vfused2 - vprot2
+  echo "RESULT inrush.c{$c}.i_peak_A $&ipk"
+  echo "RESULT inrush.c{$c}.i2t_1ms $&i2t1m"
+  echo "RESULT inrush.c{$c}.i2t_10ms $&i2t10m"
+  echo "RESULT inrush.c{$c}.i2t_2s $&i2t2s"
+  echo "RESULT inrush.c{$c}.i_fuse_max_after_20ms $&isurge"
+  echo "RESULT inrush.c{$c}.i_fan_branch_peak $&ifanpk"
+  echo "RESULT inrush.c{$c}.i_fan_branch_max_after_20ms $&ifanpk2"
+  echo "RESULT inrush.c{$c}.v_sw_max $&vswmax"
+  echo "RESULT inrush.c{$c}.v_fan_min_after_20ms $&vfanmin"
+  echo "RESULT inrush.c{$c}.v_jack_2s $&vn22"
+  echo "RESULT inrush.c{$c}.v_holder_out_2s $&vh12"
+  echo "RESULT inrush.c{$c}.v_fused_2s $&vfused2"
+  echo "RESULT inrush.c{$c}.v_prot_2s $&vprot2"
+  echo "RESULT inrush.c{$c}.v_diode_2s $&vd2"
+  echo "RESULT inrush.c{$c}.v_sw_2s $&vsw2"
+  echo "RESULT inrush.c{$c}.v_fan_2s $&vfan2"
+  echo "RESULT inrush.c{$c}.i_fuse_2s $&ifuse2"
+  echo "RESULT inrush.c{$c}.i_fan_2s $&ifan2"
+  echo "RESULT inrush.c{$c}.t_sw_to_10v5 $&t90"
+  write 11_power_inrush.raw ifuse i2t v(n2) v(fused) v(prot) v(sw12) v(fan12k) i(vsfan)
+end
+quit
+.endc
+.end

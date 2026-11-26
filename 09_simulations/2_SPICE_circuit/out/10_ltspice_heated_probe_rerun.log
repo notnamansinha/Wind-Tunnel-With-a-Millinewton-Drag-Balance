@@ -1,0 +1,85 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT100.adc_voltage 0.0437844
+RESULT ltheat.RT100.bead_power 0.000622858
+v(adc) = 4.3784434633e-02
+bead_power = 6.2285822508e-04
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT1000.adc_voltage 0.364078
+RESULT ltheat.RT1000.bead_power 0.00430663
+v(adc) = 3.6407766990e-01
+bead_power = 4.3066323405e-03
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT4700.adc_voltage 1.01095
+RESULT ltheat.RT4700.bead_power 0.00706501
+v(adc) = 1.0109519798e+00
+bead_power = 7.0650120611e-03
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT10000.adc_voltage 1.35609
+RESULT ltheat.RT10000.bead_power 0.00597481
+v(adc) = 1.3560854334e+00
+bead_power = 5.9748060659e-03
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT100000.adc_voltage 1.86396
+RESULT ltheat.RT100000.bead_power 0.00112882
+v(adc) = 1.8639618509e+00
+bead_power = 1.1288175437e-03
+Reset re-loads circuit enr206 held heated probe - electrical divider limits only
+
+Circuit: enr206 held heated probe - electrical divider limits only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT ltheat.RT1e12.adc_voltage 1.94489
+RESULT ltheat.RT1e12.bead_power 1.22897E-10
+v(adc) = 1.9448946431e+00
+bead_power = 1.2289716696e-10
+ngspice-47 done

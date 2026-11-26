@@ -1,0 +1,337 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * 01 fan pwm driver - esp32 gpio25 -> r1 1k -> q1 2n2222a (r2 10k base pull-down) -> fan pin 4 (pwm in)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11955e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17121e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20541
+vlow                =  1.65651e-02
+vhigh               =  5.25000e+00
+ib_on               =  2.40125e-03
+ic_on               =  4.98422e-03
+ig_on               =  -2.47620e-03
+vbe_on              =  7.49511e-01
+vlowz               =  2.84604e-02
+ibz_on              =  2.46197e-03
+RESULT fan.rp1050.d10.vlow 0.0165651
+RESULT fan.rp1050.d10.vhigh 5.25
+RESULT fan.rp1050.d10.ib_on 0.00240125
+RESULT fan.rp1050.d10.ic_on 0.00498422
+RESULT fan.rp1050.d10.igpio_on -0.0024762
+RESULT fan.rp1050.d10.vbe_on 0.749511
+RESULT fan.rp1050.d10.vlow_zetex 0.0284604
+RESULT fan.rp1050.d10.ib_on_zetex 0.00246197
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11955e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17121e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20541
+vlow                =  1.65650e-02
+vhigh               =  5.25000e+00
+ib_on               =  2.40125e-03
+ic_on               =  4.98422e-03
+ig_on               =  -2.47620e-03
+vbe_on              =  7.49511e-01
+vlowz               =  2.84604e-02
+ibz_on              =  2.46197e-03
+RESULT fan.rp1050.d50.vlow 0.016565
+RESULT fan.rp1050.d50.vhigh 5.25
+RESULT fan.rp1050.d50.ib_on 0.00240125
+RESULT fan.rp1050.d50.ic_on 0.00498422
+RESULT fan.rp1050.d50.igpio_on -0.0024762
+RESULT fan.rp1050.d50.vbe_on 0.749511
+RESULT fan.rp1050.d50.vlow_zetex 0.0284604
+RESULT fan.rp1050.d50.ib_on_zetex 0.00246197
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11955e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17121e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20541
+vlow                =  1.65650e-02
+vhigh               =  5.25000e+00
+ib_on               =  2.40125e-03
+ic_on               =  4.98422e-03
+ig_on               =  -2.47620e-03
+vbe_on              =  7.49511e-01
+vlowz               =  2.84604e-02
+ibz_on              =  2.46197e-03
+RESULT fan.rp1050.d90.vlow 0.016565
+RESULT fan.rp1050.d90.vhigh 5.25
+RESULT fan.rp1050.d90.ib_on 0.00240125
+RESULT fan.rp1050.d90.ic_on 0.00498422
+RESULT fan.rp1050.d90.igpio_on -0.0024762
+RESULT fan.rp1050.d90.vbe_on 0.749511
+RESULT fan.rp1050.d90.vlow_zetex 0.0284604
+RESULT fan.rp1050.d90.ib_on_zetex 0.00246197
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11884e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17067e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20549
+vlow                =  5.55856e-03
+vhigh               =  5.25000e+00
+ib_on               =  2.40783e-03
+ic_on               =  5.24444e-04
+ig_on               =  -2.48217e-03
+vbe_on              =  7.43365e-01
+vlowz               =  1.33886e-02
+ibz_on              =  2.47703e-03
+RESULT fan.rp10000.d10.vlow 0.00555856
+RESULT fan.rp10000.d10.vhigh 5.25
+RESULT fan.rp10000.d10.ib_on 0.00240783
+RESULT fan.rp10000.d10.ic_on 0.000524444
+RESULT fan.rp10000.d10.igpio_on -0.00248217
+RESULT fan.rp10000.d10.vbe_on 0.743365
+RESULT fan.rp10000.d10.vlow_zetex 0.0133886
+RESULT fan.rp10000.d10.ib_on_zetex 0.00247703
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11884e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17067e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20549
+vlow                =  5.55855e-03
+vhigh               =  5.25000e+00
+ib_on               =  2.40783e-03
+ic_on               =  5.24444e-04
+ig_on               =  -2.48217e-03
+vbe_on              =  7.43365e-01
+vlowz               =  1.33886e-02
+ibz_on              =  2.47703e-03
+RESULT fan.rp10000.d50.vlow 0.00555855
+RESULT fan.rp10000.d50.vhigh 5.25
+RESULT fan.rp10000.d50.ib_on 0.00240783
+RESULT fan.rp10000.d50.ic_on 0.000524444
+RESULT fan.rp10000.d50.igpio_on -0.00248217
+RESULT fan.rp10000.d50.vbe_on 0.743366
+RESULT fan.rp10000.d50.vlow_zetex 0.0133886
+RESULT fan.rp10000.d50.ib_on_zetex 0.00247703
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+gsrc                                         0
+gpio                               1.42856e-10
+b1                                 4.90474e-09
+bq                                 4.90474e-09
+cq                                        5.25
+fanpwm                                    5.25
+pu                                        5.25
+gsrcz                                        0
+gpioz                              4.32733e-10
+b1z                                1.48572e-08
+bqz                                1.48572e-08
+cqz                                       5.25
+fanz                                      5.25
+vicz#branch                        2.11884e-11
+vibz#branch                       -1.59101e-11
+vgz#branch                         1.44244e-11
+vpu#branch                        -3.17067e-11
+vic#branch                         1.05178e-11
+vib#branch                        -5.25235e-12
+vg#branch                          4.76188e-12
+
+
+No. of Data Rows : 20547
+vlow                =  5.55855e-03
+vhigh               =  5.03932e+00
+ib_on               =  2.40783e-03
+ic_on               =  5.24444e-04
+ig_on               =  -2.48217e-03
+vbe_on              =  7.43365e-01
+vlowz               =  1.33886e-02
+ibz_on              =  2.47703e-03
+RESULT fan.rp10000.d90.vlow 0.00555855
+RESULT fan.rp10000.d90.vhigh 5.03932
+RESULT fan.rp10000.d90.ib_on 0.00240783
+RESULT fan.rp10000.d90.ic_on 0.000524444
+RESULT fan.rp10000.d90.igpio_on -0.00248217
+RESULT fan.rp10000.d90.vbe_on 0.743366
+RESULT fan.rp10000.d90.vlow_zetex 0.0133886
+RESULT fan.rp10000.d90.ib_on_zetex 0.00247703
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT fan.rp1050.float.vfan 5.25
+RESULT fan.rp1050.float.vbase 5.25235E-08
+RESULT fan.rp1050.float.ic 1.05178E-11
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT fan.rp1050.pullup45k.vfan 5.15227
+RESULT fan.rp1050.pullup45k.vbase 0.58285
+RESULT fan.rp1050.pullup45k.ic 9.3079E-05
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT fan.rp10000.float.vfan 5.25
+RESULT fan.rp10000.float.vbase 5.25235E-08
+RESULT fan.rp10000.float.ic 1.05178E-11
+binary raw file "01_fan_pwm_driver.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT fan.rp10000.pullup45k.vfan 4.32896
+RESULT fan.rp10000.pullup45k.vbase 0.58285
+RESULT fan.rp10000.pullup45k.ic 9.2104E-05
+binary raw file "01_fan_pwm_driver.raw"
+ngspice-47 done

@@ -1,0 +1,63 @@
+================================================================================
+case dx1.4_cube  dx 1.400 mm  cube True  provisional_geometry False
+grid {"dx_mm": 1.4, "nx": 413, "ny": 104, "nz": 104, "cells": 4467008, "fluid_cells": 2016062, "test_section_cells_across": 50, "test_section_width_mm": 70.0, "settling_width_mm": 140.0, "cube_cells_across": 9, "zone_layers": {"mesh": 1, "hc": 27, "screen": 1}, "fan_annulus_area_mm2_cells": 9353.119999999999, "fan_annulus_area_mm2_exact": 9365.87309851457, "x_range_mm": [-4.139999999999986, 574.06], "interpolated_bounce_back": true, "wall_links": {"links": 598518, "q_mean": 0.5008668444749939, "frac_q_not_half": 0.6124093176813395}, "model_upstream_layer_x": 307.36}
+params {"U_ref_mps": 6.0, "U_lb": 0.02, "Mach_lattice_at_U_ref": 0.034641016151377546, "Cs_smagorinsky": 0.1, "omega_bulk": 1.0, "dt_s": 4.666666666666666e-06, "tau0": 0.5001085714285715, "nu_lb": 3.619047619047619e-05, "P0_Pa": 108000.0, "honeycomb_fit": {"a_Pa_per_mps": 1.1618577607121356, "b_Pa_per_mps2": 0.6941189728157208, "max_fit_error": 0.008236673882887083}, "HC_transverse_k_lb": 0.2, "K_mesh": 1.3, "beta_screen": 0.65, "K_guard": 0.3, "K_inlet_lumped": 0.5, "A_fan_annulus_m2_cells": 0.009353119999999998, "A_fan_annulus_m2_1D": 0.00936587309851457}
+device NVIDIA GeForce RTX 4050 Laptop GPU, memory 0.87 GB
+phase fan100: fan, 38571 + 25714 steps (dt 4.667e-06 s)
+  fan100 step     20/64285  t 0.0001 s  Q 0.02953 m3/s (62.6 cfm)  v_ts 6.027 m/s  pt_face -2.87 Pa  probes 6.27 6.45 5.49  1432 MLUPS  0 s
+  fan100 step   2000/64285  t 0.0093 s  Q 0.02934 m3/s (62.2 cfm)  v_ts 5.988 m/s  pt_face -18.10 Pa  probes 6.18 7.01 1.29  1996 MLUPS  4 s
+  fan100 step   4000/64285  t 0.0187 s  Q 0.02966 m3/s (62.8 cfm)  v_ts 6.053 m/s  pt_face -15.03 Pa  probes 6.32 7.21 2.43  2002 MLUPS  9 s
+  fan100 step   6000/64285  t 0.0280 s  Q 0.02987 m3/s (63.3 cfm)  v_ts 6.096 m/s  pt_face -14.93 Pa  probes 6.53 7.41 2.14  2005 MLUPS  13 s
+  fan100 step   8000/64285  t 0.0373 s  Q 0.02993 m3/s (63.4 cfm)  v_ts 6.109 m/s  pt_face -15.87 Pa  probes 6.59 7.47 1.67  2006 MLUPS  18 s
+  fan100 step  10000/64285  t 0.0467 s  Q 0.02995 m3/s (63.5 cfm)  v_ts 6.112 m/s  pt_face -16.13 Pa  probes 6.56 7.46 0.68  2007 MLUPS  22 s
+  fan100 step  12000/64285  t 0.0560 s  Q 0.02988 m3/s (63.3 cfm)  v_ts 6.097 m/s  pt_face -15.68 Pa  probes 6.54 7.47 1.16  2007 MLUPS  27 s
+  fan100 step  14000/64285  t 0.0653 s  Q 0.02978 m3/s (63.1 cfm)  v_ts 6.078 m/s  pt_face -15.45 Pa  probes 6.53 7.47 0.72  2007 MLUPS  31 s
+  fan100 step  16000/64285  t 0.0747 s  Q 0.02972 m3/s (63.0 cfm)  v_ts 6.065 m/s  pt_face -16.33 Pa  probes 6.52 7.41 0.44  2007 MLUPS  36 s
+  fan100 step  18000/64285  t 0.0840 s  Q 0.02964 m3/s (62.8 cfm)  v_ts 6.048 m/s  pt_face -16.51 Pa  probes 6.48 7.40 0.48  2006 MLUPS  40 s
+  fan100 step  20000/64285  t 0.0933 s  Q 0.02954 m3/s (62.6 cfm)  v_ts 6.030 m/s  pt_face -15.58 Pa  probes 6.47 7.36 0.49  2007 MLUPS  45 s
+  fan100 step  22000/64285  t 0.1027 s  Q 0.02959 m3/s (62.7 cfm)  v_ts 6.039 m/s  pt_face -14.09 Pa  probes 6.48 7.37 0.87  2007 MLUPS  49 s
+  fan100 step  24000/64285  t 0.1120 s  Q 0.02958 m3/s (62.7 cfm)  v_ts 6.036 m/s  pt_face -15.65 Pa  probes 6.48 7.37 0.90  2007 MLUPS  53 s
+  fan100 step  26000/64285  t 0.1213 s  Q 0.02950 m3/s (62.5 cfm)  v_ts 6.021 m/s  pt_face -16.84 Pa  probes 6.45 7.34 0.62  2007 MLUPS  58 s
+  fan100 step  28000/64285  t 0.1307 s  Q 0.02955 m3/s (62.6 cfm)  v_ts 6.030 m/s  pt_face -21.56 Pa  probes 6.47 7.36 0.71  2007 MLUPS  62 s
+  fan100 step  30000/64285  t 0.1400 s  Q 0.02958 m3/s (62.7 cfm)  v_ts 6.037 m/s  pt_face -18.54 Pa  probes 6.47 7.37 0.65  2008 MLUPS  67 s
+  fan100 step  32000/64285  t 0.1493 s  Q 0.02961 m3/s (62.7 cfm)  v_ts 6.043 m/s  pt_face -18.97 Pa  probes 6.49 7.38 1.15  2008 MLUPS  71 s
+  fan100 step  34000/64285  t 0.1587 s  Q 0.02959 m3/s (62.7 cfm)  v_ts 6.039 m/s  pt_face -17.22 Pa  probes 6.48 7.36 1.47  2008 MLUPS  76 s
+  fan100 step  36000/64285  t 0.1680 s  Q 0.02960 m3/s (62.7 cfm)  v_ts 6.040 m/s  pt_face -16.09 Pa  probes 6.49 7.38 0.91  2008 MLUPS  80 s
+  fan100 step  38000/64285  t 0.1773 s  Q 0.02953 m3/s (62.6 cfm)  v_ts 6.026 m/s  pt_face -16.13 Pa  probes 6.48 7.37 1.75  2009 MLUPS  85 s
+  fan100 step  40000/64285  t 0.1867 s  Q 0.02958 m3/s (62.7 cfm)  v_ts 6.037 m/s  pt_face -15.47 Pa  probes 6.49 7.39 2.54  2005 MLUPS  89 s
+  fan100 step  42000/64285  t 0.1960 s  Q 0.02963 m3/s (62.8 cfm)  v_ts 6.047 m/s  pt_face -14.56 Pa  probes 6.50 7.39 2.47  2001 MLUPS  94 s
+  fan100 step  44000/64285  t 0.2053 s  Q 0.02962 m3/s (62.8 cfm)  v_ts 6.045 m/s  pt_face -17.20 Pa  probes 6.50 7.41 2.70  1998 MLUPS  98 s
+  fan100 step  46000/64285  t 0.2147 s  Q 0.02969 m3/s (62.9 cfm)  v_ts 6.058 m/s  pt_face -17.54 Pa  probes 6.52 7.43 2.70  1994 MLUPS  103 s
+  fan100 step  48000/64285  t 0.2240 s  Q 0.02969 m3/s (62.9 cfm)  v_ts 6.058 m/s  pt_face -16.53 Pa  probes 6.51 7.41 2.37  1991 MLUPS  108 s
+  fan100 step  50000/64285  t 0.2333 s  Q 0.02973 m3/s (63.0 cfm)  v_ts 6.068 m/s  pt_face -14.81 Pa  probes 6.52 7.42 2.30  1988 MLUPS  112 s
+  fan100 step  52000/64285  t 0.2427 s  Q 0.02966 m3/s (62.9 cfm)  v_ts 6.054 m/s  pt_face -17.33 Pa  probes 6.51 7.42 1.86  1985 MLUPS  117 s
+  fan100 step  54000/64285  t 0.2520 s  Q 0.02959 m3/s (62.7 cfm)  v_ts 6.038 m/s  pt_face -17.71 Pa  probes 6.49 7.40 2.57  1983 MLUPS  122 s
+  fan100 step  56000/64285  t 0.2613 s  Q 0.02966 m3/s (62.8 cfm)  v_ts 6.052 m/s  pt_face -17.23 Pa  probes 6.50 7.41 2.28  1980 MLUPS  126 s
+  fan100 step  58000/64285  t 0.2707 s  Q 0.02958 m3/s (62.7 cfm)  v_ts 6.037 m/s  pt_face -15.82 Pa  probes 6.49 7.39 2.06  1978 MLUPS  131 s
+  fan100 step  60000/64285  t 0.2800 s  Q 0.02959 m3/s (62.7 cfm)  v_ts 6.039 m/s  pt_face -17.70 Pa  probes 6.50 7.39 2.79  1977 MLUPS  136 s
+  fan100 step  62000/64285  t 0.2893 s  Q 0.02962 m3/s (62.8 cfm)  v_ts 6.044 m/s  pt_face -17.62 Pa  probes 6.50 7.40 2.02  1975 MLUPS  140 s
+  fan100 step  64000/64285  t 0.2987 s  Q 0.02964 m3/s (62.8 cfm)  v_ts 6.049 m/s  pt_face -15.68 Pa  probes 6.50 7.41 2.44  1973 MLUPS  145 s
+  fan100 step  64285/64285  t 0.3000 s  Q 0.02963 m3/s (62.8 cfm)  v_ts 6.046 m/s  pt_face -15.21 Pa  probes 6.50 7.40 2.61  1973 MLUPS  146 s
+phase fan100 done in 146 s: Q 0.02964 m3/s  v_test 6.049 m/s  pt_face -16.56 Pa  P_s required 19.05 / curve 19.05 Pa  (std Q 4.87e-05, drift -1.37e-05)
+phase q5: fixedQ, 12857 + 21429 steps (dt 4.667e-06 s)
+  q5 step     20/34286  t 0.3001 s  Q 0.02962 m3/s (62.8 cfm)  v_ts 6.046 m/s  pt_face -15.27 Pa  probes 6.50 7.40 2.63  1980 MLUPS  0 s
+  q5 step   2000/34286  t 0.3093 s  Q 0.02556 m3/s (54.2 cfm)  v_ts 5.217 m/s  pt_face 13.32 Pa  probes 5.55 6.44 2.34  2011 MLUPS  4 s
+  q5 step   4000/34286  t 0.3187 s  Q 0.02427 m3/s (51.4 cfm)  v_ts 4.953 m/s  pt_face -6.75 Pa  probes 5.45 6.20 2.28  2009 MLUPS  9 s
+  q5 step   6000/34286  t 0.3280 s  Q 0.02408 m3/s (51.0 cfm)  v_ts 4.913 m/s  pt_face -13.78 Pa  probes 5.40 6.13 2.02  2007 MLUPS  13 s
+  q5 step   8000/34286  t 0.3373 s  Q 0.02406 m3/s (51.0 cfm)  v_ts 4.910 m/s  pt_face -12.49 Pa  probes 5.31 6.07 1.89  2007 MLUPS  18 s
+  q5 step  10000/34286  t 0.3467 s  Q 0.02422 m3/s (51.3 cfm)  v_ts 4.942 m/s  pt_face -13.43 Pa  probes 5.29 6.06 1.89  2007 MLUPS  22 s
+  q5 step  12000/34286  t 0.3560 s  Q 0.02436 m3/s (51.6 cfm)  v_ts 4.972 m/s  pt_face -12.29 Pa  probes 5.36 6.11 1.60  2006 MLUPS  27 s
+  q5 step  14000/34286  t 0.3653 s  Q 0.02447 m3/s (51.8 cfm)  v_ts 4.993 m/s  pt_face -13.43 Pa  probes 5.39 6.12 2.03  1998 MLUPS  31 s
+  q5 step  16000/34286  t 0.3747 s  Q 0.02446 m3/s (51.8 cfm)  v_ts 4.993 m/s  pt_face -11.03 Pa  probes 5.38 6.11 2.06  1988 MLUPS  36 s
+  q5 step  18000/34286  t 0.3840 s  Q 0.02445 m3/s (51.8 cfm)  v_ts 4.990 m/s  pt_face -13.56 Pa  probes 5.36 6.12 2.34  1980 MLUPS  41 s
+  q5 step  20000/34286  t 0.3933 s  Q 0.02453 m3/s (52.0 cfm)  v_ts 5.005 m/s  pt_face -12.14 Pa  probes 5.38 6.15 2.31  1973 MLUPS  45 s
+  q5 step  22000/34286  t 0.4027 s  Q 0.02459 m3/s (52.1 cfm)  v_ts 5.019 m/s  pt_face -13.37 Pa  probes 5.41 6.16 2.00  1968 MLUPS  50 s
+  q5 step  24000/34286  t 0.4120 s  Q 0.02445 m3/s (51.8 cfm)  v_ts 4.990 m/s  pt_face -11.87 Pa  probes 5.38 6.12 2.06  1964 MLUPS  55 s
+  q5 step  26000/34286  t 0.4213 s  Q 0.02446 m3/s (51.8 cfm)  v_ts 4.991 m/s  pt_face -14.08 Pa  probes 5.37 6.12 2.36  1960 MLUPS  59 s
+  q5 step  28000/34286  t 0.4307 s  Q 0.02451 m3/s (51.9 cfm)  v_ts 5.002 m/s  pt_face -10.96 Pa  probes 5.37 6.15 2.17  1957 MLUPS  64 s
+  q5 step  30000/34286  t 0.4400 s  Q 0.02451 m3/s (51.9 cfm)  v_ts 5.001 m/s  pt_face -13.13 Pa  probes 5.38 6.14 2.29  1955 MLUPS  69 s
+  q5 step  32000/34286  t 0.4493 s  Q 0.02449 m3/s (51.9 cfm)  v_ts 4.998 m/s  pt_face -11.16 Pa  probes 5.38 6.12 2.16  1953 MLUPS  73 s
+  q5 step  34000/34286  t 0.4587 s  Q 0.02450 m3/s (51.9 cfm)  v_ts 5.001 m/s  pt_face -12.91 Pa  probes 5.38 6.13 2.21  1952 MLUPS  78 s
+  q5 step  34286/34286  t 0.4600 s  Q 0.02451 m3/s (51.9 cfm)  v_ts 5.002 m/s  pt_face -11.94 Pa  probes 5.39 6.14 2.15  1951 MLUPS  78 s
+phase q5 done in 78 s: Q 0.02449 m3/s  v_test 4.998 m/s  pt_face -12.18 Pa  P_s required 13.88 / curve 30.63 Pa  (std Q 4.68e-05, drift -5.93e-06)
+case dx1.4_cube total wall time 225 s

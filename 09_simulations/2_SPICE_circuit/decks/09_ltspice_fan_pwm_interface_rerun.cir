@@ -1,0 +1,39 @@
+ENR206 open-collector PWM interface - generic model, not a fan motor model
+* 09 Re-run in ngspice of the old LTspice deck
+*    Draft_Design/Simulation/fan_pwm_interface.cir (handoff 30 Oct 2026; LTspice 26.1.1 log saved beside it).
+* Circuit, model and measurement points are unchanged. Translations needed for ngspice only:
+*   .tran 0 240u 0 20n      -> .tran 20n 240u 0 20n   (ngspice needs a non-zero print step)
+*   FIND I(Rbase)           -> FIND @rbase[i]          (resistor current; needs .options savecurrents)
+*   .save ... I(Rbase)      -> .save ... @rbase[i]
+* The original title line is kept as the first line. A .control block (run, write raw) is added because
+* ngspice does not evaluate .meas in plain batch mode when a raw file is requested.
+Vlogic gpio 0 PULSE(0 3.3 0 100n 100n 20u 40u)
+Rbase gpio base 1k
+Roff base 0 10k
+Q1 pwm base 0 QNPN
+Vpull pull 0 5.25
+Rpull pull pwm 1050
+Cinput pwm 0 100p
+.model QNPN NPN(Is=1e-14 Bf=50 Vaf=100 Cjc=10p Cje=20p Tf=1n Tr=20n)
+.options savecurrents
+.tran 20n 240u 0 20n
+.meas tran pwm_low FIND V(pwm) AT=10u
+.meas tran pwm_high FIND V(pwm) AT=30u
+.meas tran gpio_current FIND @rbase[i] AT=10u
+.save V(gpio) V(pwm) @rbase[i]
+.control
+set filetype=binary
+option numdgt=12
+run
+* same three measurements repeated in the control language so they can be printed with 12 digits
+meas tran c_pwm_low find v(pwm) at=10u
+meas tran c_pwm_high find v(pwm) at=30u
+meas tran c_gpio_current find @rbase[i] at=10u
+print c_pwm_low c_pwm_high c_gpio_current
+echo "RESULT ltfan.pwm_low $&c_pwm_low"
+echo "RESULT ltfan.pwm_high $&c_pwm_high"
+echo "RESULT ltfan.gpio_current $&c_gpio_current"
+write 09_ltspice_fan_pwm_interface_rerun.raw
+quit
+.endc
+.end

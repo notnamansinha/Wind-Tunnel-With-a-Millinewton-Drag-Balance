@@ -1,0 +1,19 @@
+LTspice 26.1.1 for Windows
+Circuit: <home>\Documents\Codex\2026-10-27\referenced-chatgpt-conversation-this-is-an\outputs\ENR206_Design_R1\Simulation\fan_pwm_interface.cir
+Start Time: Thu Oct 29 23:55:55 2026
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 43.479 seconds.
+Total iterations: 24939
+
+Files loaded:
+<home>\Documents\Codex\2026-10-27\referenced-chatgpt-conversation-this-is-an\outputs\ENR206_Design_R1\Simulation\fan_pwm_interface.cir
+
+pwm_low: V(pwm)=0.0368700666146 at 1e-05
+pwm_high: V(pwm)=5.24999999447 at 3e-05
+gpio_current: I(Rbase)=0.00258622520642 at 1e-05

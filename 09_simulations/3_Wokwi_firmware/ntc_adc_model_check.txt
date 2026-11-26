@@ -1,0 +1,28 @@
+linear fit (pos 0..700, V_ideal 0..2258 mV, n=11): reading = 1.04425 x V_ideal + 141.92 mV ; max |resid| 0.51 mV
+  pos     0  V_ideal     0.0  read   142  lin-pred   141.9  diff    +0.1
+  pos    25  V_ideal    80.6  read   226  lin-pred   226.1  diff    -0.1
+  pos    50  V_ideal   161.3  read   310  lin-pred   310.3  diff    -0.3
+  pos   100  V_ideal   322.6  read   479  lin-pred   478.8  diff    +0.2
+  pos   150  V_ideal   483.9  read   647  lin-pred   647.2  diff    -0.2
+  pos   200  V_ideal   645.2  read   816  lin-pred   815.6  diff    +0.4
+  pos   300  V_ideal   967.7  read  1153  lin-pred  1152.5  diff    +0.5
+  pos   400  V_ideal  1290.3  read  1489  lin-pred  1489.3  diff    -0.3
+  pos   500  V_ideal  1612.9  read  1826  lin-pred  1826.2  diff    -0.2
+  pos   600  V_ideal  1935.5  read  2163  lin-pred  2163.1  diff    -0.1
+  pos   700  V_ideal  2258.1  read  2500  lin-pred  2499.9  diff    +0.1
+  pos   725  V_ideal  2338.7  read  2580  lin-pred  2584.1  diff    -4.1
+  pos   750  V_ideal  2419.4  read  2641  lin-pred  2668.3  diff   -27.3
+  pos   775  V_ideal  2500.0  read  2702  lin-pred  2752.5  diff   -50.5
+  pos   788  V_ideal  2541.9  read  2733  lin-pred  2796.3  diff   -63.3
+  pos   800  V_ideal  2580.6  read  2760  lin-pred  2836.8  diff   -76.8
+  pos   825  V_ideal  2661.3  read  2814  lin-pred  2921.0  diff  -107.0
+  pos   850  V_ideal  2741.9  read  2866  lin-pred  3005.2  diff  -139.2
+  pos   875  V_ideal  2822.6  read  2916  lin-pred  3089.4  diff  -173.4
+  pos   900  V_ideal  2903.2  read  2961  lin-pred  3173.6  diff  -212.6
+  pos   950  V_ideal  3064.5  read  3050  lin-pred  3342.0  diff  -292.0
+  pos  1000  V_ideal  3225.8  read  3133  lin-pred  3510.5  diff  -377.5
+  pos  1023  V_ideal  3300.0  read  3171  lin-pred  3587.9  diff  -416.9
+T_set    0 C: R_ntc    33621 ohm, V_ideal  2543.5 mV, Wokwi reading lin  2797.9 / table  2734.1 mV -> T_fw lin   -9.22 / table   -6.68 C ; observed -6.68 ; ideal-ADC T_fw 0.00
+T_set   24 C: R_ntc    10456 ohm, V_ideal  1686.8 mV, Wokwi reading lin  1903.3 / table  1903.2 mV -> T_fw lin   18.19 / table   18.20 C ; observed 18.2 ; ideal-ADC T_fw 24.00
+T_set   40 C: R_ntc     5301 ohm, V_ideal  1143.3 mV, Wokwi reading lin  1335.9 / table  1335.9 mV -> T_fw lin   33.94 / table   33.93 C ; observed 33.93 ; ideal-ADC T_fw 40.00
+T_set  -40 C: R_ntc   401860 ohm, V_ideal  3219.9 mV, Wokwi reading lin  3504.3 / table  3129.9 mV -> T_fw lin     nan / table     nan C ; observed NA (run B, flags 0x0210) ; ideal-ADC T_fw nan

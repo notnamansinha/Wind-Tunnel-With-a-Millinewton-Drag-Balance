@@ -1,0 +1,93 @@
+* 02 Tach input - fan pin 3 open collector -> cable -> GPIO27 with R3 10k pull-up to 3.3 V
+*
+* Circuit (design/ELECTRICAL_NOTES.md): fan pin 3 tach (open collector) -> R3 10k pull-up to 3.3 V -> GPIO27.
+* RPM = 60 * f / PPR, PPR = 2 assumed -> 3000 rpm (fan max) = 100 Hz.
+*
+* Stimulus cases (as requested): 100 Hz (= 3000 rpm at PPR 2, the real maximum) and 3000 Hz
+* (a 30x stress case, far above anything the fan produces), 50 % duty.
+*
+* Models and assumptions
+*   Fan tach transistor : generic NPN stand-in (Q2N2222A model, models/2N2222A.lib), base driven 0/5 V
+*                         through 10 k by the fan electronics (internal circuit unknown).
+*   Cable               : 100 pF as a pi section (50 pF each end) with 0.5 uH + 0.1 ohm in series
+*                         (about 0.5 m of hook-up wire, assumed).
+*   GPIO end            : 50 pF (ESP32 pin, breadboard, R3), R3 10 k to 3V3.
+*   ESP32 input clamps  : generic diodes to 3V3 and GND (IS=1e-15, RS=10) - report any clamp current.
+*   ESP32 thresholds    : VIH = 0.75*VDD = 2.475 V, VIL = 0.25*VDD = 0.825 V (ESP32 datasheet, VDD 3.3 V).
+*   What-if (op only)   : fan with an internal tach pull-up to 12 V through 47 k (hypothetical; checks
+*                         what happens if the owned fan is not a pure open collector).
+*
+* Outputs: 02_tach_input.raw (binary; plots: 100 Hz tran, 3000 Hz tran, what-if op), RESULT lines in log.
+
+.include ../models/2N2222A.lib
+.model DCLAMP D(IS=1e-15 RS=10)
+
+V33  v33 0 DC 3.3
+* fan electronics driving the tach transistor base (period/width altered in .control)
+VT   tdrv 0 PULSE(0 5 100u 100n 100n 5m 10m)
+RBT  tdrv tb 10k
+QT   tfan tb 0 Q2N2222A
+* optional fan-internal pull-up for the what-if case (disconnected = 1 Tohm)
+V12  v12 0 DC 12
+RFI  v12 tfan 1e12
+* cable pi section
+CC1  tfan 0 50p
+LC   tfan tmid 0.5u
+RC   tmid gpio27 0.1
+CC2  gpio27 0 50p
+* GPIO end
+R3   v33 gpio27 10k
+CG   gpio27 0 50p
+* clamp currents measured through 0 V sources (positive = diode conducting)
+DUP  gpio27 dupk DCLAMP
+VDUP dupk v33 0
+DDN  ddna gpio27 DCLAMP
+VDDN 0 ddna 0
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+* --- 100 Hz: 2 periods + 0.1 ms delay, saved from 0, max step 0.5 us
+alter @vt[pulse] = [ 0 5 100u 100n 100n 5m 10m ]
+tran 0.5u 20.2m 0 0.5u
+meas tran vmax  max v(gpio27)
+meas tran vmin  min v(gpio27)
+meas tran vlow  find v(gpio27) at=2.5m
+meas tran iup   max i(vdup)
+meas tran idn   max i(vddn)
+echo "RESULT tach.f100.vmax $&vmax"
+echo "RESULT tach.f100.vmin $&vmin"
+echo "RESULT tach.f100.vlow $&vlow"
+echo "RESULT tach.f100.iclamp_up_max $&iup"
+echo "RESULT tach.f100.iclamp_dn_max $&idn"
+write 02_tach_input.raw v(gpio27) v(tfan) v(tdrv)
+
+* --- 3000 Hz: 333.3 us period, 3 periods, max step 5 ns
+let per = 1/3000
+let wid = per/2
+alter @vt[pulse] = [ 0 5 10u 100n 100n $&wid $&per ]
+tran 5n 1.01m 0 5n
+meas tran vmax  max v(gpio27)
+meas tran vmin  min v(gpio27)
+meas tran vlow  find v(gpio27) at=100u
+meas tran iup   max i(vdup)
+meas tran idn   max i(vddn)
+echo "RESULT tach.f3000.vmax $&vmax"
+echo "RESULT tach.f3000.vmin $&vmin"
+echo "RESULT tach.f3000.vlow $&vlow"
+echo "RESULT tach.f3000.iclamp_up_max $&iup"
+echo "RESULT tach.f3000.iclamp_dn_max $&idn"
+write 02_tach_input.raw v(gpio27) v(tfan) v(tdrv)
+
+* --- what-if: fan has internal tach pull-up 47 k to 12 V, transistor off (DC)
+alter @vt[pulse] = [ 0 0 0 1n 1n 1 2 ]
+alter rfi = 47k
+op
+echo "RESULT tach.whatif12v47k.vgpio $&v(gpio27)"
+echo "RESULT tach.whatif12v47k.iclamp_up $&i(vdup)"
+write 02_tach_input.raw v(gpio27) i(vdup) i(v12)
+quit
+.endc
+.end

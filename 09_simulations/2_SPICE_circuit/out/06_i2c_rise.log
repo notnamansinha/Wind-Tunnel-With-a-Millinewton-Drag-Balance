@@ -1,0 +1,847 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * 06 i2c rise time (rc, one side at a time) - realistic module pull-ups vs bus capacitance, 3.3 v and 5 v sides
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                 0.0824918
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                         -0.00164984
+
+
+No. of Data Rows : 3221
+vol                 =  8.24918e-02
+tr                  =  8.25744e-08 targ=  2.11547e-06 trig=  2.03289e-06
+trs                 =  8.26269e-08 targ=  2.11796e-06 trig=  2.03534e-06
+RESULT i2c.v33.rp1950.2.cb50p.tr_30_70 8.25744E-08
+RESULT i2c.v33.rp1950.2.cb50p.tr_swing 8.26269E-08
+RESULT i2c.v33.rp1950.2.cb50p.vol 0.0824917
+RESULT i2c.v33.rp1950.2.cb50p.isink_mA 1.64984
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                 0.0824918
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                         -0.00164984
+
+
+No. of Data Rows : 3221
+vol                 =  8.24918e-02
+tr                  =  1.65228e-07 targ=  2.23041e-06 trig=  2.06518e-06
+trs                 =  1.65229e-07 targ=  2.23535e-06 trig=  2.07012e-06
+RESULT i2c.v33.rp1950.2.cb100p.tr_30_70 1.65228E-07
+RESULT i2c.v33.rp1950.2.cb100p.tr_swing 1.65229E-07
+RESULT i2c.v33.rp1950.2.cb100p.vol 0.0824917
+RESULT i2c.v33.rp1950.2.cb100p.isink_mA 1.64984
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                 0.0824918
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                         -0.00164984
+
+
+No. of Data Rows : 3221
+vol                 =  8.24918e-02
+tr                  =  3.30473e-07 targ=  2.46028e-06 trig=  2.12980e-06
+trs                 =  3.30475e-07 targ=  2.47015e-06 trig=  2.13968e-06
+RESULT i2c.v33.rp1950.2.cb200p.tr_30_70 3.30473E-07
+RESULT i2c.v33.rp1950.2.cb200p.tr_swing 3.30475E-07
+RESULT i2c.v33.rp1950.2.cb200p.vol 0.0824917
+RESULT i2c.v33.rp1950.2.cb200p.isink_mA 1.64984
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                 0.0824918
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                         -0.00164984
+
+
+No. of Data Rows : 3221
+vol                 =  8.24918e-02
+tr                  =  4.95715e-07 targ=  2.69014e-06 trig=  2.19442e-06
+trs                 =  4.95718e-07 targ=  2.70495e-06 trig=  2.20923e-06
+RESULT i2c.v33.rp1950.2.cb300p.tr_30_70 4.95715E-07
+RESULT i2c.v33.rp1950.2.cb300p.tr_swing 4.95718E-07
+RESULT i2c.v33.rp1950.2.cb300p.vol 0.0824917
+RESULT i2c.v33.rp1950.2.cb300p.isink_mA 1.64984
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                 0.0824918
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                         -0.00164984
+
+
+No. of Data Rows : 3221
+vol                 =  8.24918e-02
+tr                  =  6.60956e-07 targ=  2.92000e-06 trig=  2.25905e-06
+trs                 =  6.60960e-07 targ=  2.93975e-06 trig=  2.27879e-06
+RESULT i2c.v33.rp1950.2.cb400p.tr_30_70 6.60956E-07
+RESULT i2c.v33.rp1950.2.cb400p.tr_swing 6.6096E-07
+RESULT i2c.v33.rp1950.2.cb400p.vol 0.0824917
+RESULT i2c.v33.rp1950.2.cb400p.isink_mA 1.64984
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 3221
+vol                 =  4.87690e-02
+tr                  =  1.41204e-07 targ=  2.19874e-06 trig=  2.05753e-06
+trs                 =  1.41203e-07 targ=  2.20121e-06 trig=  2.06001e-06
+RESULT i2c.v33.rp3333.3.cb50p.tr_30_70 1.41204E-07
+RESULT i2c.v33.rp3333.3.cb50p.tr_swing 1.41203E-07
+RESULT i2c.v33.rp3333.3.cb50p.vol 0.048769
+RESULT i2c.v33.rp3333.3.cb50p.isink_mA 0.975379
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 3221
+vol                 =  4.87690e-02
+tr                  =  2.82425e-07 targ=  2.39691e-06 trig=  2.11449e-06
+trs                 =  2.82424e-07 targ=  2.40188e-06 trig=  2.11945e-06
+RESULT i2c.v33.rp3333.3.cb100p.tr_30_70 2.82425E-07
+RESULT i2c.v33.rp3333.3.cb100p.tr_swing 2.82424E-07
+RESULT i2c.v33.rp3333.3.cb100p.vol 0.048769
+RESULT i2c.v33.rp3333.3.cb100p.isink_mA 0.975379
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 3221
+vol                 =  4.87690e-02
+tr                  =  5.64857e-07 targ=  2.79327e-06 trig=  2.22841e-06
+trs                 =  5.64856e-07 targ=  2.80320e-06 trig=  2.23834e-06
+RESULT i2c.v33.rp3333.3.cb200p.tr_30_70 5.64857E-07
+RESULT i2c.v33.rp3333.3.cb200p.tr_swing 5.64856E-07
+RESULT i2c.v33.rp3333.3.cb200p.vol 0.048769
+RESULT i2c.v33.rp3333.3.cb200p.isink_mA 0.975379
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 3221
+vol                 =  4.87690e-02
+tr                  =  8.47287e-07 targ=  3.18963e-06 trig=  2.34234e-06
+trs                 =  8.47286e-07 targ=  3.20452e-06 trig=  2.35723e-06
+RESULT i2c.v33.rp3333.3.cb300p.tr_30_70 8.47287E-07
+RESULT i2c.v33.rp3333.3.cb300p.tr_swing 8.47286E-07
+RESULT i2c.v33.rp3333.3.cb300p.vol 0.048769
+RESULT i2c.v33.rp3333.3.cb300p.isink_mA 0.975379
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 3221
+vol                 =  4.87690e-02
+tr                  =  1.12972e-06 targ=  3.58598e-06 trig=  2.45627e-06
+trs                 =  1.12972e-06 targ=  3.60583e-06 trig=  2.47612e-06
+RESULT i2c.v33.rp3333.3.cb400p.tr_30_70 1.12972E-06
+RESULT i2c.v33.rp3333.3.cb400p.tr_swing 1.12971E-06
+RESULT i2c.v33.rp3333.3.cb400p.vol 0.048769
+RESULT i2c.v33.rp3333.3.cb400p.isink_mA 0.975379
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.076987
+vdrv#branch                                  0
+v5#branch                          -0.00153974
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  7.69870e-02
+tr                  =  1.35436e-07 targ=  2.19053e-06 trig=  2.05510e-06
+trs                 =  1.35444e-07 targ=  2.19303e-06 trig=  2.05759e-06
+RESULT i2c.v5.rp3197.3.cb50p.tr_30_70 1.35436E-07
+RESULT i2c.v5.rp3197.3.cb50p.tr_swing 1.35444E-07
+RESULT i2c.v5.rp3197.3.cb50p.vol 0.076987
+RESULT i2c.v5.rp3197.3.cb50p.isink_mA 1.53974
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.076987
+vdrv#branch                                  0
+v5#branch                          -0.00153974
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  7.69870e-02
+tr                  =  2.70896e-07 targ=  2.38053e-06 trig=  2.10964e-06
+trs                 =  2.70897e-07 targ=  2.38550e-06 trig=  2.11460e-06
+RESULT i2c.v5.rp3197.3.cb100p.tr_30_70 2.70896E-07
+RESULT i2c.v5.rp3197.3.cb100p.tr_swing 2.70897E-07
+RESULT i2c.v5.rp3197.3.cb100p.vol 0.076987
+RESULT i2c.v5.rp3197.3.cb100p.isink_mA 1.53974
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.076987
+vdrv#branch                                  0
+v5#branch                          -0.00153974
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  7.69870e-02
+tr                  =  5.41806e-07 targ=  2.76052e-06 trig=  2.21872e-06
+trs                 =  5.41808e-07 targ=  2.77045e-06 trig=  2.22864e-06
+RESULT i2c.v5.rp3197.3.cb200p.tr_30_70 5.41806E-07
+RESULT i2c.v5.rp3197.3.cb200p.tr_swing 5.41808E-07
+RESULT i2c.v5.rp3197.3.cb200p.vol 0.076987
+RESULT i2c.v5.rp3197.3.cb200p.isink_mA 1.53974
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.076987
+vdrv#branch                                  0
+v5#branch                          -0.00153974
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  7.69870e-02
+tr                  =  8.12715e-07 targ=  3.14051e-06 trig=  2.32779e-06
+trs                 =  8.12718e-07 targ=  3.15539e-06 trig=  2.34268e-06
+RESULT i2c.v5.rp3197.3.cb300p.tr_30_70 8.12715E-07
+RESULT i2c.v5.rp3197.3.cb300p.tr_swing 8.12718E-07
+RESULT i2c.v5.rp3197.3.cb300p.vol 0.076987
+RESULT i2c.v5.rp3197.3.cb300p.isink_mA 1.53974
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.076987
+vdrv#branch                                  0
+v5#branch                          -0.00153974
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  7.69870e-02
+tr                  =  1.08362e-06 targ=  3.52049e-06 trig=  2.43687e-06
+trs                 =  1.08363e-06 targ=  3.54034e-06 trig=  2.45672e-06
+RESULT i2c.v5.rp3197.3.cb400p.tr_30_70 1.08362E-06
+RESULT i2c.v5.rp3197.3.cb400p.tr_swing 1.08363E-06
+RESULT i2c.v5.rp3197.3.cb400p.vol 0.076987
+RESULT i2c.v5.rp3197.3.cb400p.isink_mA 1.53974
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.049505
+vdrv#branch                                  0
+v5#branch                         -0.000990099
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  4.95050e-02
+tr                  =  2.11817e-07 targ=  2.29906e-06 trig=  2.08725e-06
+trs                 =  2.11817e-07 targ=  2.30155e-06 trig=  2.08973e-06
+RESULT i2c.v5.rp5000.cb50p.tr_30_70 2.11817E-07
+RESULT i2c.v5.rp5000.cb50p.tr_swing 2.11817E-07
+RESULT i2c.v5.rp5000.cb50p.vol 0.0495049
+RESULT i2c.v5.rp5000.cb50p.isink_mA 0.990099
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.049505
+vdrv#branch                                  0
+v5#branch                         -0.000990099
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  4.95050e-02
+tr                  =  4.23646e-07 targ=  2.59757e-06 trig=  2.17392e-06
+trs                 =  4.23646e-07 targ=  2.60254e-06 trig=  2.17890e-06
+RESULT i2c.v5.rp5000.cb100p.tr_30_70 4.23646E-07
+RESULT i2c.v5.rp5000.cb100p.tr_swing 4.23646E-07
+RESULT i2c.v5.rp5000.cb100p.vol 0.0495049
+RESULT i2c.v5.rp5000.cb100p.isink_mA 0.990099
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.049505
+vdrv#branch                                  0
+v5#branch                         -0.000990099
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  4.95050e-02
+tr                  =  8.47295e-07 targ=  3.19458e-06 trig=  2.34728e-06
+trs                 =  8.47296e-07 targ=  3.20453e-06 trig=  2.35723e-06
+RESULT i2c.v5.rp5000.cb200p.tr_30_70 8.47295E-07
+RESULT i2c.v5.rp5000.cb200p.tr_swing 8.47296E-07
+RESULT i2c.v5.rp5000.cb200p.vol 0.0495049
+RESULT i2c.v5.rp5000.cb200p.isink_mA 0.990099
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.049505
+vdrv#branch                                  0
+v5#branch                         -0.000990099
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  4.95050e-02
+tr                  =  1.27095e-06 targ=  3.79159e-06 trig=  2.52064e-06
+trs                 =  1.27095e-06 targ=  3.80651e-06 trig=  2.53557e-06
+RESULT i2c.v5.rp5000.cb300p.tr_30_70 1.27095E-06
+RESULT i2c.v5.rp5000.cb300p.tr_swing 1.27095E-06
+RESULT i2c.v5.rp5000.cb300p.vol 0.0495049
+RESULT i2c.v5.rp5000.cb300p.isink_mA 0.990099
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.049505
+vdrv#branch                                  0
+v5#branch                         -0.000990099
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  4.95050e-02
+tr                  =  1.69459e-06 targ=  4.38860e-06 trig=  2.69401e-06
+trs                 =  1.69459e-06 targ=  4.40850e-06 trig=  2.71390e-06
+RESULT i2c.v5.rp5000.cb400p.tr_30_70 1.69459E-06
+RESULT i2c.v5.rp5000.cb400p.tr_swing 1.69459E-06
+RESULT i2c.v5.rp5000.cb400p.vol 0.0495049
+RESULT i2c.v5.rp5000.cb400p.isink_mA 0.990099
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.128021
+vdrv#branch                                  0
+v5#branch                          -0.00256043
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  1.28021e-01
+tr                  =  8.05984e-08 targ=  2.11264e-06 trig=  2.03204e-06
+trs                 =  8.05835e-08 targ=  2.11509e-06 trig=  2.03451e-06
+RESULT i2c.v5.rp1902.8.cb50p.tr_30_70 8.05984E-08
+RESULT i2c.v5.rp1902.8.cb50p.tr_swing 8.05835E-08
+RESULT i2c.v5.rp1902.8.cb50p.vol 0.128021
+RESULT i2c.v5.rp1902.8.cb50p.isink_mA 2.56043
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.128021
+vdrv#branch                                  0
+v5#branch                          -0.00256043
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  1.28021e-01
+tr                  =  1.61208e-07 targ=  2.22471e-06 trig=  2.06350e-06
+trs                 =  1.61210e-07 targ=  2.22965e-06 trig=  2.06844e-06
+RESULT i2c.v5.rp1902.8.cb100p.tr_30_70 1.61208E-07
+RESULT i2c.v5.rp1902.8.cb100p.tr_swing 1.6121E-07
+RESULT i2c.v5.rp1902.8.cb100p.vol 0.128021
+RESULT i2c.v5.rp1902.8.cb100p.isink_mA 2.56043
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.128021
+vdrv#branch                                  0
+v5#branch                          -0.00256043
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  1.28021e-01
+tr                  =  3.22446e-07 targ=  2.44887e-06 trig=  2.12642e-06
+trs                 =  3.22448e-07 targ=  2.45874e-06 trig=  2.13629e-06
+RESULT i2c.v5.rp1902.8.cb200p.tr_30_70 3.22446E-07
+RESULT i2c.v5.rp1902.8.cb200p.tr_swing 3.22448E-07
+RESULT i2c.v5.rp1902.8.cb200p.vol 0.128021
+RESULT i2c.v5.rp1902.8.cb200p.isink_mA 2.56043
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.128021
+vdrv#branch                                  0
+v5#branch                          -0.00256043
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  1.28021e-01
+tr                  =  4.83670e-07 targ=  2.67303e-06 trig=  2.18936e-06
+trs                 =  4.83671e-07 targ=  2.68783e-06 trig=  2.20416e-06
+RESULT i2c.v5.rp1902.8.cb300p.tr_30_70 4.8367E-07
+RESULT i2c.v5.rp1902.8.cb300p.tr_swing 4.83671E-07
+RESULT i2c.v5.rp1902.8.cb300p.vol 0.128021
+RESULT i2c.v5.rp1902.8.cb300p.isink_mA 2.56043
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                  0.128021
+vdrv#branch                                  0
+v5#branch                          -0.00256043
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  1.28021e-01
+tr                  =  6.44893e-07 targ=  2.89718e-06 trig=  2.25229e-06
+trs                 =  6.44896e-07 targ=  2.91693e-06 trig=  2.27203e-06
+RESULT i2c.v5.rp1902.8.cb400p.tr_30_70 6.44893E-07
+RESULT i2c.v5.rp1902.8.cb400p.tr_swing 6.44896E-07
+RESULT i2c.v5.rp1902.8.cb400p.vol 0.128021
+RESULT i2c.v5.rp1902.8.cb400p.isink_mA 2.56043
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  2.48756e-02
+tr                  =  4.23645e-07 targ=  2.60005e-06 trig=  2.17640e-06
+trs                 =  4.23645e-07 targ=  2.60254e-06 trig=  2.17890e-06
+RESULT i2c.v5.rp10000.cb50p.tr_30_70 4.23645E-07
+RESULT i2c.v5.rp10000.cb50p.tr_swing 4.23645E-07
+RESULT i2c.v5.rp10000.cb50p.vol 0.0248756
+RESULT i2c.v5.rp10000.cb50p.isink_mA 0.497512
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  2.48756e-02
+tr                  =  8.47296e-07 targ=  3.19954e-06 trig=  2.35225e-06
+trs                 =  8.47295e-07 targ=  3.20453e-06 trig=  2.35723e-06
+RESULT i2c.v5.rp10000.cb100p.tr_30_70 8.47296E-07
+RESULT i2c.v5.rp10000.cb100p.tr_swing 8.47295E-07
+RESULT i2c.v5.rp10000.cb100p.vol 0.0248756
+RESULT i2c.v5.rp10000.cb100p.isink_mA 0.497512
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  2.48756e-02
+tr                  =  1.69459e-06 targ=  4.39853e-06 trig=  2.70393e-06
+trs                 =  1.69459e-06 targ=  4.40850e-06 trig=  2.71390e-06
+RESULT i2c.v5.rp10000.cb200p.tr_30_70 1.69459E-06
+RESULT i2c.v5.rp10000.cb200p.tr_swing 1.69459E-06
+RESULT i2c.v5.rp10000.cb200p.vol 0.0248756
+RESULT i2c.v5.rp10000.cb200p.isink_mA 0.497512
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  2.48756e-02
+tr                  =  2.54189e-06 targ=  5.59751e-06 trig=  3.05562e-06
+trs                 =  2.54189e-06 targ=  5.61247e-06 trig=  3.07058e-06
+RESULT i2c.v5.rp10000.cb300p.tr_30_70 2.54189E-06
+RESULT i2c.v5.rp10000.cb300p.tr_swing 2.54189E-06
+RESULT i2c.v5.rp10000.cb300p.vol 0.0248756
+RESULT i2c.v5.rp10000.cb300p.isink_mA 0.497512
+binary raw file "06_i2c_rise.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v33                                        3.3
+bus3                                  0.048769
+drv                                          1
+v5                                           5
+bus5                                 0.0248756
+vdrv#branch                                  0
+v5#branch                         -0.000497512
+v33#branch                        -0.000975379
+
+
+No. of Data Rows : 6021
+vol                 =  2.48756e-02
+tr                  =  3.38919e-06 targ=  6.79650e-06 trig=  3.40731e-06
+trs                 =  3.38919e-06 targ=  6.81644e-06 trig=  3.42725e-06
+RESULT i2c.v5.rp10000.cb400p.tr_30_70 3.38919E-06
+RESULT i2c.v5.rp10000.cb400p.tr_swing 3.38919E-06
+RESULT i2c.v5.rp10000.cb400p.vol 0.0248756
+RESULT i2c.v5.rp10000.cb400p.isink_mA 0.497512
+binary raw file "06_i2c_rise.raw"
+ngspice-47 done

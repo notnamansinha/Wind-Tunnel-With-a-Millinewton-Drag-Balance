@@ -1,0 +1,15 @@
+ENR206 open-collector PWM interface - generic model, not a fan motor model
+Vlogic gpio 0 PULSE(0 3.3 0 100n 100n 20u 40u)
+Rbase gpio base 1k
+Roff base 0 10k
+Q1 pwm base 0 QNPN
+Vpull pull 0 5.25
+Rpull pull pwm 1050
+Cinput pwm 0 100p
+.model QNPN NPN(Is=1e-14 Bf=50 Vaf=100 Cjc=10p Cje=20p Tf=1n Tr=20n)
+.tran 0 240u 0 20n
+.meas tran pwm_low FIND V(pwm) AT=10u
+.meas tran pwm_high FIND V(pwm) AT=30u
+.meas tran gpio_current FIND I(Rbase) AT=10u
+.save V(gpio) V(pwm) I(Rbase)
+.end

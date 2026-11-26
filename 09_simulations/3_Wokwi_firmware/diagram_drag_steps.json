@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "author": "ENR206 wind tunnel project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -246,
+      "left": 150,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "chip-bmp280-mock",
+      "id": "bmp",
+      "top": -77,
+      "left": 268,
+      "attrs": {}
+    },
+    {
+      "type": "chip-bmp280-mock",
+      "id": "bmp10",
+      "top": -77,
+      "left": 760,
+      "attrs": {
+        "address": "119",
+        "followPwm": "1",
+        "offsetPa": "4"
+      }
+    },
+    {
+      "type": "chip-ina219-mock",
+      "id": "ina",
+      "top": -5,
+      "left": 268,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu",
+      "top": 70,
+      "left": 262,
+      "attrs": {}
+    },
+    {
+      "type": "chip-hx711-drag-mock",
+      "id": "hx",
+      "top": 200,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "chip-fan-tach-mock",
+      "id": "tach",
+      "top": -62,
+      "left": -190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc",
+      "top": 40,
+      "left": -280,
+      "attrs": {
+        "beta": "3950",
+        "temperature": "24"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "knob",
+      "top": 170,
+      "left": -250,
+      "attrs": {
+        "value": "700"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "heatpot",
+      "top": 170,
+      "left": -130,
+      "attrs": {
+        "value": "300"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "la",
+      "top": -230,
+      "left": -260,
+      "attrs": {
+        "channelNames": "PWM_GPIO25,TACH_GPIO27,HX_SCK_GPIO26,HX_DT_GPIO33,SERVO_GPIO18,D5,D6,D7",
+        "filename": "enr206-logic"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_title",
+      "top": -300,
+      "left": -260,
+      "attrs": {
+        "text": "ENR206 R3.2 - drag + airspeed step check: MOCK HX711, MOCK U10 BMP280 and MOCK tach follow the fan duty"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_tach",
+      "top": -86,
+      "left": -260,
+      "attrs": {
+        "text": "MOCK fan tach follows the GPIO25 duty: 100 Hz = 3000 rpm at 100 % (2 PPR), 0 rpm when stopped"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_la",
+      "top": -150,
+      "left": -260,
+      "attrs": {
+        "text": "Logic analyser: D0 GPIO25 PWM (inverted), D1 GPIO27 tach, D2 HX SCK, D3 HX DT, D4 GPIO18"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_ntc",
+      "top": 18,
+      "left": -280,
+      "attrs": {
+        "text": "Ambient NTC (MF58, B=3950)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_knob",
+      "top": 290,
+      "left": -270,
+      "attrs": {
+        "text": "Speed knob GPIO34"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_heat",
+      "top": 312,
+      "left": -150,
+      "attrs": {
+        "text": "Heated-probe ADC stimulus GPIO32 (HOLD)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_bmp",
+      "top": -95,
+      "left": 360,
+      "attrs": {
+        "text": "MOCK BMP280 U5 0x76 (settling chamber; fixed ambient: 25.08 C, 100653 Pa)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_bmp10",
+      "top": -95,
+      "left": 850,
+      "attrs": {
+        "text": "MOCK BMP280 U10 0x77 (balance box): p = ambient + 4 Pa offset - 1.05 x 0.5 x 1.18 x v^2, v from the GPIO25 duty"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_ina",
+      "top": -23,
+      "left": 360,
+      "attrs": {
+        "text": "MOCK INA219 0x40 (fixed: 12.0 V, 300 mA)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_hx",
+      "top": 330,
+      "left": 230,
+      "attrs": {
+        "text": "MOCK HX711 + 1 kg cell + 12 mm cube drag (follows the GPIO25 duty; 19.2 counts/(m/s)^2, 25 counts noise)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_nosim",
+      "top": 360,
+      "left": -270,
+      "attrs": {
+        "text": "NOT simulated here: Q1 driver, fan, LM2596 bucks, fuse, SW1, level shifter, dividers, SG90 servo (SPICE / bench only)"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D21",
+      "lcd:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:D22",
+      "lcd:SCL",
+      "cyan",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "bmp:SCL",
+      "esp:D22",
+      "cyan",
+      []
+    ],
+    [
+      "bmp:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "bmp:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp10:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "bmp10:SCL",
+      "esp:D22",
+      "cyan",
+      []
+    ],
+    [
+      "bmp10:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "bmp10:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp10:PWM",
+      "esp:D25",
+      "green",
+      []
+    ],
+    [
+      "ina:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "ina:SCL",
+      "esp:D22",
+      "cyan",
+      []
+    ],
+    [
+      "ina:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ina:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mpu:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "mpu:SCL",
+      "esp:D22",
+      "cyan",
+      []
+    ],
+    [
+      "mpu:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "mpu:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mpu:AD0",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "hx:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "hx:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "hx:DOUT",
+      "esp:D33",
+      "violet",
+      []
+    ],
+    [
+      "hx:SCK",
+      "esp:D26",
+      "gray",
+      []
+    ],
+    [
+      "tach:TACH",
+      "esp:D27",
+      "orange",
+      []
+    ],
+    [
+      "tach:PWM",
+      "esp:D25",
+      "green",
+      []
+    ],
+    [
+      "tach:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "tach:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ntc:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ntc:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ntc:OUT",
+      "esp:D35",
+      "green",
+      []
+    ],
+    [
+      "knob:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "knob:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "knob:SIG",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "heatpot:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "heatpot:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "heatpot:SIG",
+      "esp:D32",
+      "yellow",
+      []
+    ],
+    [
+      "la:D0",
+      "esp:D25",
+      "green",
+      []
+    ],
+    [
+      "la:D1",
+      "esp:D27",
+      "orange",
+      []
+    ],
+    [
+      "la:D2",
+      "esp:D26",
+      "gray",
+      []
+    ],
+    [
+      "la:D3",
+      "esp:D33",
+      "violet",
+      []
+    ],
+    [
+      "la:D4",
+      "esp:D18",
+      "white",
+      []
+    ],
+    [
+      "la:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "hx:PWM",
+      "esp:D25",
+      "orange",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

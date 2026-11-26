@@ -1,0 +1,6 @@
+{
+  "name": "MOCK fan tach (follows the fan duty)",
+  "author": "ENR206 R3.2 (test stimulus: tach pulses from the GPIO25 duty, 0 rpm when stopped)",
+  "pins": ["VCC", "GND", "PWM", "TACH"],
+  "controls": []
+}

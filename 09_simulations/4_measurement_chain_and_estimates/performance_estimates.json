@@ -1,0 +1,104 @@
+{
+ "test_area_mm2": 4900.0,
+ "blockage_model_plus_sting_pct": 4.12,
+ "blockage_each_probe_station_pct": 1.04,
+ "drag_cd1_V2": {
+  "N": 0.000346,
+  "gram_force": 0.035,
+  "Re_model": 1579
+ },
+ "drag_cd1_V3": {
+  "N": 0.000778,
+  "gram_force": 0.079,
+  "Re_model": 2368
+ },
+ "drag_cd1_V4": {
+  "N": 0.001382,
+  "gram_force": 0.141,
+  "Re_model": 3158
+ },
+ "drag_cd1_V5": {
+  "N": 0.00216,
+  "gram_force": 0.22,
+  "Re_model": 3947
+ },
+ "BL_eq26_at_model_mm_V3": 2.98,
+ "BL_eq26_at_model_mm_V5": 2.31,
+ "rho_example": {
+  "rho": 1.1688,
+  "u_rel_pct": 0.35
+ },
+ "base": {
+  "acrylic": {
+   "longest_span_mm": 246.7,
+   "deflection_mm": 0.54,
+   "stress_MPa": 0.51
+  },
+  "MDF": {
+   "longest_span_mm": 246.7,
+   "deflection_mm": 0.58,
+   "stress_MPa": 0.51
+  }
+ },
+ "airspeed_pair": {
+  "tap_mm": {
+   "x": 57.0,
+   "z": 120.0,
+   "d": 2.0
+  },
+  "pod_mm": {
+   "x": [
+    32.0,
+    66.0
+   ],
+   "y": [
+    73.0,
+    85.0
+   ],
+   "z": [
+    106.0,
+    134.0
+   ],
+   "cavity_x": [
+    35.0,
+    63.0
+   ],
+   "cavity_z": [
+    109.0,
+    131.0
+   ]
+  },
+  "tap_inside_cavity": true,
+  "tap_to_cavity_end_mm": 5.0,
+  "pod_to_J1_face_mm": 7.0,
+  "J1_bolts_in_pod_footprint_YZ": [
+   [
+    80.5,
+    120.0
+   ]
+  ],
+  "pod_to_bolt_head_mm": 3.5,
+  "pod_to_bolt_end_if_nut_upstream_mm": 1.8,
+  "u10_mm": {
+   "x": [
+    336.0,
+    351.0
+   ],
+   "y": [
+    32.0,
+    35.0
+   ],
+   "z": [
+    52.0,
+    63.5
+   ]
+  },
+  "u10_to_box_end_wall_mm": 2.16,
+  "u10_above_cable_hole_mm": 6.5,
+  "cable_hole_mm": {
+   "x": 341.16,
+   "z": 42.5,
+   "d": 6.0
+  }
+ }
+}

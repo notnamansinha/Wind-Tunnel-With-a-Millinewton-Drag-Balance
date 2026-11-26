@@ -1,0 +1,49 @@
+08 Power budget (calculation, not SPICE) - final parts R3.1
+Sources: DS = datasheet, SIM = SPICE deck, CALC = calculation, ASSUMED = measure
+
+[12V] 12 V loads other than the LM2596 inputs (after F1/D1/SW1)
+  Fan Arctic P12 Pro                                       typ  330.000 mA   max  330.000 mA   (DS Arctic P12 Pro spec sheet (research/datasheets): 'Current 0.33 A' at 12 V (rated))
+  Heated probe R7 + RT2 (HOLD)                             typ    0.908 mA   max    2.681 mA   (SIM deck 04: 12 V, RT2 = 10 k at 25 C (typ) / 12.6 V, RT2 shorted (max))
+  INA219 VIN+/VIN- input bias                              typ    0.020 mA   max    0.040 mA   (DS TI INA219 SBOS448: input bias current ~20 uA)
+  SUM                                                      typ  330.928 mA   max  332.721 mA
+
+[5V] 5V_AUX = LM2596 #1 output
+  JHD162A LCD logic (HD44780-type controller)              typ    1.500 mA   max    3.000 mA   (DS JHD162A spec (Jinghua): IDD 1.5 mA typ / 3.0 mA max at VDD 5 V)
+  JHD162A LED backlight (via backpack transistor)          typ   30.000 mA   max  120.000 mA   (ASSUMED: typ 30 mA (typical blue 1602 + backpack); max 120 mA (16x2 LED backlights list IF 100-130 mA; JHD162A backlight table not readable) - MEASURE)
+  PCF8574 backpack (IC + backlight transistor base drive)  typ    0.100 mA   max    0.400 mA   (DS TI PCF8574 SCPS068K: ICC 40 uA typ / 100 uA max at 100 kHz; + ASSUMED <= 0.3 mA base drive from P3)
+  Backpack I2C pull-ups 2 x 4.7 k (when SDA/SCL low)       typ    0.200 mA   max    2.130 mA   (CALC 5 V / 4.7 k = 1.06 mA per line held low (pull-up value ASSUMED - measure SDA-VCC unpowered))
+  HX711 chip (analog incl. regulator + digital)            typ    1.500 mA   max    1.500 mA   (DS Avia HX711 datasheet Table 2: analog 1400 uA + digital 100 uA, normal operation (no max given))
+  1 kg load-cell bridge excitation (AVDD ~4.3 V)           typ    4.300 mA   max    4.800 mA   (CALC green module AVDD = 1.25 V x (1 + 20 k / 8.2 k) = 4.30 V across an ASSUMED ~1 k bridge (0.9 k for max) - cell resistance not measured)
+  HX711 module AVDD divider 20 k + 8.2 k                   typ    0.150 mA   max    0.150 mA   (CALC 4.3 V / 28.2 k)
+  Level converter HV pull-ups 4 x 10 k (when low)          typ    0.800 mA   max    2.000 mA   (CALC 0.5 mA per HV line held low; typ: HX711 SCK idles low (0.5) + others ~0.3)
+  SUM                                                      typ   38.550 mA   max  133.980 mA
+
+[3V3] 3V3 = ESP32 DevKit regulator (from laptop USB)
+  ESP32-WROOM-32, 240 MHz, Wi-Fi/BT off                    typ   30.000 mA   max   68.000 mA   (DS Espressif ESP32 datasheet, modem-sleep 240 MHz: 30-68 mA (firmware never starts the radio))
+  DevKit power LED                                         typ    2.000 mA   max    3.000 mA   (ASSUMED (LED + series resistor on 3V3))
+  GY-BMP280 (normal mode, x16 p / x2 T, 63 ms standby)     typ    0.600 mA   max    1.120 mA   (DS Bosch BMP280 BST-BMP280-DS001: IDD peak during pressure measurement 720 uA typ / 1120 uA max (typ = ~80 % duty with the firmware's x16 oversampling))
+  CJMCU-219 INA219 logic                                   typ    0.700 mA   max    1.000 mA   (DS TI INA219 SBOS448: IQ 0.7 mA typ, 1 mA max)
+  GY-521 MPU6050 (OPTIONAL) incl. board LED                typ    4.900 mA   max    5.400 mA   (DS InvenSense PS-MPU-6000A: gyro + accel 3.9 mA; + ASSUMED ~1-1.5 mA GY-521 power LED)
+  Ambient NTC divider R6 + RT1 (MF58 B3950)                typ    0.165 mA   max    0.264 mA   (SIM deck 03: 25 C (typ) / maximum over 0-60 C (60 C))
+  Knob pot 10 k                                            typ    0.330 mA   max    0.330 mA   (CALC 3.3 V / 10 k)
+  Tach pull-up R3 (when tach low)                          typ    0.165 mA   max    0.330 mA   (CALC 3.3 V / 10 k, 50 % duty typ)
+  I2C 3.3 V pull-ups (1.95 k per line, when low)           typ    0.300 mA   max    3.300 mA   (SIM deck 06: sink current per line low; both lines low = max (typ: bus idle most of the time))
+  Converter LV pull-ups ch 3-4 (HX711, when low)           typ    0.330 mA   max    0.660 mA   (CALC 3.3 V / 10 k per line low; SCK idles low)
+  GPIO25 base drive to Q1 (when on)                        typ    1.238 mA   max    2.476 mA   (SIM deck 01: GPIO current with Q1 on)
+  SUM                                                      typ   40.728 mA   max   85.880 mA
+
+[USB] USB 5 V extra (on top of the 3V3 rail)
+  USB-UART bridge (CP2102 on DevKit V1)                    typ   20.000 mA   max   26.000 mA   (DS Silicon Labs CP2102: supply current, normal operation 20 mA typ / 26 mA max (CH340 boards draw less))
+  AMS1117-3.3 quiescent                                    typ    5.000 mA   max   10.000 mA   (DS AMS1117: quiescent current 5 mA typ / 10 mA max)
+  SUM                                                      typ   25.000 mA   max   36.000 mA
+
+USB port total (3V3 rail + bridge + regulator): typ 65.7 mA, max 121.9 mA of 500 mA
+LM2596 #1 worst input power (used in deck 11): 1.07 W
+
+12 V rail scenarios (fan + heated probe + LM2596 #1 input [+ LM2596 #2 for the servo]):
+  normal, LM2596 #2 spare      5V_AUX   38.5 mA, LM2596 #1 in   28.9 mA (eff 0.70); 12 V total  359.9 mA = 36 % of the 1 A fuse, 18 % of the 2 A adapter; <= 75 % derated: True
+  worst, LM2596 #2 spare       5V_AUX  134.0 mA, LM2596 #1 in   93.2 mA (eff 0.70); 12 V total  425.9 mA = 43 % of the 1 A fuse, 21 % of the 2 A adapter; <= 75 % derated: True
+  servo idle (LM2596 #2)       5V_AUX  134.0 mA, LM2596 #1 in   93.2 mA (eff 0.70), LM2596 #2 in   16.2 mA (servo 10 mA); 12 V total  442.1 mA = 44 % of the 1 A fuse, 22 % of the 2 A adapter; <= 75 % derated: True
+  servo moving (LM2596 #2)     5V_AUX  134.0 mA, LM2596 #1 in   93.2 mA (eff 0.70), LM2596 #2 in  165.3 mA (servo 250 mA); 12 V total  591.2 mA = 59 % of the 1 A fuse, 30 % of the 2 A adapter; <= 75 % derated: True
+  servo stalled (LM2596 #2)    5V_AUX  134.0 mA, LM2596 #1 in   93.2 mA (eff 0.70), LM2596 #2 in  390.4 mA (servo 700 mA); 12 V total  816.4 mA = 82 % of the 1 A fuse, 41 % of the 2 A adapter; <= 75 % derated: False
+INA219 as configured by the firmware (ina219.begin(): PGA /8, +/-320 mV, 0.1 ohm): full scale 3.20 A, current LSB 0.1 mA; fan 0.33 A -> 33 mV

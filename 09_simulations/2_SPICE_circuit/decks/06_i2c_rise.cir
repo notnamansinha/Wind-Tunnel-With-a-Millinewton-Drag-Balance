@@ -1,0 +1,97 @@
+* 06 I2C rise time (RC, one side at a time) - realistic module pull-ups vs bus capacitance, 3.3 V and 5 V sides
+*
+* R3.2 - TO RE-RUN WITH NGSPICE: this deck was edited on a PC without ngspice. out/06_i2c_rise.log, out/results.json,
+* out/key_numbers.txt and plots/06_i2c_rise.png are still the R3.1 run (1.95 k / 3.33 k). Hand calculation of the
+* R3.2 values (2.423 k / 3.333 k): 06_i2c_rise_R3.2_hand_calc.md (next to this deck).
+*
+* Final parts (R3.2 = R3.1 + U10, the second GY-BMP280 at 0x77, with U10's SDA / SCL pull-ups LIFTED - PENDING_CHANGES row 6, applied
+* 4 Nov 2026; U5's pair is lifted too when the bus still measures under 2.2 k). Module pull-up values are ASSUMED (not on any datasheet - measure each module's
+* SDA-VCC and SCL-VCC resistance with a meter, unpowered and unplugged):
+*   3.3 V bus (GPIO21/22): GY-BMP280 U5 10 k (lifted in case A), GY-BMP280 U10 (pull-ups lifted), CJMCU-219 INA219 10 k,
+*                          GY-521 MPU6050 4.7 k (OPTIONAL), 4-ch BSS138 level converter LV side 10 k (channels 1-2)
+*     A  MPU6050 fitted, U5 + U10 pull-ups lifted  = INA 10k || MPU 4.7k || LV 10k   = 2.423 k  (R3.1: 1.950 k)
+*     B  MPU6050 not fitted, U10 pull-ups lifted   = U5 10k || INA 10k || LV 10k    = 3.333 k  (= R3.1 case B)
+*     Acceptance on the real bus (meter, power off, red on 3V3, black on SDA / SCL): 2.2 - 4.0 k.
+*   5 V LCD side: converter HV side 10 k; JHD162A LCD with black "MH" PCF8574 backpack on 5 V, which HAS
+*   its own pull-ups (ASSUMED 4.7 k to 5 V on SDA and SCL). R10/R11 stay DNP.
+*     F  converter 10 k || backpack 4.7 k (realistic)       = 3.197 k
+*     K  converter 10 k || backpack 10 k (if it measures 10 k) = 5.000 k
+*     J  F + R10/R11 4.7 k wrongly fitted as well          = 1.903 k
+*     E  converter 10 k only (backpack without pull-ups)   = 10 k (reference only)
+* Bus capacitance: 50, 100, 200, 300, 400 pF (400 pF = I2C and PCF8574 maximum).
+* Driver: open-drain switch, 50 ohm on, released at t = 2 us. ESP32 internal pull-ups (~45 k) ignored
+* (conservative). This is the first-order RC check per side: on the 5 V side the BSS138 is off while the
+* line rises above ~2 V, so the HV pull-ups alone charge the HV capacitance; deck 07 checks the real shifter.
+* Rise time, two definitions (both reported):
+*   tr_abs   = 0.3 VDD -> 0.7 VDD (I2C UM10204 definition: VIL max -> VIH min)
+*   tr_swing = 30 % -> 70 % of the actual swing from the low level VOL to VDD
+* Criterion: <= 1000 ns (I2C standard mode, 100 kHz; Wire.setClock(100000); PCF8574 is a 100 kHz part with
+* ticr <= 1 us). 300 ns (fast mode) shown for reference.
+* Also reported: sink current when low, (VDD - VOL)/Rp, against the 3 mA standard-mode IOL, and (R3.2) the same at
+* the IOL test level VOL = 0.4 V: (VDD - 0.4)/Rp. This is this side's pull-ups only; through the BSS138 channel the
+* 5 V side's pull-ups add to the LCD lines (deck 07 DC check).
+*
+* Outputs: 06_i2c_rise.raw (binary; one plot per case in loop order), RESULT lines in the log.
+
+.model SWOD SW(VT=0.5 VH=0.1 RON=50 ROFF=1e12)
+
+* ---- 3.3 V bus
+V33  v33 0 DC 3.3
+RP3  v33 bus3 1.6319k
+CB3  bus3 0 100p
+SD3  bus3 0 drv 0 SWOD
+* ---- 5 V LCD side
+V5   v5 0 DC 5
+RP5  v5 bus5 10k
+CB5  bus5 0 100p
+SD5  bus5 0 drv 0 SWOD
+* driver control: on (line low) until 2 us, then released
+VDRV drv 0 PWL(0 1 2u 1 2.001u 0)
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+foreach rp 2422.7 3333.3
+  alter rp3 = $rp
+  foreach cb 50p 100p 200p 300p 400p
+    alter cb3 = $cb
+    tran 5n 16u 0 5n
+    meas tran vol find v(bus3) at=1.5u
+    let v30 = vol + 0.3*(3.3-vol)
+    let v70 = vol + 0.7*(3.3-vol)
+    meas tran tr trig v(bus3) val=0.99 rise=1 targ v(bus3) val=2.31 rise=1
+    meas tran trs trig v(bus3) val=$&v30 rise=1 targ v(bus3) val=$&v70 rise=1
+    let isink = (3.3-vol)/$rp*1000
+    let isink04 = (3.3-0.4)/$rp*1000
+    echo "RESULT i2c.v33.rp{$rp}.cb{$cb}.tr_30_70 $&tr"
+    echo "RESULT i2c.v33.rp{$rp}.cb{$cb}.tr_swing $&trs"
+    echo "RESULT i2c.v33.rp{$rp}.cb{$cb}.vol $&vol"
+    echo "RESULT i2c.v33.rp{$rp}.cb{$cb}.isink_mA $&isink"
+    echo "RESULT i2c.v33.rp{$rp}.cb{$cb}.isink_vol0v4_mA $&isink04"
+    write 06_i2c_rise.raw v(bus3)
+  end
+end
+
+foreach rp 3197.3 5000 1902.8 10000
+  alter rp5 = $rp
+  foreach cb 50p 100p 200p 300p 400p
+    alter cb5 = $cb
+    tran 5n 30u 0 5n
+    meas tran vol find v(bus5) at=1.5u
+    let v30 = vol + 0.3*(5-vol)
+    let v70 = vol + 0.7*(5-vol)
+    meas tran tr trig v(bus5) val=1.5 rise=1 targ v(bus5) val=3.5 rise=1
+    meas tran trs trig v(bus5) val=$&v30 rise=1 targ v(bus5) val=$&v70 rise=1
+    let isink = (5-vol)/$rp*1000
+    echo "RESULT i2c.v5.rp{$rp}.cb{$cb}.tr_30_70 $&tr"
+    echo "RESULT i2c.v5.rp{$rp}.cb{$cb}.tr_swing $&trs"
+    echo "RESULT i2c.v5.rp{$rp}.cb{$cb}.vol $&vol"
+    echo "RESULT i2c.v5.rp{$rp}.cb{$cb}.isink_mA $&isink"
+    write 06_i2c_rise.raw v(bus5)
+  end
+end
+quit
+.endc
+.end

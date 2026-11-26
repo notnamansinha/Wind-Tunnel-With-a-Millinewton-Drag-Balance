@@ -1,0 +1,149 @@
+* 05 RC filters - knob C3 100 nF (10k pot) and ambient NTC C4 100 nF, with an ADC sampling load
+*
+* Circuits (design/ELECTRICAL_NOTES.md):
+*   Knob : 10 k pot 3V3 - wiper - GND -> GPIO34, C3 100 nF wiper-GND.
+*          Copy A at mid travel (x = 0.5, source resistance 2.5 k = worst case for the filter corner).
+*          Copy B at x = 2/3 (2.2 V, 2.22 k: largest V x R product = worst case for sampling droop).
+*   NTC  : 3V3 - R6 10k - NTC_AMB - RT1 - GND, C4 100 nF. RT1 fixed at its 0 C value (33.6 k, MF58 B 3950),
+*          worst case for sampling droop (highest node voltage x source resistance in 0-60 C).
+*
+* ESP32 ADC sampling model - ASSUMED, Espressif does not publish the SAR input network:
+*   sample capacitor 20 pF, switch resistance 1 k, 0.5 us sampling window, and the capacitor
+*   pre-discharged to 0 V before every sample (worst case: the previous mux channel was at 0 V).
+*   Two sample rates: 20 kS/s continuous (aggressive analogRead loop) and 1 kS/s.
+*   LSB size used for reporting: about 0.8 mV (12 bit, ~3.1 V full scale at 11 dB attenuation).
+*
+* AC analysis: 3V3 supply carries AC 1 V; |H(f)|/|H(0)| gives the low-pass shape seen by any
+*   disturbance entering through the divider (e.g. 25 kHz fan PWM pickup). Corner and attenuation at
+*   25 kHz reported for knob x = 0.1 / 0.5 and NTC at 0 / 25 / 60 C.
+*
+* Outputs: 05_rc_filters.raw (binary; tran 20 kS/s, tran 1 kS/s, AC knob x=0.1, 0.5, AC NTC 0/25/60 C),
+*          RESULT lines in the log.
+
+.model SWS SW(VT=0.5 VH=0.1 RON=1k ROFF=1e12)
+
+V33   v33 0 DC 3.3 AC 1
+* ---- knob copy A (x = 0.5)
+RTA   v33 wa 5k
+RBA   wa 0 5k
+C3A   wa 0 100n
+SA    wa csa smp 0 SWS
+CSA   csa 0 20p
+SAR   csa 0 rst 0 SWS
+* ---- knob copy B (x = 2/3)
+RTB   v33 wb 3.3333k
+RBB   wb 0 6.6667k
+C3B   wb 0 100n
+SB    wb csb smp 0 SWS
+CSB   csb 0 20p
+SBR   csb 0 rst 0 SWS
+* ---- ambient NTC at 0 C
+R6    v33 wn 10k
+RNTC  wn 0 33.6k
+* (RNTC set to the exact B-equation 0 C value in .control)
+C4    wn 0 100n
+SN    wn csn smp 0 SWS
+CSN   csn 0 20p
+SNR   csn 0 rst 0 SWS
+* ---- sampler control: reset 1 us, then sample 0.5 us; period set in .control
+VSMP  smp 0 PULSE(0 1 12u 1n 1n 0.5u 50u)
+VRST  rst 0 PULSE(0 1 10u 1n 1n 1u 50u)
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+* exact NTC values from the B equation, kept as shell variables (survive plot changes)
+let rn0  = 10k*exp(3950*(1/273.15 - 1/298.15))
+let rn60 = 10k*exp(3950*(1/333.15 - 1/298.15))
+let vn0  = 3.3*rn0/(10k+rn0)
+set rn0s  = "$&rn0"
+set rn60s = "$&rn60"
+set vn0s  = "$&vn0"
+alter rntc = $rn0s
+echo "RESULT rc.ntc.r_0C $rn0s"
+echo "RESULT rc.ntc.r_60C $rn60s"
+echo "RESULT rc.ntc.videal_0C $vn0s"
+
+* ---- sampling transient, 20 kS/s continuous: 5 ms, 100 samples (last window ends 4.9625 ms)
+alter @vsmp[pulse] = [ 0 1 12u 1n 1n 0.5u 50u ]
+alter @vrst[pulse] = [ 0 1 10u 1n 1n 1u 50u ]
+tran 0.1u 5m 0 0.1u
+meas tran sa find v(csa) at=4.9625m
+meas tran sb find v(csb) at=4.9625m
+meas tran sn find v(csn) at=4.9625m
+meas tran na min v(wa) from=4m to=5m
+meas tran nb min v(wb) from=4m to=5m
+meas tran nn min v(wn) from=4m to=5m
+let ea = (sa-1.65)*1000
+let eb = (sb-2.2)*1000
+let en = (sn-$vn0s)*1000
+let da = (na-1.65)*1000
+let db = (nb-2.2)*1000
+let dn = (nn-$vn0s)*1000
+echo "RESULT rc.s20k.knob_x0.5.sample_err_mV $&ea"
+echo "RESULT rc.s20k.knob_x0.667.sample_err_mV $&eb"
+echo "RESULT rc.s20k.ntc_0C.sample_err_mV $&en"
+echo "RESULT rc.s20k.knob_x0.5.node_min_err_mV $&da"
+echo "RESULT rc.s20k.knob_x0.667.node_min_err_mV $&db"
+echo "RESULT rc.s20k.ntc_0C.node_min_err_mV $&dn"
+write 05_rc_filters.raw v(wa) v(csa) v(wb) v(csb) v(wn) v(csn) v(smp)
+
+* ---- sampling transient, 1 kS/s: 20 ms, 20 samples (last window ends 19.0125 ms)
+alter @vsmp[pulse] = [ 0 1 12u 1n 1n 0.5u 1m ]
+alter @vrst[pulse] = [ 0 1 10u 1n 1n 1u 1m ]
+tran 0.25u 20m 0 0.25u
+meas tran sa find v(csa) at=19.0125m
+meas tran sb find v(csb) at=19.0125m
+meas tran sn find v(csn) at=19.0125m
+meas tran na min v(wa) from=18m to=20m
+meas tran nb min v(wb) from=18m to=20m
+meas tran nn min v(wn) from=18m to=20m
+let ea = (sa-1.65)*1000
+let eb = (sb-2.2)*1000
+let en = (sn-$vn0s)*1000
+let da = (na-1.65)*1000
+let db = (nb-2.2)*1000
+let dn = (nn-$vn0s)*1000
+echo "RESULT rc.s1k.knob_x0.5.sample_err_mV $&ea"
+echo "RESULT rc.s1k.knob_x0.667.sample_err_mV $&eb"
+echo "RESULT rc.s1k.ntc_0C.sample_err_mV $&en"
+echo "RESULT rc.s1k.knob_x0.5.node_min_err_mV $&da"
+echo "RESULT rc.s1k.knob_x0.667.node_min_err_mV $&db"
+echo "RESULT rc.s1k.ntc_0C.node_min_err_mV $&dn"
+write 05_rc_filters.raw v(wa) v(csa) v(wb) v(csb) v(wn) v(csn) v(smp)
+
+* ---- AC response (sampler idle: switches open)
+alter @vsmp[pulse] = [ 0 0 0 1n 1n 1 2 ]
+alter @vrst[pulse] = [ 0 0 0 1n 1n 1 2 ]
+foreach x 0.1 0.5
+  let rt = 10k*(1-$x)
+  let rb = 10k*$x
+  alter rta = $&rt
+  alter rba = $&rb
+  ac dec 50 1 1meg
+  let h = mag(v(wa))/mag(v(wa)[0])
+  meas ac fc when h=0.70711 fall=1
+  meas ac h25k find h at=25k
+  let a25 = 20*log10(h25k)
+  echo "RESULT rc.ac.knob_x{$x}.fc_Hz $&fc"
+  echo "RESULT rc.ac.knob_x{$x}.att_25kHz_dB $&a25"
+  write 05_rc_filters.raw h
+end
+alter rta = 5k
+alter rba = 5k
+foreach rn $rn0s 10000 $rn60s
+  alter rntc = $rn
+  ac dec 50 1 1meg
+  let h = mag(v(wn))/mag(v(wn)[0])
+  meas ac fc when h=0.70711 fall=1
+  meas ac h25k find h at=25k
+  let a25 = 20*log10(h25k)
+  echo "RESULT rc.ac.ntc_R{$rn}.fc_Hz $&fc"
+  echo "RESULT rc.ac.ntc_R{$rn}.att_25kHz_dB $&a25"
+  write 05_rc_filters.raw h
+end
+quit
+.endc
+.end

@@ -1,0 +1,14 @@
+ENR206 held heated probe - electrical divider limits only
+.param RT=10000
+V12 supply 0 12
+Rlimit supply heat 4700
+Rntc heat 0 {RT}
+Rtop heat adc 47000
+Rbottom adc 0 10000
+Cfilter adc 0 100n
+.step param RT list 100 1000 4700 10000 100000 1e12
+.op
+.meas op adc_voltage PARAM V(adc)
+.meas op bead_power PARAM V(heat)*V(heat)/RT
+.save V(heat) V(adc)
+.end

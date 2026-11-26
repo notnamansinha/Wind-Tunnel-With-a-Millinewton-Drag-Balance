@@ -1,0 +1,115 @@
+* 04 Heated probe (HOLD) - 12V_SW -> R7 4.7k -> HEAT_NODE -> RT2 NTC -> GND; HEAT_NODE -> R8 47k -> NTC_HEAT -> R9 10k
+*
+* Status: HOLD in design (bead power rating unknown). This deck checks the electrical limits only:
+*         no thermal model, so the bead's actual operating temperature / airspeed response is NOT simulated.
+*
+* Copy A (nodes heat, adc): RT2 = 10^V(lgr) ohm, so a DC sweep of VLGR gives a log-spaced resistance sweep
+*                           (100 ohm .. 1 Mohm); open = 1e12 ohm, short = 1e-3 ohm via operating points.
+* Copy B (nodes heatt, adct): RT2 = B-equation NTC (R25 10 k, B 3950 K: same MF58 type as RT1 if fitted) vs temperature
+*                           (node "t" = degC), DC sweep 0..150 C -> bead power vs temperature.
+* Supply: 11.4 / 12.0 / 12.6 V (adapter tolerance band from the brief).
+* Tolerance worst case for the ADC maximum: R7 -5 %, R8 -5 %, R9 +5 % at 12.6 V with the NTC open.
+* Settling (copy C): 12 V switched on at t = 1 ms (1 us ramp), C5 charges through the divider; NTC 10 k and open.
+*
+* Outputs: 04_heated_probe.raw (binary; R-sweeps x3 supplies, T-sweeps x3 supplies, 2 settling transients),
+*          RESULT lines in the log.
+
+V12  v12 0 DC 12
+* --- copy A: resistance-swept bead
+R7   v12 heat 4.7k
+BRT2 heat 0 I = V(heat) / exp(2.302585093*V(lgr))
+VLGR lgr 0 DC 4
+R8   heat adc 47k
+R9   adc 0 10k
+C5   adc 0 100n
+* --- copy B: temperature-swept bead
+R7T  v12 heatt 4.7k
+BRTT heatt 0 I = V(heatt) / (10k*exp(3950*(1/(V(t)+273.15) - 1/298.15)))
+VT   t 0 DC 25
+R8T  heatt adct 47k
+R9T  adct 0 10k
+C5T  adct 0 100n
+* --- copy C: settling transient, 12 V switched on at 1 ms (bead resistance from V(lgr) as copy A)
+V12S v12s 0 PWL(0 0 1m 0 1.001m 12)
+R7S  v12s heats 4.7k
+BRTS heats 0 I = V(heats) / exp(2.302585093*V(lgr))
+R8S  heats adcs 47k
+R9S  adcs 0 10k
+C5S  adcs 0 100n
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+foreach vs 11.4 12.0 12.6
+  alter v12 dc = $vs
+  * --- ADC node and bead power vs bead resistance (log sweep 100 ohm .. 1 Mohm)
+  dc vlgr 2 6 0.02
+  let r_ntc = exp(2.302585093*v(lgr))
+  let p_bead_mw = v(heat)*v(heat)/r_ntc*1000
+  let i_r7_ma = (v(v12)-v(heat))/4.7k*1000
+  meas dc pmax max p_bead_mw
+  meas dc vadcmax max v(adc)
+  echo "RESULT heat.vs{$vs}.rsweep.p_bead_max_mW $&pmax"
+  write 04_heated_probe.raw v(heat) v(adc) r_ntc p_bead_mw i_r7_ma
+  * --- bead power vs temperature (copy B)
+  dc vt 0 150 1
+  let r_ntct = 10k*exp(3950*(1/(v(t)+273.15) - 1/298.15))
+  let p_bead_t_mw = v(heatt)*v(heatt)/r_ntct*1000
+  meas dc pmaxt max p_bead_t_mw
+  meas dc vadc25 find v(adct) at=25
+  meas dc p25 find p_bead_t_mw at=25
+  meas dc vheat25 find v(heatt) at=25
+  echo "RESULT heat.vs{$vs}.tsweep.p_bead_max_mW $&pmaxt"
+  echo "RESULT heat.vs{$vs}.tsweep.p_bead_25C_mW $&p25"
+  echo "RESULT heat.vs{$vs}.tsweep.vadc_25C $&vadc25"
+  echo "RESULT heat.vs{$vs}.tsweep.vheat_25C $&vheat25"
+  write 04_heated_probe.raw v(heatt) v(adct) r_ntct p_bead_t_mw
+  * --- fault cases: NTC open (1e12 ohm) and short (1e-3 ohm)
+  alter vlgr dc = 12
+  op
+  echo "RESULT heat.vs{$vs}.open.vadc $&v(adc)"
+  echo "RESULT heat.vs{$vs}.open.vheat $&v(heat)"
+  alter vlgr dc = -3
+  op
+  let ish = (v(v12)-v(heat))/4.7k*1000
+  let pr7 = (v(v12)-v(heat))*(v(v12)-v(heat))/4.7k*1000
+  echo "RESULT heat.vs{$vs}.short.vadc $&v(adc)"
+  echo "RESULT heat.vs{$vs}.short.i_r7_mA $&ish"
+  echo "RESULT heat.vs{$vs}.short.p_r7_mW $&pr7"
+  alter vlgr dc = 4
+end
+
+* --- tolerance worst case for the ADC maximum (12.6 V, NTC open)
+alter v12 dc = 12.6
+alter r7 = 4465
+alter r8 = 44650
+alter r9 = 10500
+alter vlgr dc = 12
+op
+echo "RESULT heat.worst.open_12v6_tol.vadc $&v(adc)"
+alter r7 = 4.7k
+alter r8 = 47k
+alter r9 = 10k
+
+* --- RC settling with C5: 12 V switched on at 1 ms
+foreach lg 4 12
+  alter vlgr dc = $lg
+  tran 1u 15m 0 1u
+  meas tran vfin find v(adcs) at=15m
+  let v63 = 0.632*vfin
+  let v99 = 0.99*vfin
+  meas tran t63 when v(adcs)=$&v63 rise=1
+  meas tran t99 when v(adcs)=$&v99 rise=1
+  * times referred to the supply switch-on at 1.000 ms
+  let t63c = t63 - 1e-3
+  let t99c = t99 - 1e-3
+  echo "RESULT heat.settle.lgr{$lg}.vfinal $&vfin"
+  echo "RESULT heat.settle.lgr{$lg}.t63_after_on $&t63c"
+  echo "RESULT heat.settle.lgr{$lg}.t99_after_on $&t99c"
+  write 04_heated_probe.raw v(adcs) v(heats) v(v12s)
+end
+quit
+.endc
+.end

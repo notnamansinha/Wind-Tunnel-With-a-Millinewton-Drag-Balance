@@ -1,0 +1,48 @@
+Host check of the R3.2 MOCK chips bmp280-mock.chip.c (U5 0x76 ambient + U10 0x77 following the duty, offsetPa 4) and fan-tach-mock.chip.c (not a Wokwi run).
+Date: 2026-11-03T16:36:34+05:30. Compiler: gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0. Source: bmp280_dp_host_check.c (build lines in its header), stub wokwi-api.h.
+Method: a fake ESP32 plays the 25 kHz inverted PWM, reads both BMP280s through the chips' I2C callbacks like the Adafruit BMP280 3.0.0
+library (chip id, calibration bytes, 0xFA, 0xF7) and applies the library's integer compensation; counts tach falling edges per 1 s
+(2 PPR); applies the firmware dp-zero rule (duty 0 for 8 s and rpm < 1, EMA 0.05) and v = sqrt(2 dp / (rho * 1.05)).
+Expected: dp = 1.05 * 0.5 * 1.18 * v^2 with v from the mocks' duty table; segment means from 5 s after each duty change; PASS if |dp - exp| <= 0.2 Pa
+(one ADC step is about 0.16 Pa) and rpm within 1 % + 30 rpm. The v_dp 'exp' uses rho 1.1758 from the U5 mock (100653.25 Pa, 25.08 C).
+
+MOCK BMP280 at 0x76: fixed datasheet example values (25.08 C, 100653.25 Pa)
+MOCK BMP280 at 0x77 (U10, balance box): p = 100653.25 Pa +4.00 Pa offset - 1.05 * 0.5 * 1.18 * v^2, v from the GPIO25 duty (inverted)
+MOCK fan tach: follows the GPIO25 duty (inverted), 100 Hz = 3000 rpm (2 PPR) at 100 %, 0 rpm when stopped
+begin: 0x76 ok, 0x77 ok
+seg 0 t   0.0- 12.0 s duty   0.00 %: p_test 100657.23 Pa, dp   0.00 Pa (exp   0.00), v_dp 0.000 m/s (exp 0.000), rpm     0 (exp     0)  [DP_NOZERO in the first rows] -> PASS
+MOCK tach t=12.2 s: running (duty 58.2 %)
+MOCK BMP280 0x77 t=17.1 s: duty 58.2 % -> V 3.98 m/s -> dp 9.83 Pa (p_test 100647.39 Pa)
+  t=19.5 s pzero -> refused: stop the fan and wait until rpm is 0 (duty 58.15 %, rpm 1920)
+seg 1 t  12.0- 27.0 s duty  58.15 %: p_test 100647.39 Pa, dp   9.84 Pa (exp   9.92), v_dp 3.992 m/s (exp 4.008), rpm  1911 (exp  1915) -> PASS
+MOCK tach t=30.8 s: stopped (duty 0.0 %), rpm reads 0
+MOCK BMP280 0x77 t=32.2 s: duty 0.0 % -> V 0.02 m/s -> dp 0.00 Pa (p_test 100657.23 Pa)
+  t=42.0 s pzero -> dp zero = -3.98 Pa (p_settle - p_test with no flow; offsetPa 4 -> expect -4.0 +- 0.2)
+seg 2 t  27.0- 42.0 s duty   0.00 %: p_test 100657.23 Pa, dp   0.00 Pa (exp   0.00), v_dp 0.000 m/s (exp 0.000), rpm     0 (exp     0) -> PASS
+      rpm reads 0 at 5.0 s after duty 0 (tach stops below 0.1 m/s; zero tracking resumes 8 s after duty 0)
+MOCK tach t=42.2 s: running (duty 76.7 %)
+MOCK BMP280 0x77 t=47.3 s: duty 76.7 % -> V 4.98 m/s -> dp 15.38 Pa (p_test 100641.86 Pa)
+seg 3 t  42.0- 57.0 s duty  76.65 %: p_test 100641.72 Pa, dp  15.50 Pa (exp  15.50), v_dp 5.012 m/s (exp 5.010), rpm  2391 (exp  2393) -> PASS
+MOCK tach t=61.2 s: stopped (duty 0.0 %), rpm reads 0
+MOCK BMP280 0x77 t=62.4 s: duty 0.0 % -> V 0.02 m/s -> dp 0.00 Pa (p_test 100657.23 Pa)
+seg 4 t  57.0- 72.0 s duty   0.00 %: p_test 100657.23 Pa, dp   0.00 Pa (exp   0.00), v_dp 0.000 m/s (exp 0.000), rpm     0 (exp     0) -> PASS
+      rpm reads 0 at 5.0 s after duty 0 (tach stops below 0.1 m/s; zero tracking resumes 8 s after duty 0)
+MOCK tach t=72.1 s: running (duty 100.0 %)
+MOCK BMP280 0x77 t=77.5 s: duty 100.0 % -> V 6.25 m/s -> dp 24.20 Pa (p_test 100633.06 Pa)
+  t=79.5 s pzero -> refused: stop the fan and wait until rpm is 0 (duty 100.00 %, rpm 3000)
+seg 5 t  72.0- 87.0 s duty 100.00 %: p_test 100632.91 Pa, dp  24.32 Pa (exp  24.35), v_dp 6.277 m/s (exp 6.280), rpm  2994 (exp  3000) -> PASS
+MOCK tach t=91.1 s: stopped (duty 0.0 %), rpm reads 0
+MOCK BMP280 0x77 t=92.5 s: duty 0.0 % -> V 0.02 m/s -> dp 0.00 Pa (p_test 100657.23 Pa)
+seg 6 t  87.0-102.0 s duty   0.00 %: p_test 100657.23 Pa, dp   0.00 Pa (exp   0.00), v_dp 0.000 m/s (exp 0.000), rpm     0 (exp     0) -> PASS
+      rpm reads 0 at 5.0 s after duty 0 (tach stops below 0.1 m/s; zero tracking resumes 8 s after duty 0)
+MOCK tach t=102.2 s: running (duty 10.0 %)
+MOCK BMP280 0x77 t=106.1 s: duty 10.0 % -> V 1.41 m/s -> dp 1.23 Pa (p_test 100656.02 Pa)
+seg 7 t 102.0-117.0 s duty  10.00 %: p_test 100656.02 Pa, dp   1.21 Pa (exp   1.26), v_dp 1.401 m/s (exp 1.429), rpm   681 (exp   682) -> PASS
+MOCK tach t=119.8 s: stopped (duty 0.0 %), rpm reads 0
+MOCK BMP280 0x77 t=121.2 s: duty 0.0 % -> V 0.02 m/s -> dp 0.00 Pa (p_test 100657.23 Pa)
+seg 8 t 117.0-132.0 s duty   0.00 %: p_test 100657.23 Pa, dp   0.00 Pa (exp   0.00), v_dp 0.000 m/s (exp 0.000), rpm     0 (exp     0) -> PASS
+      rpm reads 0 at 4.0 s after duty 0 (tach stops below 0.1 m/s; zero tracking resumes 8 s after duty 0)
+dp zero first learnt at t = 8.0 s (expected 8.0-9.0 s: duty 0 from boot, tach stopped)
+U5 (0x76) pressure over the whole run: 100653.25 .. 100653.25 Pa (expected constant 100653.25)
+summary: 9/9 segments PASS, U5 ambient PASS, auto zero PASS
+exit code: 0

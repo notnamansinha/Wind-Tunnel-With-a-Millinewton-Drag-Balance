@@ -1,0 +1,6541 @@
+{
+ "inputs": {
+  "duty_steps_pct": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100
+  ],
+  "fan_stop_pct": 6.0,
+  "rho_lab": 1.16,
+  "mV_per_V": 1.0,
+  "mV_per_V_source": "label not read yet -> 1.0 mV/V used",
+  "capacity_N": 9.8066,
+  "AVDD_V": 4.3,
+  "gain": 128,
+  "counts_per_N": 218982.0,
+  "uV_per_N": 438.48,
+  "N_per_count": 4.567e-06,
+  "sigma_off_counts": 25.38,
+  "sigma_off_N": 0.00011591,
+  "sigma_off_gf": 0.0118,
+  "segment_s": 30.0,
+  "settle_s": 3.0,
+  "sting_with_model_mm": 29.0,
+  "sting_alone_mm": 34.0
+ },
+ "assumptions": {
+  "hx711_noise_nV": {
+   "value": 50.0,
+   "basis": "HX711 datasheet: input noise 50 nV rms at gain 128, 10 SPS"
+  },
+  "hx711_noise_80sps_nV": {
+   "value": 90.0,
+   "basis": "HX711 datasheet: 90 nV rms at 80 SPS"
+  },
+  "bridge_ohm": {
+   "value": 1000.0,
+   "basis": "typical 1 kg bar cell, input / output 1000 \u03a9 (label: measure with a multimeter)"
+  },
+  "johnson_bw_hz": {
+   "value": 5.0,
+   "basis": "noise bandwidth of the 10 SPS output, ~half the data rate"
+  },
+  "moving_mass_g": {
+   "value": 15.0,
+   "basis": "cube ~1 g + sting 1.2 g + P08 ~4 g + effective free-end mass of the cell ~9 g"
+  },
+  "vib_x_at_balance_mg_at_3000rpm": {
+   "value": 3.0,
+   "basis": "ASSUMED drag-direction (X) base vibration at the balance at full speed; the fan imbalance acts mainly in Y/Z (fan axis = X). Measured in bench test B1 (fan-on vs fan-off noise)"
+  },
+  "hx711_filter": {
+   "value": "sinc envelope min(1, 10/(pi f))",
+   "basis": "10 SPS digital filter, worst case between its 10 Hz-spaced nulls; fan rotation 10-50 Hz"
+  },
+  "unsteady_drag_frac": {
+   "value": 0.1,
+   "basis": "rms unsteady drag / mean drag at the shedding frequency St 0.13 (cube) - filtered like the vibration"
+  },
+  "random_walk_counts_per_min": {
+   "value": 10.0,
+   "basis": "ASSUMED zero wander after a 15 min warm-up: 10 counts rms per minute (random walk); bench test B1 measures it"
+  },
+  "thermal_zero_drift_counts_per_s": {
+   "value": 0.06,
+   "basis": "cell zero TC 0.1 % FS / 10 C (cheap bar cells) x 1 C/h room drift = 215 counts/C x 1/3600 C/s"
+  },
+  "sting_tare_interference": {
+   "value": 0.05,
+   "basis": "1-sigma uncertainty of the sting-alone tare (interference + the 5 mm hidden in the model), as a fraction of the sting drag"
+  },
+  "u_V_rel": {
+   "value": 0.015,
+   "basis": "1-sigma speed uncertainty from the rpm -> m/s calibration against a GOOD reference (hot-wire / pitot + micromanometer, assumed; not in the frozen BOM)"
+  },
+  "handheld_anemometer_spec": {
+   "value": "+/-(3 % + 0.1 m/s)",
+   "basis": "typical thin-probe handheld anemometer, treated as rectangular (/sqrt 3) - comparison case only (R3.2: no anemometer is bought)"
+  },
+  "pair_sigma_p_Pa": {
+   "value": 0.3,
+   "basis": "ASSUMED rms noise of one BMP280 reading (x16, IIR 16) for the airspeed pair (airspeed_pair.py); bench test B6 measures it"
+  },
+  "pair_n_eff_30s": {
+   "value": 9,
+   "basis": "independent dp values in a 30 s mean (IIR 16 at ~9.4 Hz -> ~1.7 s correlation time; airspeed_pair.py)"
+  },
+  "pair_zero_drift_Pa": {
+   "value": 0.1,
+   "basis": "ASSUMED dp zero change between the two off segments of one bracket (airspeed_pair.py); B6 measures it"
+  },
+  "pair_floor_tap_bias": {
+   "value": 0.03,
+   "basis": "ASSUMED +/-3 % of q: the model's own pressure field at the \u00d88 mm sting hole 35 mm under it (airspeed_pair.py)"
+  },
+  "pair_DP_K_firmware": {
+   "value": 1.05,
+   "basis": "dp = DP_K q in the firmware and the logger; the 1-D loss model gives 1.023 / 1.044 / 1.130 at 5 m/s (low / nominal / high)"
+  },
+  "blockage_u_rel": {
+   "value": 0.012,
+   "basis": "solid + wake blockage of the cube (~0.45 % + ~0.8 % velocity -> Cd ~2.4 % high if uncorrected): apply the correction and keep half of it as 1-sigma uncertainty"
+  },
+  "fan_bus_V": {
+   "value": 11.5,
+   "basis": "INA219 bus voltage at the fan, after the 1N5822 (SPICE deck 11 nominal)"
+  },
+  "u_area_rel": {
+   "value": 0.0096,
+   "basis": "printed cube 12 +/- 0.1 mm (rectangular): 2 x 0.1 / 12 / sqrt 3"
+  },
+  "u_force_cal_rel": {
+   "value": 0.007,
+   "basis": "force calibration slope: masses +/- 1 mg on >= 1 g, pulley friction residual after up/down averaging"
+  },
+  "bmp280_abs_Pa": {
+   "value": 100.0,
+   "basis": "BMP280 datasheet absolute accuracy +/- 1 hPa"
+  },
+  "bmp280_abs_K": {
+   "value": 1.0,
+   "basis": "BMP280 datasheet temperature accuracy +/- 1 C (0-65 C)"
+  },
+  "bmp280_noise_Pa": {
+   "value": 0.2,
+   "basis": "BMP280 datasheet rms noise, x16 oversampling + IIR 16 (firmware setting)"
+  },
+  "fan_current_A_at_3000": {
+   "value": 0.3,
+   "basis": "P12 Pro rating 0.33 A; ~0.30 A at the throttled operating point; I ~ I0 + k rpm^3"
+  },
+  "fan_current_I0_A": {
+   "value": 0.015,
+   "basis": "fan electronics / bearing friction share at low speed"
+  },
+  "fan_current_stopped_A": {
+   "value": 0.008,
+   "basis": "fan powered, PWM 0 % (0 rpm mode)"
+  },
+  "fan_current_ripple_rel": {
+   "value": 0.1,
+   "basis": "commutation ripple seen by one 532 us INA219 conversion (rms / mean)"
+  },
+  "ina219_lsb_mA": {
+   "value": 0.1,
+   "basis": "Adafruit 32 V / 2 A calibration: current LSB 0.1 mA"
+  },
+  "ina219_power_lsb_mW": {
+   "value": 2.0,
+   "basis": "power LSB = 20 x current LSB"
+  },
+  "fan_rpm_jitter_rel": {
+   "value": 0.002,
+   "basis": "fan speed jitter, rms of the 1 s tach values"
+  },
+  "esp32_adc_noise_mV": {
+   "value": 4.0,
+   "basis": "ESP32 ADC rms noise per reading (WiFi off); the firmware averages 8 readings per row"
+  },
+  "esp32_adc_lsb_mV": {
+   "value": 0.76,
+   "basis": "12 bit over ~3.1 V (11 dB attenuation)"
+  },
+  "ntc_delta_still_mW_per_K": {
+   "value": 2.0,
+   "basis": "MF58 dissipation constant in still air (datasheet >= 2 mW/C)"
+  },
+  "ntc_body_mm": {
+   "value": [
+    1.9,
+    3.8
+   ],
+   "basis": "MF58 glass body \u00d81.9 x 3.8 mm (DO-35)"
+  },
+  "ntc_leads_mW_per_K": {
+   "value": 1.5,
+   "basis": "heat lost through the two leads (part of the still-air 2 mW/K)"
+  },
+  "ntc_recovery": {
+   "value": 0.85,
+   "basis": "recovery factor of the bead (reads static + 0.85 V^2/2cp)"
+  },
+  "mpu_noise_ug_per_rtHz": {
+   "value": 400.0,
+   "basis": "MPU6050 datasheet accelerometer noise density"
+  },
+  "mpu_bw_hz": {
+   "value": 113.0,
+   "basis": "firmware DLPF 94 Hz -> ~1.2 x equivalent noise bandwidth"
+  },
+  "vib_fan_saddle_mg_at_3000rpm": {
+   "value": 30.0,
+   "basis": "ASSUMED 3-axis rms at the fan saddle at full speed (~1.6 mm/s at 50 Hz); bench test B3 measures it"
+  },
+  "room_T_C": {
+   "value": 28.0,
+   "basis": "lab air temperature"
+  }
+ },
+ "steps": [
+  {
+   "duty_pct": 0,
+   "rpm": 0.0,
+   "V_mps": {
+    "low": 0.0,
+    "nominal": 0.0,
+    "high": 0.0
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0,
+    "F_gf": 0.0,
+    "counts": 0.0,
+    "sigma_on_counts": 25.38,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 0.0,
+     "unsteady": 0.0
+    },
+    "se_bracket_counts": null,
+    "snr_single": null,
+    "snr_rolling_2p5s": null,
+    "snr_bracket": null,
+    "min_detectable_N_3se": null
+   },
+   "sphere 13.54": {
+    "F_N": 0.0,
+    "F_gf": 0.0,
+    "counts": 0.0,
+    "sigma_on_counts": 25.38,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 0.0,
+     "unsteady": 0.0
+    },
+    "se_bracket_counts": null,
+    "snr_single": null,
+    "snr_rolling_2p5s": null,
+    "snr_bracket": null,
+    "min_detectable_N_3se": null
+   },
+   "sting alone": {
+    "F_N": 0.0,
+    "counts": 0.0,
+    "se_bracket_counts": null,
+    "snr_bracket": null,
+    "Cd_cyl": null
+   },
+   "ina219": {
+    "I_mA": 8.0,
+    "P_mW": 92.0,
+    "ripple_noise_mean_mA": 0.0487
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.1355,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 2.0
+   },
+   "mpu6050": {
+    "acc_rms_mg": 7.365,
+    "fan_signal_mg": 0.0,
+    "floor_mg": 7.365,
+    "signal_above_floor": false,
+    "se_30s_mg": 0.1002
+   },
+   "airspeed_pair": {
+    "DP_K": null,
+    "dp_Pa": 0.0,
+    "v_dp_mps": 0.0,
+    "u_v_1sigma_pct": null,
+    "u5_below_room_Pa": 0.0
+   }
+  },
+  {
+   "duty_pct": 10,
+   "rpm": 726.3,
+   "V_mps": {
+    "low": 1.489,
+    "nominal": 1.426,
+    "high": 1.135
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0001782,
+    "F_gf": 0.0182,
+    "counts": 39.0,
+    "sigma_on_counts": 25.44,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 1.49,
+     "unsteady": 0.8
+    },
+    "se_bracket_counts": 4.22,
+    "snr_single": 1.53,
+    "snr_rolling_2p5s": 7.7,
+    "snr_bracket": 9.2,
+    "min_detectable_N_3se": 5.79e-05
+   },
+   "sphere 13.54": {
+    "F_N": 7.64e-05,
+    "F_gf": 0.0078,
+    "counts": 16.7,
+    "sigma_on_counts": 25.43,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 1.49,
+     "unsteady": 0.39
+    },
+    "se_bracket_counts": 4.09,
+    "snr_single": 0.66,
+    "snr_rolling_2p5s": 3.3,
+    "snr_bracket": 4.1,
+    "min_detectable_N_3se": 5.61e-05
+   },
+   "sting alone": {
+    "F_N": 0.0001055,
+    "counts": 23.1,
+    "se_bracket_counts": 4.06,
+    "snr_bracket": 5.7,
+    "Cd_cyl": 1.316
+   },
+   "ina219": {
+    "I_mA": 19.04,
+    "P_mW": 219.0,
+    "ripple_noise_mean_mA": 0.1159
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0609,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 4.44
+   },
+   "mpu6050": {
+    "acc_rms_mg": 7.572,
+    "fan_signal_mg": 1.758,
+    "floor_mg": 7.365,
+    "signal_above_floor": false,
+    "se_30s_mg": 0.103
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0792,
+    "dp_Pa": 1.316,
+    "v_dp_mps": 1.445,
+    "u_v_1sigma_pct": 8.5,
+    "u_v_bracket_noise_pct": 7.6,
+    "u5_below_room_Pa": 0.65
+   }
+  },
+  {
+   "duty_pct": 20,
+   "rpm": 978.9,
+   "V_mps": {
+    "low": 2.044,
+    "nominal": 1.955,
+    "high": 1.593
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0003353,
+    "F_gf": 0.0342,
+    "counts": 73.4,
+    "sigma_on_counts": 25.49,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 2.01,
+     "unsteady": 1.1
+    },
+    "se_bracket_counts": 4.13,
+    "snr_single": 2.88,
+    "snr_rolling_2p5s": 14.4,
+    "snr_bracket": 17.8,
+    "min_detectable_N_3se": 5.66e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0001437,
+    "F_gf": 0.0147,
+    "counts": 31.5,
+    "sigma_on_counts": 25.47,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 2.01,
+     "unsteady": 0.53
+    },
+    "se_bracket_counts": 4.15,
+    "snr_single": 1.24,
+    "snr_rolling_2p5s": 6.2,
+    "snr_bracket": 7.6,
+    "min_detectable_N_3se": 5.68e-05
+   },
+   "sting alone": {
+    "F_N": 0.0001894,
+    "counts": 41.5,
+    "se_bracket_counts": 4.18,
+    "snr_bracket": 9.9,
+    "Cd_cyl": 1.256
+   },
+   "ina219": {
+    "I_mA": 24.9,
+    "P_mW": 286.4,
+    "ripple_noise_mean_mA": 0.1516
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0547,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 4.93
+   },
+   "mpu6050": {
+    "acc_rms_mg": 8.028,
+    "fan_signal_mg": 3.194,
+    "floor_mg": 7.365,
+    "signal_above_floor": false,
+    "se_30s_mg": 0.1092
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0692,
+    "dp_Pa": 2.453,
+    "v_dp_mps": 1.973,
+    "u_v_1sigma_pct": 5.73,
+    "u_v_bracket_noise_pct": 4.08,
+    "u5_below_room_Pa": 1.06
+   }
+  },
+  {
+   "duty_pct": 30,
+   "rpm": 1231.6,
+   "V_mps": {
+    "low": 2.603,
+    "nominal": 2.488,
+    "high": 2.053
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.000543,
+    "F_gf": 0.0554,
+    "counts": 118.9,
+    "sigma_on_counts": 25.55,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 2.53,
+     "unsteady": 1.4
+    },
+    "se_bracket_counts": 4.18,
+    "snr_single": 4.65,
+    "snr_rolling_2p5s": 23.3,
+    "snr_bracket": 28.4,
+    "min_detectable_N_3se": 5.73e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0002327,
+    "F_gf": 0.0237,
+    "counts": 51.0,
+    "sigma_on_counts": 25.52,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 2.53,
+     "unsteady": 0.68
+    },
+    "se_bracket_counts": 4.2,
+    "snr_single": 2.0,
+    "snr_rolling_2p5s": 10.0,
+    "snr_bracket": 12.1,
+    "min_detectable_N_3se": 5.75e-05
+   },
+   "sting alone": {
+    "F_N": 0.0002974,
+    "counts": 65.1,
+    "se_bracket_counts": 4.21,
+    "snr_bracket": 15.5,
+    "Cd_cyl": 1.218
+   },
+   "ina219": {
+    "I_mA": 34.72,
+    "P_mW": 399.3,
+    "ripple_noise_mean_mA": 0.2113
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0502,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 5.35
+   },
+   "mpu6050": {
+    "acc_rms_mg": 8.933,
+    "fan_signal_mg": 5.056,
+    "floor_mg": 7.365,
+    "signal_above_floor": false,
+    "se_30s_mg": 0.1216
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0622,
+    "dp_Pa": 3.946,
+    "v_dp_mps": 2.503,
+    "u_v_1sigma_pct": 4.87,
+    "u_v_bracket_noise_pct": 2.53,
+    "u5_below_room_Pa": 1.55
+   }
+  },
+  {
+   "duty_pct": 40,
+   "rpm": 1484.2,
+   "V_mps": {
+    "low": 3.163,
+    "nominal": 3.024,
+    "high": 2.516
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0008019,
+    "F_gf": 0.0818,
+    "counts": 175.6,
+    "sigma_on_counts": 25.62,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 3.04,
+     "unsteady": 1.71
+    },
+    "se_bracket_counts": 4.16,
+    "snr_single": 6.85,
+    "snr_rolling_2p5s": 34.3,
+    "snr_bracket": 42.2,
+    "min_detectable_N_3se": 5.7e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0003437,
+    "F_gf": 0.035,
+    "counts": 75.3,
+    "sigma_on_counts": 25.58,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 3.04,
+     "unsteady": 0.83
+    },
+    "se_bracket_counts": 4.24,
+    "snr_single": 2.94,
+    "snr_rolling_2p5s": 14.7,
+    "snr_bracket": 17.8,
+    "min_detectable_N_3se": 5.81e-05
+   },
+   "sting alone": {
+    "F_N": 0.0004296,
+    "counts": 94.1,
+    "se_bracket_counts": 4.12,
+    "snr_bracket": 22.8,
+    "Cd_cyl": 1.191
+   },
+   "ina219": {
+    "I_mA": 49.51,
+    "P_mW": 569.4,
+    "ripple_noise_mean_mA": 0.3013
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0466,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 5.73
+   },
+   "mpu6050": {
+    "acc_rms_mg": 10.4,
+    "fan_signal_mg": 7.343,
+    "floor_mg": 7.365,
+    "signal_above_floor": false,
+    "se_30s_mg": 0.1415
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0568,
+    "dp_Pa": 5.798,
+    "v_dp_mps": 3.034,
+    "u_v_1sigma_pct": 4.58,
+    "u_v_bracket_noise_pct": 1.72,
+    "u5_below_room_Pa": 2.12
+   }
+  },
+  {
+   "duty_pct": 50,
+   "rpm": 1736.8,
+   "V_mps": {
+    "low": 3.726,
+    "nominal": 3.561,
+    "high": 2.98
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0011123,
+    "F_gf": 0.1134,
+    "counts": 243.6,
+    "sigma_on_counts": 25.71,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 3.56,
+     "unsteady": 2.01
+    },
+    "se_bracket_counts": 4.14,
+    "snr_single": 9.47,
+    "snr_rolling_2p5s": 47.4,
+    "snr_bracket": 58.8,
+    "min_detectable_N_3se": 5.68e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0004767,
+    "F_gf": 0.0486,
+    "counts": 104.4,
+    "sigma_on_counts": 25.65,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 3.56,
+     "unsteady": 0.97
+    },
+    "se_bracket_counts": 4.15,
+    "snr_single": 4.07,
+    "snr_rolling_2p5s": 20.3,
+    "snr_bracket": 25.2,
+    "min_detectable_N_3se": 5.69e-05
+   },
+   "sting alone": {
+    "F_N": 0.0005861,
+    "counts": 128.3,
+    "se_bracket_counts": 4.11,
+    "snr_bracket": 31.2,
+    "Cd_cyl": 1.172
+   },
+   "ina219": {
+    "I_mA": 70.3,
+    "P_mW": 808.5,
+    "ripple_noise_mean_mA": 0.4279
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0436,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 6.08
+   },
+   "mpu6050": {
+    "acc_rms_mg": 12.464,
+    "fan_signal_mg": 10.055,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.1696
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0525,
+    "dp_Pa": 8.01,
+    "v_dp_mps": 3.566,
+    "u_v_1sigma_pct": 4.48,
+    "u_v_bracket_noise_pct": 1.25,
+    "u5_below_room_Pa": 2.78
+   }
+  },
+  {
+   "duty_pct": 60,
+   "rpm": 1989.5,
+   "V_mps": {
+    "low": 4.29,
+    "nominal": 4.101,
+    "high": 3.445
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0014746,
+    "F_gf": 0.1504,
+    "counts": 322.9,
+    "sigma_on_counts": 25.81,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 4.08,
+     "unsteady": 2.31
+    },
+    "se_bracket_counts": 4.26,
+    "snr_single": 12.51,
+    "snr_rolling_2p5s": 62.5,
+    "snr_bracket": 75.9,
+    "min_detectable_N_3se": 5.83e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.000632,
+    "F_gf": 0.0644,
+    "counts": 138.4,
+    "sigma_on_counts": 25.73,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 4.08,
+     "unsteady": 1.12
+    },
+    "se_bracket_counts": 4.16,
+    "snr_single": 5.38,
+    "snr_rolling_2p5s": 26.9,
+    "snr_bracket": 33.3,
+    "min_detectable_N_3se": 5.69e-05
+   },
+   "sting alone": {
+    "F_N": 0.0007667,
+    "counts": 167.9,
+    "se_bracket_counts": 4.17,
+    "snr_bracket": 40.3,
+    "Cd_cyl": 1.156
+   },
+   "ina219": {
+    "I_mA": 98.12,
+    "P_mW": 1128.4,
+    "ripple_noise_mean_mA": 0.5971
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.041,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 6.41
+   },
+   "mpu6050": {
+    "acc_rms_mg": 15.11,
+    "fan_signal_mg": 13.193,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.2056
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0489,
+    "dp_Pa": 10.582,
+    "v_dp_mps": 4.098,
+    "u_v_1sigma_pct": 4.45,
+    "u_v_bracket_noise_pct": 0.95,
+    "u5_below_room_Pa": 3.52
+   }
+  },
+  {
+   "duty_pct": 70,
+   "rpm": 2242.1,
+   "V_mps": {
+    "low": 4.855,
+    "nominal": 4.641,
+    "high": 3.912
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0018889,
+    "F_gf": 0.1926,
+    "counts": 413.6,
+    "sigma_on_counts": 25.93,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 4.6,
+     "unsteady": 2.62
+    },
+    "se_bracket_counts": 4.17,
+    "snr_single": 15.95,
+    "snr_rolling_2p5s": 79.8,
+    "snr_bracket": 99.2,
+    "min_detectable_N_3se": 5.71e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0008095,
+    "F_gf": 0.0825,
+    "counts": 177.3,
+    "sigma_on_counts": 25.83,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 4.6,
+     "unsteady": 1.27
+    },
+    "se_bracket_counts": 4.29,
+    "snr_single": 6.86,
+    "snr_rolling_2p5s": 34.3,
+    "snr_bracket": 41.3,
+    "min_detectable_N_3se": 5.88e-05
+   },
+   "sting alone": {
+    "F_N": 0.0009716,
+    "counts": 212.8,
+    "se_bracket_counts": 4.16,
+    "snr_bracket": 51.1,
+    "Cd_cyl": 1.144
+   },
+   "ina219": {
+    "I_mA": 133.97,
+    "P_mW": 1540.7,
+    "ripple_noise_mean_mA": 0.8153
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0388,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 6.71
+   },
+   "mpu6050": {
+    "acc_rms_mg": 18.304,
+    "fan_signal_mg": 16.757,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.2491
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0458,
+    "dp_Pa": 13.515,
+    "v_dp_mps": 4.632,
+    "u_v_1sigma_pct": 4.44,
+    "u_v_bracket_noise_pct": 0.74,
+    "u5_below_room_Pa": 4.33
+   }
+  },
+  {
+   "duty_pct": 80,
+   "rpm": 2494.7,
+   "V_mps": {
+    "low": 5.421,
+    "nominal": 5.183,
+    "high": 4.38
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0023555,
+    "F_gf": 0.2402,
+    "counts": 515.8,
+    "sigma_on_counts": 26.06,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 5.12,
+     "unsteady": 2.92
+    },
+    "se_bracket_counts": 4.24,
+    "snr_single": 19.8,
+    "snr_rolling_2p5s": 99.0,
+    "snr_bracket": 121.5,
+    "min_detectable_N_3se": 5.81e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0010095,
+    "F_gf": 0.1029,
+    "counts": 221.1,
+    "sigma_on_counts": 25.93,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 5.12,
+     "unsteady": 1.41
+    },
+    "se_bracket_counts": 4.14,
+    "snr_single": 8.52,
+    "snr_rolling_2p5s": 42.6,
+    "snr_bracket": 53.4,
+    "min_detectable_N_3se": 5.67e-05
+   },
+   "sting alone": {
+    "F_N": 0.0012009,
+    "counts": 263.0,
+    "se_bracket_counts": 4.17,
+    "snr_bracket": 63.1,
+    "Cd_cyl": 1.134
+   },
+   "ina219": {
+    "I_mA": 178.89,
+    "P_mW": 2057.2,
+    "ripple_noise_mean_mA": 1.0887
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0367,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 7.0
+   },
+   "mpu6050": {
+    "acc_rms_mg": 22.014,
+    "fan_signal_mg": 20.746,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.2996
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0431,
+    "dp_Pa": 16.811,
+    "v_dp_mps": 5.166,
+    "u_v_1sigma_pct": 4.45,
+    "u_v_bracket_noise_pct": 0.59,
+    "u5_below_room_Pa": 5.22
+   }
+  },
+  {
+   "duty_pct": 90,
+   "rpm": 2747.4,
+   "V_mps": {
+    "low": 5.989,
+    "nominal": 5.725,
+    "high": 4.85
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0028747,
+    "F_gf": 0.2931,
+    "counts": 629.5,
+    "sigma_on_counts": 26.2,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 5.63,
+     "unsteady": 3.23
+    },
+    "se_bracket_counts": 4.1,
+    "snr_single": 24.03,
+    "snr_rolling_2p5s": 120.1,
+    "snr_bracket": 153.4,
+    "min_detectable_N_3se": 5.62e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.001232,
+    "F_gf": 0.1256,
+    "counts": 269.8,
+    "sigma_on_counts": 26.05,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 5.63,
+     "unsteady": 1.56
+    },
+    "se_bracket_counts": 4.16,
+    "snr_single": 10.36,
+    "snr_rolling_2p5s": 51.8,
+    "snr_bracket": 64.8,
+    "min_detectable_N_3se": 5.7e-05
+   },
+   "sting alone": {
+    "F_N": 0.0014544,
+    "counts": 318.5,
+    "se_bracket_counts": 4.27,
+    "snr_bracket": 74.6,
+    "Cd_cyl": 1.125
+   },
+   "ina219": {
+    "I_mA": 233.89,
+    "P_mW": 2689.8,
+    "ripple_noise_mean_mA": 1.4234
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.0348,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 7.28
+   },
+   "mpu6050": {
+    "acc_rms_mg": 26.216,
+    "fan_signal_mg": 25.16,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.3568
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0407,
+    "dp_Pa": 20.469,
+    "v_dp_mps": 5.7,
+    "u_v_1sigma_pct": 4.46,
+    "u_v_bracket_noise_pct": 0.49,
+    "u5_below_room_Pa": 6.18
+   }
+  },
+  {
+   "duty_pct": 100,
+   "rpm": 3000.0,
+   "V_mps": {
+    "low": 6.557,
+    "nominal": 6.269,
+    "high": 5.321
+   },
+   "case": "nominal",
+   "cube 12": {
+    "F_N": 0.0034466,
+    "F_gf": 0.3515,
+    "counts": 754.7,
+    "sigma_on_counts": 26.36,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 6.15,
+     "unsteady": 3.54
+    },
+    "se_bracket_counts": 4.29,
+    "snr_single": 28.64,
+    "snr_rolling_2p5s": 143.2,
+    "snr_bracket": 176.1,
+    "min_detectable_N_3se": 5.87e-05
+   },
+   "sphere 13.54": {
+    "F_N": 0.0014771,
+    "F_gf": 0.1506,
+    "counts": 323.5,
+    "sigma_on_counts": 26.17,
+    "sigma_parts_counts": {
+     "hx711": 24.97,
+     "johnson": 4.55,
+     "vibration": 6.15,
+     "unsteady": 1.71
+    },
+    "se_bracket_counts": 4.16,
+    "snr_single": 12.36,
+    "snr_rolling_2p5s": 61.8,
+    "snr_bracket": 77.8,
+    "min_detectable_N_3se": 5.7e-05
+   },
+   "sting alone": {
+    "F_N": 0.0017324,
+    "counts": 379.4,
+    "se_bracket_counts": 4.25,
+    "snr_bracket": 89.2,
+    "Cd_cyl": 1.118
+   },
+   "ina219": {
+    "I_mA": 300.0,
+    "P_mW": 3450.0,
+    "ripple_noise_mean_mA": 1.8257
+   },
+   "ntc": {
+    "bead_minus_room_K": 0.033,
+    "self_heat_mW": 0.271,
+    "dissipation_mW_per_K": 7.54
+   },
+   "mpu6050": {
+    "acc_rms_mg": 30.891,
+    "fan_signal_mg": 30.0,
+    "floor_mg": 7.365,
+    "signal_above_floor": true,
+    "se_30s_mg": 0.4204
+   },
+   "airspeed_pair": {
+    "DP_K": 1.0386,
+    "dp_Pa": 24.491,
+    "v_dp_mps": 6.235,
+    "u_v_1sigma_pct": 4.47,
+    "u_v_bracket_noise_pct": 0.41,
+    "u5_below_room_Pa": 7.22
+   }
+  }
+ ],
+ "checks": [
+  {
+   "from_to": "0->10 %",
+   "rpm": [
+    726.3,
+    1.0
+   ],
+   "ina219_mA": [
+    11.04,
+    0.126
+   ],
+   "ina219_mW": [
+    127.0,
+    2.0
+   ],
+   "ntc_K": [
+    -0.0746,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    1.316,
+    0.283
+   ],
+   "mpu_mg": [
+    0.207,
+    0.144
+   ],
+   "force_cube 12": [
+    39.0,
+    4.22
+   ],
+   "force_sphere 13.54": [
+    16.7,
+    4.09
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "PASS",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "FLAG",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {
+    "mpu_mg": "fan vibration below the sensor noise floor"
+   }
+  },
+  {
+   "from_to": "10->20 %",
+   "rpm": [
+    252.6,
+    1.0
+   ],
+   "ina219_mA": [
+    5.86,
+    0.191
+   ],
+   "ina219_mW": [
+    67.4,
+    2.19
+   ],
+   "ntc_K": [
+    -0.0062,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    1.137,
+    0.283
+   ],
+   "mpu_mg": [
+    0.456,
+    0.15
+   ],
+   "force_cube 12": [
+    34.4,
+    5.9
+   ],
+   "force_sphere 13.54": [
+    14.8,
+    5.83
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "FLAG",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "FLAG"
+   },
+   "why": {
+    "mpu_mg": "fan vibration below the sensor noise floor"
+   }
+  },
+  {
+   "from_to": "20->30 %",
+   "rpm": [
+    252.7,
+    1.0
+   ],
+   "ina219_mA": [
+    9.82,
+    0.26
+   ],
+   "ina219_mW": [
+    112.9,
+    2.99
+   ],
+   "ntc_K": [
+    -0.0045,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    1.493,
+    0.283
+   ],
+   "mpu_mg": [
+    0.905,
+    0.163
+   ],
+   "force_cube 12": [
+    45.5,
+    5.88
+   ],
+   "force_sphere 13.54": [
+    19.5,
+    5.9
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "FLAG",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {
+    "mpu_mg": "fan vibration below the sensor noise floor"
+   }
+  },
+  {
+   "from_to": "30->40 %",
+   "rpm": [
+    252.6,
+    1.0
+   ],
+   "ina219_mA": [
+    14.79,
+    0.368
+   ],
+   "ina219_mW": [
+    170.1,
+    4.23
+   ],
+   "ntc_K": [
+    -0.0036,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    1.852,
+    0.283
+   ],
+   "mpu_mg": [
+    1.467,
+    0.187
+   ],
+   "force_cube 12": [
+    56.7,
+    5.9
+   ],
+   "force_sphere 13.54": [
+    24.3,
+    5.97
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "FLAG",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {
+    "mpu_mg": "fan vibration below the sensor noise floor"
+   }
+  },
+  {
+   "from_to": "40->50 %",
+   "rpm": [
+    252.6,
+    1.0
+   ],
+   "ina219_mA": [
+    20.79,
+    0.523
+   ],
+   "ina219_mW": [
+    239.1,
+    6.02
+   ],
+   "ntc_K": [
+    -0.003,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    2.212,
+    0.283
+   ],
+   "mpu_mg": [
+    2.064,
+    0.221
+   ],
+   "force_cube 12": [
+    68.0,
+    5.87
+   ],
+   "force_sphere 13.54": [
+    29.1,
+    5.93
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  },
+  {
+   "from_to": "50->60 %",
+   "rpm": [
+    252.7,
+    1.02
+   ],
+   "ina219_mA": [
+    27.82,
+    0.735
+   ],
+   "ina219_mW": [
+    319.9,
+    8.45
+   ],
+   "ntc_K": [
+    -0.0026,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    2.572,
+    0.283
+   ],
+   "mpu_mg": [
+    2.646,
+    0.267
+   ],
+   "force_cube 12": [
+    79.3,
+    5.94
+   ],
+   "force_sphere 13.54": [
+    34.0,
+    5.88
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  },
+  {
+   "from_to": "60->70 %",
+   "rpm": [
+    252.6,
+    1.15
+   ],
+   "ina219_mA": [
+    35.85,
+    1.011
+   ],
+   "ina219_mW": [
+    412.3,
+    11.62
+   ],
+   "ntc_K": [
+    -0.0022,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    2.933,
+    0.283
+   ],
+   "mpu_mg": [
+    3.194,
+    0.323
+   ],
+   "force_cube 12": [
+    90.7,
+    5.96
+   ],
+   "force_sphere 13.54": [
+    38.9,
+    5.98
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  },
+  {
+   "from_to": "70->80 %",
+   "rpm": [
+    252.6,
+    1.29
+   ],
+   "ina219_mA": [
+    44.92,
+    1.36
+   ],
+   "ina219_mW": [
+    516.5,
+    15.64
+   ],
+   "ntc_K": [
+    -0.0021,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    3.296,
+    0.283
+   ],
+   "mpu_mg": [
+    3.71,
+    0.39
+   ],
+   "force_cube 12": [
+    102.2,
+    5.95
+   ],
+   "force_sphere 13.54": [
+    43.8,
+    5.96
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  },
+  {
+   "from_to": "80->90 %",
+   "rpm": [
+    252.7,
+    1.43
+   ],
+   "ina219_mA": [
+    55.0,
+    1.792
+   ],
+   "ina219_mW": [
+    632.6,
+    20.61
+   ],
+   "ntc_K": [
+    -0.0019,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    3.658,
+    0.283
+   ],
+   "mpu_mg": [
+    4.202,
+    0.466
+   ],
+   "force_cube 12": [
+    113.7,
+    5.9
+   ],
+   "force_sphere 13.54": [
+    48.7,
+    5.87
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  },
+  {
+   "from_to": "90->100 %",
+   "rpm": [
+    252.6,
+    1.57
+   ],
+   "ina219_mA": [
+    66.11,
+    2.315
+   ],
+   "ina219_mW": [
+    760.2,
+    26.62
+   ],
+   "ntc_K": [
+    -0.0018,
+    0.01
+   ],
+   "bmp280_Pa": [
+    0.0,
+    0.031
+   ],
+   "dp_pair_Pa": [
+    4.022,
+    0.283
+   ],
+   "mpu_mg": [
+    4.675,
+    0.551
+   ],
+   "force_cube 12": [
+    125.2,
+    5.93
+   ],
+   "force_sphere 13.54": [
+    53.7,
+    5.88
+   ],
+   "verdict": {
+    "rpm": "PASS",
+    "ina219_mA": "PASS",
+    "ina219_mW": "PASS",
+    "ntc_K": "FLAG",
+    "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+    "dp_pair_Pa": "PASS",
+    "mpu_mg": "PASS",
+    "force_cube 12": "PASS",
+    "force_sphere 13.54": "PASS"
+   },
+   "why": {}
+  }
+ ],
+ "steps_by_case": {
+  "low": [
+   {
+    "duty_pct": 0,
+    "rpm": 0.0,
+    "V_mps": {
+     "low": 0.0,
+     "nominal": 0.0,
+     "high": 0.0
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sphere 13.54": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sting alone": {
+     "F_N": 0.0,
+     "counts": 0.0,
+     "se_bracket_counts": null,
+     "snr_bracket": null,
+     "Cd_cyl": null
+    },
+    "ina219": {
+     "I_mA": 8.0,
+     "P_mW": 92.0,
+     "ripple_noise_mean_mA": 0.0487
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.1355,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 2.0
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.365,
+     "fan_signal_mg": 0.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1002
+    },
+    "airspeed_pair": {
+     "DP_K": null,
+     "dp_Pa": 0.0,
+     "v_dp_mps": 0.0,
+     "u_v_1sigma_pct": null,
+     "u5_below_room_Pa": 0.0
+    }
+   },
+   {
+    "duty_pct": 10,
+    "rpm": 726.3,
+    "V_mps": {
+     "low": 1.489,
+     "nominal": 1.426,
+     "high": 1.135
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0001944,
+     "F_gf": 0.0198,
+     "counts": 42.6,
+     "sigma_on_counts": 25.44,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.84
+     },
+     "se_bracket_counts": 4.22,
+     "snr_single": 1.67,
+     "snr_rolling_2p5s": 8.4,
+     "snr_bracket": 10.1,
+     "min_detectable_N_3se": 5.78e-05
+    },
+    "sphere 13.54": {
+     "F_N": 8.33e-05,
+     "F_gf": 0.0085,
+     "counts": 18.2,
+     "sigma_on_counts": 25.43,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.41
+     },
+     "se_bracket_counts": 4.14,
+     "snr_single": 0.72,
+     "snr_rolling_2p5s": 3.6,
+     "snr_bracket": 4.4,
+     "min_detectable_N_3se": 5.67e-05
+    },
+    "sting alone": {
+     "F_N": 0.0001143,
+     "counts": 25.0,
+     "se_bracket_counts": 4.24,
+     "snr_bracket": 5.9,
+     "Cd_cyl": 1.307
+    },
+    "ina219": {
+     "I_mA": 19.04,
+     "P_mW": 219.0,
+     "ripple_noise_mean_mA": 0.1159
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.06,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 4.5
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.572,
+     "fan_signal_mg": 1.758,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.103
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0536,
+     "dp_Pa": 1.402,
+     "v_dp_mps": 1.492,
+     "u_v_1sigma_pct": 8.1,
+     "u_v_bracket_noise_pct": 7.14,
+     "u5_below_room_Pa": 0.65
+    }
+   },
+   {
+    "duty_pct": 20,
+    "rpm": 978.9,
+    "V_mps": {
+     "low": 2.044,
+     "nominal": 1.955,
+     "high": 1.593
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0003664,
+     "F_gf": 0.0374,
+     "counts": 80.2,
+     "sigma_on_counts": 25.49,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 1.15
+     },
+     "se_bracket_counts": 4.12,
+     "snr_single": 3.15,
+     "snr_rolling_2p5s": 15.7,
+     "snr_bracket": 19.5,
+     "min_detectable_N_3se": 5.64e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.000157,
+     "F_gf": 0.016,
+     "counts": 34.4,
+     "sigma_on_counts": 25.47,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 0.56
+     },
+     "se_bracket_counts": 4.12,
+     "snr_single": 1.35,
+     "snr_rolling_2p5s": 6.8,
+     "snr_bracket": 8.3,
+     "min_detectable_N_3se": 5.65e-05
+    },
+    "sting alone": {
+     "F_N": 0.0002057,
+     "counts": 45.1,
+     "se_bracket_counts": 4.16,
+     "snr_bracket": 10.8,
+     "Cd_cyl": 1.248
+    },
+    "ina219": {
+     "I_mA": 24.9,
+     "P_mW": 286.4,
+     "ripple_noise_mean_mA": 0.1516
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0539,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.0
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.028,
+     "fan_signal_mg": 3.194,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1092
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0443,
+     "dp_Pa": 2.618,
+     "v_dp_mps": 2.039,
+     "u_v_1sigma_pct": 5.56,
+     "u_v_bracket_noise_pct": 3.82,
+     "u5_below_room_Pa": 1.04
+    }
+   },
+   {
+    "duty_pct": 30,
+    "rpm": 1231.6,
+    "V_mps": {
+     "low": 2.603,
+     "nominal": 2.488,
+     "high": 2.053
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.000594,
+     "F_gf": 0.0606,
+     "counts": 130.1,
+     "sigma_on_counts": 25.55,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 1.47
+     },
+     "se_bracket_counts": 4.17,
+     "snr_single": 5.09,
+     "snr_rolling_2p5s": 25.5,
+     "snr_bracket": 31.2,
+     "min_detectable_N_3se": 5.71e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0002546,
+     "F_gf": 0.026,
+     "counts": 55.7,
+     "sigma_on_counts": 25.52,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 0.71
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 2.18,
+     "snr_rolling_2p5s": 10.9,
+     "snr_bracket": 13.3,
+     "min_detectable_N_3se": 5.72e-05
+    },
+    "sting alone": {
+     "F_N": 0.0003236,
+     "counts": 70.9,
+     "se_bracket_counts": 4.26,
+     "snr_bracket": 16.6,
+     "Cd_cyl": 1.211
+    },
+    "ina219": {
+     "I_mA": 34.72,
+     "P_mW": 399.3,
+     "ripple_noise_mean_mA": 0.2113
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0494,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.43
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.933,
+     "fan_signal_mg": 5.056,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1216
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0379,
+     "dp_Pa": 4.218,
+     "v_dp_mps": 2.587,
+     "u_v_1sigma_pct": 4.8,
+     "u_v_bracket_noise_pct": 2.37,
+     "u5_below_room_Pa": 1.52
+    }
+   },
+   {
+    "duty_pct": 40,
+    "rpm": 1484.2,
+    "V_mps": {
+     "low": 3.163,
+     "nominal": 3.024,
+     "high": 2.516
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0008774,
+     "F_gf": 0.0895,
+     "counts": 192.1,
+     "sigma_on_counts": 25.63,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 1.78
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 7.5,
+     "snr_rolling_2p5s": 37.5,
+     "snr_bracket": 45.9,
+     "min_detectable_N_3se": 5.73e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.000376,
+     "F_gf": 0.0383,
+     "counts": 82.3,
+     "sigma_on_counts": 25.58,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 0.86
+     },
+     "se_bracket_counts": 4.09,
+     "snr_single": 3.22,
+     "snr_rolling_2p5s": 16.1,
+     "snr_bracket": 20.1,
+     "min_detectable_N_3se": 5.6e-05
+    },
+    "sting alone": {
+     "F_N": 0.0004679,
+     "counts": 102.5,
+     "se_bracket_counts": 4.21,
+     "snr_bracket": 24.3,
+     "Cd_cyl": 1.186
+    },
+    "ina219": {
+     "I_mA": 49.51,
+     "P_mW": 569.4,
+     "ripple_noise_mean_mA": 0.3013
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0458,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.82
+    },
+    "mpu6050": {
+     "acc_rms_mg": 10.4,
+     "fan_signal_mg": 7.343,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1415
+    },
+    "airspeed_pair": {
+     "DP_K": 1.033,
+     "dp_Pa": 6.202,
+     "v_dp_mps": 3.137,
+     "u_v_1sigma_pct": 4.56,
+     "u_v_bracket_noise_pct": 1.61,
+     "u5_below_room_Pa": 2.07
+    }
+   },
+   {
+    "duty_pct": 50,
+    "rpm": 1736.8,
+    "V_mps": {
+     "low": 3.726,
+     "nominal": 3.561,
+     "high": 2.98
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0012172,
+     "F_gf": 0.1241,
+     "counts": 266.5,
+     "sigma_on_counts": 25.72,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 2.1
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 10.36,
+     "snr_rolling_2p5s": 51.8,
+     "snr_bracket": 63.5,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0005217,
+     "F_gf": 0.0532,
+     "counts": 114.2,
+     "sigma_on_counts": 25.65,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 1.02
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 4.45,
+     "snr_rolling_2p5s": 22.3,
+     "snr_bracket": 27.3,
+     "min_detectable_N_3se": 5.74e-05
+    },
+    "sting alone": {
+     "F_N": 0.0006385,
+     "counts": 139.8,
+     "se_bracket_counts": 4.17,
+     "snr_bracket": 33.6,
+     "Cd_cyl": 1.166
+    },
+    "ina219": {
+     "I_mA": 70.3,
+     "P_mW": 808.5,
+     "ripple_noise_mean_mA": 0.4279
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0428,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.18
+    },
+    "mpu6050": {
+     "acc_rms_mg": 12.464,
+     "fan_signal_mg": 10.055,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.1696
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0292,
+     "dp_Pa": 8.571,
+     "v_dp_mps": 3.688,
+     "u_v_1sigma_pct": 4.47,
+     "u_v_bracket_noise_pct": 1.17,
+     "u5_below_room_Pa": 2.71
+    }
+   },
+   {
+    "duty_pct": 60,
+    "rpm": 1989.5,
+    "V_mps": {
+     "low": 4.29,
+     "nominal": 4.101,
+     "high": 3.445
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0016136,
+     "F_gf": 0.1645,
+     "counts": 353.4,
+     "sigma_on_counts": 25.82,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 2.42
+     },
+     "se_bracket_counts": 4.17,
+     "snr_single": 13.68,
+     "snr_rolling_2p5s": 68.4,
+     "snr_bracket": 84.7,
+     "min_detectable_N_3se": 5.71e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0006915,
+     "F_gf": 0.0705,
+     "counts": 151.4,
+     "sigma_on_counts": 25.74,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 1.17
+     },
+     "se_bracket_counts": 4.2,
+     "snr_single": 5.88,
+     "snr_rolling_2p5s": 29.4,
+     "snr_bracket": 36.1,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sting alone": {
+     "F_N": 0.0008356,
+     "counts": 183.0,
+     "se_bracket_counts": 4.17,
+     "snr_bracket": 43.9,
+     "Cd_cyl": 1.152
+    },
+    "ina219": {
+     "I_mA": 98.12,
+     "P_mW": 1128.4,
+     "ripple_noise_mean_mA": 0.5971
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0402,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.52
+    },
+    "mpu6050": {
+     "acc_rms_mg": 15.11,
+     "fan_signal_mg": 13.193,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2056
+    },
+    "airspeed_pair": {
+     "DP_K": 1.026,
+     "dp_Pa": 11.327,
+     "v_dp_mps": 4.24,
+     "u_v_1sigma_pct": 4.45,
+     "u_v_bracket_noise_pct": 0.88,
+     "u5_below_room_Pa": 3.41
+    }
+   },
+   {
+    "duty_pct": 70,
+    "rpm": 2242.1,
+    "V_mps": {
+     "low": 4.855,
+     "nominal": 4.641,
+     "high": 3.912
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.002067,
+     "F_gf": 0.2108,
+     "counts": 452.6,
+     "sigma_on_counts": 25.94,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 2.74
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 17.45,
+     "snr_rolling_2p5s": 87.2,
+     "snr_bracket": 107.9,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0008858,
+     "F_gf": 0.0903,
+     "counts": 194.0,
+     "sigma_on_counts": 25.83,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 1.32
+     },
+     "se_bracket_counts": 4.17,
+     "snr_single": 7.51,
+     "snr_rolling_2p5s": 37.6,
+     "snr_bracket": 46.5,
+     "min_detectable_N_3se": 5.71e-05
+    },
+    "sting alone": {
+     "F_N": 0.0010593,
+     "counts": 232.0,
+     "se_bracket_counts": 4.14,
+     "snr_bracket": 56.1,
+     "Cd_cyl": 1.14
+    },
+    "ina219": {
+     "I_mA": 133.97,
+     "P_mW": 1540.7,
+     "ripple_noise_mean_mA": 0.8153
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0379,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.83
+    },
+    "mpu6050": {
+     "acc_rms_mg": 18.304,
+     "fan_signal_mg": 16.757,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2491
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0233,
+     "dp_Pa": 14.471,
+     "v_dp_mps": 4.793,
+     "u_v_1sigma_pct": 4.45,
+     "u_v_bracket_noise_pct": 0.69,
+     "u5_below_room_Pa": 4.19
+    }
+   },
+   {
+    "duty_pct": 80,
+    "rpm": 2494.7,
+    "V_mps": {
+     "low": 5.421,
+     "nominal": 5.183,
+     "high": 4.38
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0025775,
+     "F_gf": 0.2628,
+     "counts": 564.4,
+     "sigma_on_counts": 26.07,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 3.06
+     },
+     "se_bracket_counts": 4.17,
+     "snr_single": 21.65,
+     "snr_rolling_2p5s": 108.2,
+     "snr_bracket": 135.2,
+     "min_detectable_N_3se": 5.72e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0011046,
+     "F_gf": 0.1126,
+     "counts": 241.9,
+     "sigma_on_counts": 25.94,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 1.48
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 9.33,
+     "snr_rolling_2p5s": 46.6,
+     "snr_bracket": 57.9,
+     "min_detectable_N_3se": 5.72e-05
+    },
+    "sting alone": {
+     "F_N": 0.0013094,
+     "counts": 286.7,
+     "se_bracket_counts": 4.19,
+     "snr_bracket": 68.5,
+     "Cd_cyl": 1.13
+    },
+    "ina219": {
+     "I_mA": 178.89,
+     "P_mW": 2057.2,
+     "ripple_noise_mean_mA": 1.0887
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0358,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.13
+    },
+    "mpu6050": {
+     "acc_rms_mg": 22.014,
+     "fan_signal_mg": 20.746,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2996
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0209,
+     "dp_Pa": 18.004,
+     "v_dp_mps": 5.346,
+     "u_v_1sigma_pct": 4.45,
+     "u_v_bracket_noise_pct": 0.56,
+     "u5_below_room_Pa": 5.04
+    }
+   },
+   {
+    "duty_pct": 90,
+    "rpm": 2747.4,
+    "V_mps": {
+     "low": 5.989,
+     "nominal": 5.725,
+     "high": 4.85
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.0031455,
+     "F_gf": 0.3207,
+     "counts": 688.8,
+     "sigma_on_counts": 26.22,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 3.38
+     },
+     "se_bracket_counts": 4.24,
+     "snr_single": 26.27,
+     "snr_rolling_2p5s": 131.4,
+     "snr_bracket": 162.3,
+     "min_detectable_N_3se": 5.81e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0013481,
+     "F_gf": 0.1375,
+     "counts": 295.2,
+     "sigma_on_counts": 26.05,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 1.63
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 11.33,
+     "snr_rolling_2p5s": 56.7,
+     "snr_bracket": 71.1,
+     "min_detectable_N_3se": 5.68e-05
+    },
+    "sting alone": {
+     "F_N": 0.0015862,
+     "counts": 347.4,
+     "se_bracket_counts": 4.24,
+     "snr_bracket": 82.0,
+     "Cd_cyl": 1.121
+    },
+    "ina219": {
+     "I_mA": 233.89,
+     "P_mW": 2689.8,
+     "ripple_noise_mean_mA": 1.4234
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0339,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.41
+    },
+    "mpu6050": {
+     "acc_rms_mg": 26.216,
+     "fan_signal_mg": 25.16,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.3568
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0189,
+     "dp_Pa": 21.927,
+     "v_dp_mps": 5.899,
+     "u_v_1sigma_pct": 4.46,
+     "u_v_bracket_noise_pct": 0.46,
+     "u5_below_room_Pa": 5.96
+    }
+   },
+   {
+    "duty_pct": 100,
+    "rpm": 3000.0,
+    "V_mps": {
+     "low": 6.557,
+     "nominal": 6.269,
+     "high": 5.321
+    },
+    "case": "low",
+    "cube 12": {
+     "F_N": 0.003771,
+     "F_gf": 0.3845,
+     "counts": 825.8,
+     "sigma_on_counts": 26.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 3.7
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 31.31,
+     "snr_rolling_2p5s": 156.5,
+     "snr_bracket": 199.0,
+     "min_detectable_N_3se": 5.69e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0016161,
+     "F_gf": 0.1648,
+     "counts": 353.9,
+     "sigma_on_counts": 26.18,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 1.79
+     },
+     "se_bracket_counts": 4.2,
+     "snr_single": 13.52,
+     "snr_rolling_2p5s": 67.6,
+     "snr_bracket": 84.2,
+     "min_detectable_N_3se": 5.76e-05
+    },
+    "sting alone": {
+     "F_N": 0.0018896,
+     "counts": 413.8,
+     "se_bracket_counts": 4.16,
+     "snr_bracket": 99.6,
+     "Cd_cyl": 1.114
+    },
+    "ina219": {
+     "I_mA": 300.0,
+     "P_mW": 3450.0,
+     "ripple_noise_mean_mA": 1.8257
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0321,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.68
+    },
+    "mpu6050": {
+     "acc_rms_mg": 30.891,
+     "fan_signal_mg": 30.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.4204
+    },
+    "airspeed_pair": {
+     "DP_K": 1.017,
+     "dp_Pa": 26.24,
+     "v_dp_mps": 6.454,
+     "u_v_1sigma_pct": 4.47,
+     "u_v_bracket_noise_pct": 0.38,
+     "u5_below_room_Pa": 6.95
+    }
+   }
+  ],
+  "nominal": [
+   {
+    "duty_pct": 0,
+    "rpm": 0.0,
+    "V_mps": {
+     "low": 0.0,
+     "nominal": 0.0,
+     "high": 0.0
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sphere 13.54": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sting alone": {
+     "F_N": 0.0,
+     "counts": 0.0,
+     "se_bracket_counts": null,
+     "snr_bracket": null,
+     "Cd_cyl": null
+    },
+    "ina219": {
+     "I_mA": 8.0,
+     "P_mW": 92.0,
+     "ripple_noise_mean_mA": 0.0487
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.1355,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 2.0
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.365,
+     "fan_signal_mg": 0.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1002
+    },
+    "airspeed_pair": {
+     "DP_K": null,
+     "dp_Pa": 0.0,
+     "v_dp_mps": 0.0,
+     "u_v_1sigma_pct": null,
+     "u5_below_room_Pa": 0.0
+    }
+   },
+   {
+    "duty_pct": 10,
+    "rpm": 726.3,
+    "V_mps": {
+     "low": 1.489,
+     "nominal": 1.426,
+     "high": 1.135
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0001782,
+     "F_gf": 0.0182,
+     "counts": 39.0,
+     "sigma_on_counts": 25.44,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.8
+     },
+     "se_bracket_counts": 4.22,
+     "snr_single": 1.53,
+     "snr_rolling_2p5s": 7.7,
+     "snr_bracket": 9.2,
+     "min_detectable_N_3se": 5.79e-05
+    },
+    "sphere 13.54": {
+     "F_N": 7.64e-05,
+     "F_gf": 0.0078,
+     "counts": 16.7,
+     "sigma_on_counts": 25.43,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.39
+     },
+     "se_bracket_counts": 4.09,
+     "snr_single": 0.66,
+     "snr_rolling_2p5s": 3.3,
+     "snr_bracket": 4.1,
+     "min_detectable_N_3se": 5.61e-05
+    },
+    "sting alone": {
+     "F_N": 0.0001055,
+     "counts": 23.1,
+     "se_bracket_counts": 4.06,
+     "snr_bracket": 5.7,
+     "Cd_cyl": 1.316
+    },
+    "ina219": {
+     "I_mA": 19.04,
+     "P_mW": 219.0,
+     "ripple_noise_mean_mA": 0.1159
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0609,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 4.44
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.572,
+     "fan_signal_mg": 1.758,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.103
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0792,
+     "dp_Pa": 1.316,
+     "v_dp_mps": 1.445,
+     "u_v_1sigma_pct": 8.5,
+     "u_v_bracket_noise_pct": 7.6,
+     "u5_below_room_Pa": 0.65
+    }
+   },
+   {
+    "duty_pct": 20,
+    "rpm": 978.9,
+    "V_mps": {
+     "low": 2.044,
+     "nominal": 1.955,
+     "high": 1.593
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0003353,
+     "F_gf": 0.0342,
+     "counts": 73.4,
+     "sigma_on_counts": 25.49,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 1.1
+     },
+     "se_bracket_counts": 4.13,
+     "snr_single": 2.88,
+     "snr_rolling_2p5s": 14.4,
+     "snr_bracket": 17.8,
+     "min_detectable_N_3se": 5.66e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0001437,
+     "F_gf": 0.0147,
+     "counts": 31.5,
+     "sigma_on_counts": 25.47,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 0.53
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 1.24,
+     "snr_rolling_2p5s": 6.2,
+     "snr_bracket": 7.6,
+     "min_detectable_N_3se": 5.68e-05
+    },
+    "sting alone": {
+     "F_N": 0.0001894,
+     "counts": 41.5,
+     "se_bracket_counts": 4.18,
+     "snr_bracket": 9.9,
+     "Cd_cyl": 1.256
+    },
+    "ina219": {
+     "I_mA": 24.9,
+     "P_mW": 286.4,
+     "ripple_noise_mean_mA": 0.1516
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0547,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 4.93
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.028,
+     "fan_signal_mg": 3.194,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1092
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0692,
+     "dp_Pa": 2.453,
+     "v_dp_mps": 1.973,
+     "u_v_1sigma_pct": 5.73,
+     "u_v_bracket_noise_pct": 4.08,
+     "u5_below_room_Pa": 1.06
+    }
+   },
+   {
+    "duty_pct": 30,
+    "rpm": 1231.6,
+    "V_mps": {
+     "low": 2.603,
+     "nominal": 2.488,
+     "high": 2.053
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.000543,
+     "F_gf": 0.0554,
+     "counts": 118.9,
+     "sigma_on_counts": 25.55,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 1.4
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 4.65,
+     "snr_rolling_2p5s": 23.3,
+     "snr_bracket": 28.4,
+     "min_detectable_N_3se": 5.73e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0002327,
+     "F_gf": 0.0237,
+     "counts": 51.0,
+     "sigma_on_counts": 25.52,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 0.68
+     },
+     "se_bracket_counts": 4.2,
+     "snr_single": 2.0,
+     "snr_rolling_2p5s": 10.0,
+     "snr_bracket": 12.1,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sting alone": {
+     "F_N": 0.0002974,
+     "counts": 65.1,
+     "se_bracket_counts": 4.21,
+     "snr_bracket": 15.5,
+     "Cd_cyl": 1.218
+    },
+    "ina219": {
+     "I_mA": 34.72,
+     "P_mW": 399.3,
+     "ripple_noise_mean_mA": 0.2113
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0502,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.35
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.933,
+     "fan_signal_mg": 5.056,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1216
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0622,
+     "dp_Pa": 3.946,
+     "v_dp_mps": 2.503,
+     "u_v_1sigma_pct": 4.87,
+     "u_v_bracket_noise_pct": 2.53,
+     "u5_below_room_Pa": 1.55
+    }
+   },
+   {
+    "duty_pct": 40,
+    "rpm": 1484.2,
+    "V_mps": {
+     "low": 3.163,
+     "nominal": 3.024,
+     "high": 2.516
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0008019,
+     "F_gf": 0.0818,
+     "counts": 175.6,
+     "sigma_on_counts": 25.62,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 1.71
+     },
+     "se_bracket_counts": 4.16,
+     "snr_single": 6.85,
+     "snr_rolling_2p5s": 34.3,
+     "snr_bracket": 42.2,
+     "min_detectable_N_3se": 5.7e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0003437,
+     "F_gf": 0.035,
+     "counts": 75.3,
+     "sigma_on_counts": 25.58,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 0.83
+     },
+     "se_bracket_counts": 4.24,
+     "snr_single": 2.94,
+     "snr_rolling_2p5s": 14.7,
+     "snr_bracket": 17.8,
+     "min_detectable_N_3se": 5.81e-05
+    },
+    "sting alone": {
+     "F_N": 0.0004296,
+     "counts": 94.1,
+     "se_bracket_counts": 4.12,
+     "snr_bracket": 22.8,
+     "Cd_cyl": 1.191
+    },
+    "ina219": {
+     "I_mA": 49.51,
+     "P_mW": 569.4,
+     "ripple_noise_mean_mA": 0.3013
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0466,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.73
+    },
+    "mpu6050": {
+     "acc_rms_mg": 10.4,
+     "fan_signal_mg": 7.343,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1415
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0568,
+     "dp_Pa": 5.798,
+     "v_dp_mps": 3.034,
+     "u_v_1sigma_pct": 4.58,
+     "u_v_bracket_noise_pct": 1.72,
+     "u5_below_room_Pa": 2.12
+    }
+   },
+   {
+    "duty_pct": 50,
+    "rpm": 1736.8,
+    "V_mps": {
+     "low": 3.726,
+     "nominal": 3.561,
+     "high": 2.98
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0011123,
+     "F_gf": 0.1134,
+     "counts": 243.6,
+     "sigma_on_counts": 25.71,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 2.01
+     },
+     "se_bracket_counts": 4.14,
+     "snr_single": 9.47,
+     "snr_rolling_2p5s": 47.4,
+     "snr_bracket": 58.8,
+     "min_detectable_N_3se": 5.68e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0004767,
+     "F_gf": 0.0486,
+     "counts": 104.4,
+     "sigma_on_counts": 25.65,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 0.97
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 4.07,
+     "snr_rolling_2p5s": 20.3,
+     "snr_bracket": 25.2,
+     "min_detectable_N_3se": 5.69e-05
+    },
+    "sting alone": {
+     "F_N": 0.0005861,
+     "counts": 128.3,
+     "se_bracket_counts": 4.11,
+     "snr_bracket": 31.2,
+     "Cd_cyl": 1.172
+    },
+    "ina219": {
+     "I_mA": 70.3,
+     "P_mW": 808.5,
+     "ripple_noise_mean_mA": 0.4279
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0436,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.08
+    },
+    "mpu6050": {
+     "acc_rms_mg": 12.464,
+     "fan_signal_mg": 10.055,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.1696
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0525,
+     "dp_Pa": 8.01,
+     "v_dp_mps": 3.566,
+     "u_v_1sigma_pct": 4.48,
+     "u_v_bracket_noise_pct": 1.25,
+     "u5_below_room_Pa": 2.78
+    }
+   },
+   {
+    "duty_pct": 60,
+    "rpm": 1989.5,
+    "V_mps": {
+     "low": 4.29,
+     "nominal": 4.101,
+     "high": 3.445
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0014746,
+     "F_gf": 0.1504,
+     "counts": 322.9,
+     "sigma_on_counts": 25.81,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 2.31
+     },
+     "se_bracket_counts": 4.26,
+     "snr_single": 12.51,
+     "snr_rolling_2p5s": 62.5,
+     "snr_bracket": 75.9,
+     "min_detectable_N_3se": 5.83e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.000632,
+     "F_gf": 0.0644,
+     "counts": 138.4,
+     "sigma_on_counts": 25.73,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 1.12
+     },
+     "se_bracket_counts": 4.16,
+     "snr_single": 5.38,
+     "snr_rolling_2p5s": 26.9,
+     "snr_bracket": 33.3,
+     "min_detectable_N_3se": 5.69e-05
+    },
+    "sting alone": {
+     "F_N": 0.0007667,
+     "counts": 167.9,
+     "se_bracket_counts": 4.17,
+     "snr_bracket": 40.3,
+     "Cd_cyl": 1.156
+    },
+    "ina219": {
+     "I_mA": 98.12,
+     "P_mW": 1128.4,
+     "ripple_noise_mean_mA": 0.5971
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.041,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.41
+    },
+    "mpu6050": {
+     "acc_rms_mg": 15.11,
+     "fan_signal_mg": 13.193,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2056
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0489,
+     "dp_Pa": 10.582,
+     "v_dp_mps": 4.098,
+     "u_v_1sigma_pct": 4.45,
+     "u_v_bracket_noise_pct": 0.95,
+     "u5_below_room_Pa": 3.52
+    }
+   },
+   {
+    "duty_pct": 70,
+    "rpm": 2242.1,
+    "V_mps": {
+     "low": 4.855,
+     "nominal": 4.641,
+     "high": 3.912
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0018889,
+     "F_gf": 0.1926,
+     "counts": 413.6,
+     "sigma_on_counts": 25.93,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 2.62
+     },
+     "se_bracket_counts": 4.17,
+     "snr_single": 15.95,
+     "snr_rolling_2p5s": 79.8,
+     "snr_bracket": 99.2,
+     "min_detectable_N_3se": 5.71e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0008095,
+     "F_gf": 0.0825,
+     "counts": 177.3,
+     "sigma_on_counts": 25.83,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 1.27
+     },
+     "se_bracket_counts": 4.29,
+     "snr_single": 6.86,
+     "snr_rolling_2p5s": 34.3,
+     "snr_bracket": 41.3,
+     "min_detectable_N_3se": 5.88e-05
+    },
+    "sting alone": {
+     "F_N": 0.0009716,
+     "counts": 212.8,
+     "se_bracket_counts": 4.16,
+     "snr_bracket": 51.1,
+     "Cd_cyl": 1.144
+    },
+    "ina219": {
+     "I_mA": 133.97,
+     "P_mW": 1540.7,
+     "ripple_noise_mean_mA": 0.8153
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0388,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.71
+    },
+    "mpu6050": {
+     "acc_rms_mg": 18.304,
+     "fan_signal_mg": 16.757,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2491
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0458,
+     "dp_Pa": 13.515,
+     "v_dp_mps": 4.632,
+     "u_v_1sigma_pct": 4.44,
+     "u_v_bracket_noise_pct": 0.74,
+     "u5_below_room_Pa": 4.33
+    }
+   },
+   {
+    "duty_pct": 80,
+    "rpm": 2494.7,
+    "V_mps": {
+     "low": 5.421,
+     "nominal": 5.183,
+     "high": 4.38
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0023555,
+     "F_gf": 0.2402,
+     "counts": 515.8,
+     "sigma_on_counts": 26.06,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 2.92
+     },
+     "se_bracket_counts": 4.24,
+     "snr_single": 19.8,
+     "snr_rolling_2p5s": 99.0,
+     "snr_bracket": 121.5,
+     "min_detectable_N_3se": 5.81e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0010095,
+     "F_gf": 0.1029,
+     "counts": 221.1,
+     "sigma_on_counts": 25.93,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 1.41
+     },
+     "se_bracket_counts": 4.14,
+     "snr_single": 8.52,
+     "snr_rolling_2p5s": 42.6,
+     "snr_bracket": 53.4,
+     "min_detectable_N_3se": 5.67e-05
+    },
+    "sting alone": {
+     "F_N": 0.0012009,
+     "counts": 263.0,
+     "se_bracket_counts": 4.17,
+     "snr_bracket": 63.1,
+     "Cd_cyl": 1.134
+    },
+    "ina219": {
+     "I_mA": 178.89,
+     "P_mW": 2057.2,
+     "ripple_noise_mean_mA": 1.0887
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0367,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.0
+    },
+    "mpu6050": {
+     "acc_rms_mg": 22.014,
+     "fan_signal_mg": 20.746,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2996
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0431,
+     "dp_Pa": 16.811,
+     "v_dp_mps": 5.166,
+     "u_v_1sigma_pct": 4.45,
+     "u_v_bracket_noise_pct": 0.59,
+     "u5_below_room_Pa": 5.22
+    }
+   },
+   {
+    "duty_pct": 90,
+    "rpm": 2747.4,
+    "V_mps": {
+     "low": 5.989,
+     "nominal": 5.725,
+     "high": 4.85
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0028747,
+     "F_gf": 0.2931,
+     "counts": 629.5,
+     "sigma_on_counts": 26.2,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 3.23
+     },
+     "se_bracket_counts": 4.1,
+     "snr_single": 24.03,
+     "snr_rolling_2p5s": 120.1,
+     "snr_bracket": 153.4,
+     "min_detectable_N_3se": 5.62e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.001232,
+     "F_gf": 0.1256,
+     "counts": 269.8,
+     "sigma_on_counts": 26.05,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 1.56
+     },
+     "se_bracket_counts": 4.16,
+     "snr_single": 10.36,
+     "snr_rolling_2p5s": 51.8,
+     "snr_bracket": 64.8,
+     "min_detectable_N_3se": 5.7e-05
+    },
+    "sting alone": {
+     "F_N": 0.0014544,
+     "counts": 318.5,
+     "se_bracket_counts": 4.27,
+     "snr_bracket": 74.6,
+     "Cd_cyl": 1.125
+    },
+    "ina219": {
+     "I_mA": 233.89,
+     "P_mW": 2689.8,
+     "ripple_noise_mean_mA": 1.4234
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0348,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.28
+    },
+    "mpu6050": {
+     "acc_rms_mg": 26.216,
+     "fan_signal_mg": 25.16,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.3568
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0407,
+     "dp_Pa": 20.469,
+     "v_dp_mps": 5.7,
+     "u_v_1sigma_pct": 4.46,
+     "u_v_bracket_noise_pct": 0.49,
+     "u5_below_room_Pa": 6.18
+    }
+   },
+   {
+    "duty_pct": 100,
+    "rpm": 3000.0,
+    "V_mps": {
+     "low": 6.557,
+     "nominal": 6.269,
+     "high": 5.321
+    },
+    "case": "nominal",
+    "cube 12": {
+     "F_N": 0.0034466,
+     "F_gf": 0.3515,
+     "counts": 754.7,
+     "sigma_on_counts": 26.36,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 3.54
+     },
+     "se_bracket_counts": 4.29,
+     "snr_single": 28.64,
+     "snr_rolling_2p5s": 143.2,
+     "snr_bracket": 176.1,
+     "min_detectable_N_3se": 5.87e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0014771,
+     "F_gf": 0.1506,
+     "counts": 323.5,
+     "sigma_on_counts": 26.17,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 1.71
+     },
+     "se_bracket_counts": 4.16,
+     "snr_single": 12.36,
+     "snr_rolling_2p5s": 61.8,
+     "snr_bracket": 77.8,
+     "min_detectable_N_3se": 5.7e-05
+    },
+    "sting alone": {
+     "F_N": 0.0017324,
+     "counts": 379.4,
+     "se_bracket_counts": 4.25,
+     "snr_bracket": 89.2,
+     "Cd_cyl": 1.118
+    },
+    "ina219": {
+     "I_mA": 300.0,
+     "P_mW": 3450.0,
+     "ripple_noise_mean_mA": 1.8257
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.033,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.54
+    },
+    "mpu6050": {
+     "acc_rms_mg": 30.891,
+     "fan_signal_mg": 30.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.4204
+    },
+    "airspeed_pair": {
+     "DP_K": 1.0386,
+     "dp_Pa": 24.491,
+     "v_dp_mps": 6.235,
+     "u_v_1sigma_pct": 4.47,
+     "u_v_bracket_noise_pct": 0.41,
+     "u5_below_room_Pa": 7.22
+    }
+   }
+  ],
+  "high": [
+   {
+    "duty_pct": 0,
+    "rpm": 0.0,
+    "V_mps": {
+     "low": 0.0,
+     "nominal": 0.0,
+     "high": 0.0
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sphere 13.54": {
+     "F_N": 0.0,
+     "F_gf": 0.0,
+     "counts": 0.0,
+     "sigma_on_counts": 25.38,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 0.0,
+      "unsteady": 0.0
+     },
+     "se_bracket_counts": null,
+     "snr_single": null,
+     "snr_rolling_2p5s": null,
+     "snr_bracket": null,
+     "min_detectable_N_3se": null
+    },
+    "sting alone": {
+     "F_N": 0.0,
+     "counts": 0.0,
+     "se_bracket_counts": null,
+     "snr_bracket": null,
+     "Cd_cyl": null
+    },
+    "ina219": {
+     "I_mA": 8.0,
+     "P_mW": 92.0,
+     "ripple_noise_mean_mA": 0.0487
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.1355,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 2.0
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.365,
+     "fan_signal_mg": 0.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1002
+    },
+    "airspeed_pair": {
+     "DP_K": null,
+     "dp_Pa": 0.0,
+     "v_dp_mps": 0.0,
+     "u_v_1sigma_pct": null,
+     "u5_below_room_Pa": 0.0
+    }
+   },
+   {
+    "duty_pct": 10,
+    "rpm": 726.3,
+    "V_mps": {
+     "low": 1.489,
+     "nominal": 1.426,
+     "high": 1.135
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0001129,
+     "F_gf": 0.0115,
+     "counts": 24.7,
+     "sigma_on_counts": 25.43,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.64
+     },
+     "se_bracket_counts": 4.21,
+     "snr_single": 0.97,
+     "snr_rolling_2p5s": 4.9,
+     "snr_bracket": 5.9,
+     "min_detectable_N_3se": 5.76e-05
+    },
+    "sphere 13.54": {
+     "F_N": 4.84e-05,
+     "F_gf": 0.0049,
+     "counts": 10.6,
+     "sigma_on_counts": 25.43,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 1.49,
+      "unsteady": 0.31
+     },
+     "se_bracket_counts": 4.13,
+     "snr_single": 0.42,
+     "snr_rolling_2p5s": 2.1,
+     "snr_bracket": 2.6,
+     "min_detectable_N_3se": 5.66e-05
+    },
+    "sting alone": {
+     "F_N": 6.95e-05,
+     "counts": 15.2,
+     "se_bracket_counts": 4.06,
+     "snr_bracket": 3.7,
+     "Cd_cyl": 1.368
+    },
+    "ina219": {
+     "I_mA": 19.04,
+     "P_mW": 219.0,
+     "ripple_noise_mean_mA": 0.1159
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0654,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 4.14
+    },
+    "mpu6050": {
+     "acc_rms_mg": 7.572,
+     "fan_signal_mg": 1.758,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.103
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1582,
+     "dp_Pa": 0.895,
+     "v_dp_mps": 1.192,
+     "u_v_1sigma_pct": 11.74,
+     "u_v_bracket_noise_pct": 11.17,
+     "u5_below_room_Pa": 1.12
+    }
+   },
+   {
+    "duty_pct": 20,
+    "rpm": 978.9,
+    "V_mps": {
+     "low": 2.044,
+     "nominal": 1.955,
+     "high": 1.593
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0002225,
+     "F_gf": 0.0227,
+     "counts": 48.7,
+     "sigma_on_counts": 25.48,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 0.9
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 1.91,
+     "snr_rolling_2p5s": 9.6,
+     "snr_bracket": 11.7,
+     "min_detectable_N_3se": 5.69e-05
+    },
+    "sphere 13.54": {
+     "F_N": 9.54e-05,
+     "F_gf": 0.0097,
+     "counts": 20.9,
+     "sigma_on_counts": 25.47,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.01,
+      "unsteady": 0.43
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 0.82,
+     "snr_rolling_2p5s": 4.1,
+     "snr_bracket": 5.0,
+     "min_detectable_N_3se": 5.69e-05
+    },
+    "sting alone": {
+     "F_N": 0.0001294,
+     "counts": 28.3,
+     "se_bracket_counts": 4.14,
+     "snr_bracket": 6.8,
+     "Cd_cyl": 1.293
+    },
+    "ina219": {
+     "I_mA": 24.9,
+     "P_mW": 286.4,
+     "ripple_noise_mean_mA": 0.1516
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0587,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 4.6
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.028,
+     "fan_signal_mg": 3.194,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1092
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1526,
+     "dp_Pa": 1.755,
+     "v_dp_mps": 1.669,
+     "u_v_1sigma_pct": 6.89,
+     "u_v_bracket_noise_pct": 5.7,
+     "u5_below_room_Pa": 1.85
+    }
+   },
+   {
+    "duty_pct": 30,
+    "rpm": 1231.6,
+    "V_mps": {
+     "low": 2.603,
+     "nominal": 2.488,
+     "high": 2.053
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0003698,
+     "F_gf": 0.0377,
+     "counts": 81.0,
+     "sigma_on_counts": 25.53,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 1.16
+     },
+     "se_bracket_counts": 4.12,
+     "snr_single": 3.17,
+     "snr_rolling_2p5s": 15.9,
+     "snr_bracket": 19.7,
+     "min_detectable_N_3se": 5.64e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0001585,
+     "F_gf": 0.0162,
+     "counts": 34.7,
+     "sigma_on_counts": 25.51,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 2.53,
+      "unsteady": 0.56
+     },
+     "se_bracket_counts": 4.07,
+     "snr_single": 1.36,
+     "snr_rolling_2p5s": 6.8,
+     "snr_bracket": 8.5,
+     "min_detectable_N_3se": 5.57e-05
+    },
+    "sting alone": {
+     "F_N": 0.0002075,
+     "counts": 45.4,
+     "se_bracket_counts": 4.15,
+     "snr_bracket": 10.9,
+     "Cd_cyl": 1.248
+    },
+    "ina219": {
+     "I_mA": 34.72,
+     "P_mW": 399.3,
+     "ripple_noise_mean_mA": 0.2113
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0538,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.01
+    },
+    "mpu6050": {
+     "acc_rms_mg": 8.933,
+     "fan_signal_mg": 5.056,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1216
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1481,
+     "dp_Pa": 2.905,
+     "v_dp_mps": 2.147,
+     "u_v_1sigma_pct": 5.32,
+     "u_v_bracket_noise_pct": 3.44,
+     "u5_below_room_Pa": 2.73
+    }
+   },
+   {
+    "duty_pct": 40,
+    "rpm": 1484.2,
+    "V_mps": {
+     "low": 3.163,
+     "nominal": 3.024,
+     "high": 2.516
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.000555,
+     "F_gf": 0.0566,
+     "counts": 121.5,
+     "sigma_on_counts": 25.6,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 1.42
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 4.75,
+     "snr_rolling_2p5s": 23.7,
+     "snr_bracket": 29.0,
+     "min_detectable_N_3se": 5.74e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0002379,
+     "F_gf": 0.0243,
+     "counts": 52.1,
+     "sigma_on_counts": 25.57,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.04,
+      "unsteady": 0.69
+     },
+     "se_bracket_counts": 4.23,
+     "snr_single": 2.04,
+     "snr_rolling_2p5s": 10.2,
+     "snr_bracket": 12.3,
+     "min_detectable_N_3se": 5.8e-05
+    },
+    "sting alone": {
+     "F_N": 0.0003036,
+     "counts": 66.5,
+     "se_bracket_counts": 4.12,
+     "snr_bracket": 16.1,
+     "Cd_cyl": 1.216
+    },
+    "ina219": {
+     "I_mA": 49.51,
+     "P_mW": 569.4,
+     "ripple_noise_mean_mA": 0.3013
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.05,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.37
+    },
+    "mpu6050": {
+     "acc_rms_mg": 10.4,
+     "fan_signal_mg": 7.343,
+     "floor_mg": 7.365,
+     "signal_above_floor": false,
+     "se_30s_mg": 0.1415
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1443,
+     "dp_Pa": 4.345,
+     "v_dp_mps": 2.626,
+     "u_v_1sigma_pct": 4.75,
+     "u_v_bracket_noise_pct": 2.3,
+     "u5_below_room_Pa": 3.77
+    }
+   },
+   {
+    "duty_pct": 50,
+    "rpm": 1736.8,
+    "V_mps": {
+     "low": 3.726,
+     "nominal": 3.561,
+     "high": 2.98
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0007786,
+     "F_gf": 0.0794,
+     "counts": 170.5,
+     "sigma_on_counts": 25.69,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 1.68
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 6.64,
+     "snr_rolling_2p5s": 33.2,
+     "snr_bracket": 40.7,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0003337,
+     "F_gf": 0.034,
+     "counts": 73.1,
+     "sigma_on_counts": 25.64,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 3.56,
+      "unsteady": 0.81
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 2.85,
+     "snr_rolling_2p5s": 14.2,
+     "snr_bracket": 17.5,
+     "min_detectable_N_3se": 5.73e-05
+    },
+    "sting alone": {
+     "F_N": 0.0004178,
+     "counts": 91.5,
+     "se_bracket_counts": 4.1,
+     "snr_bracket": 22.3,
+     "Cd_cyl": 1.193
+    },
+    "ina219": {
+     "I_mA": 70.3,
+     "P_mW": 808.5,
+     "ripple_noise_mean_mA": 0.4279
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0469,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 5.7
+    },
+    "mpu6050": {
+     "acc_rms_mg": 12.464,
+     "fan_signal_mg": 10.055,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.1696
+    },
+    "airspeed_pair": {
+     "DP_K": 1.141,
+     "dp_Pa": 6.078,
+     "v_dp_mps": 3.106,
+     "u_v_1sigma_pct": 4.54,
+     "u_v_bracket_noise_pct": 1.65,
+     "u5_below_room_Pa": 4.94
+    }
+   },
+   {
+    "duty_pct": 60,
+    "rpm": 1989.5,
+    "V_mps": {
+     "low": 4.29,
+     "nominal": 4.101,
+     "high": 3.445
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0010408,
+     "F_gf": 0.1061,
+     "counts": 227.9,
+     "sigma_on_counts": 25.78,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 1.94
+     },
+     "se_bracket_counts": 4.14,
+     "snr_single": 8.84,
+     "snr_rolling_2p5s": 44.2,
+     "snr_bracket": 55.1,
+     "min_detectable_N_3se": 5.67e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0004461,
+     "F_gf": 0.0455,
+     "counts": 97.7,
+     "sigma_on_counts": 25.73,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.08,
+      "unsteady": 0.94
+     },
+     "se_bracket_counts": 4.21,
+     "snr_single": 3.8,
+     "snr_rolling_2p5s": 19.0,
+     "snr_bracket": 23.2,
+     "min_detectable_N_3se": 5.77e-05
+    },
+    "sting alone": {
+     "F_N": 0.0005502,
+     "counts": 120.5,
+     "se_bracket_counts": 4.16,
+     "snr_bracket": 29.0,
+     "Cd_cyl": 1.175
+    },
+    "ina219": {
+     "I_mA": 98.12,
+     "P_mW": 1128.4,
+     "ripple_noise_mean_mA": 0.5971
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0442,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.01
+    },
+    "mpu6050": {
+     "acc_rms_mg": 15.11,
+     "fan_signal_mg": 13.193,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2056
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1381,
+     "dp_Pa": 8.104,
+     "v_dp_mps": 3.587,
+     "u_v_1sigma_pct": 4.47,
+     "u_v_bracket_noise_pct": 1.23,
+     "u5_below_room_Pa": 6.26
+    }
+   },
+   {
+    "duty_pct": 70,
+    "rpm": 2242.1,
+    "V_mps": {
+     "low": 4.855,
+     "nominal": 4.641,
+     "high": 3.912
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0013421,
+     "F_gf": 0.1369,
+     "counts": 293.9,
+     "sigma_on_counts": 25.89,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 2.21
+     },
+     "se_bracket_counts": 4.25,
+     "snr_single": 11.35,
+     "snr_rolling_2p5s": 56.8,
+     "snr_bracket": 69.2,
+     "min_detectable_N_3se": 5.82e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0005752,
+     "F_gf": 0.0587,
+     "counts": 126.0,
+     "sigma_on_counts": 25.82,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 4.6,
+      "unsteady": 1.07
+     },
+     "se_bracket_counts": 4.15,
+     "snr_single": 4.88,
+     "snr_rolling_2p5s": 24.4,
+     "snr_bracket": 30.4,
+     "min_detectable_N_3se": 5.68e-05
+    },
+    "sting alone": {
+     "F_N": 0.0007008,
+     "counts": 153.5,
+     "se_bracket_counts": 4.18,
+     "snr_bracket": 36.7,
+     "Cd_cyl": 1.161
+    },
+    "ina219": {
+     "I_mA": 133.97,
+     "P_mW": 1540.7,
+     "ripple_noise_mean_mA": 0.8153
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0419,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.3
+    },
+    "mpu6050": {
+     "acc_rms_mg": 18.304,
+     "fan_signal_mg": 16.757,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2491
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1355,
+     "dp_Pa": 10.426,
+     "v_dp_mps": 4.068,
+     "u_v_1sigma_pct": 4.44,
+     "u_v_bracket_noise_pct": 0.96,
+     "u5_below_room_Pa": 7.7
+    }
+   },
+   {
+    "duty_pct": 80,
+    "rpm": 2494.7,
+    "V_mps": {
+     "low": 5.421,
+     "nominal": 5.183,
+     "high": 4.38
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0016828,
+     "F_gf": 0.1716,
+     "counts": 368.5,
+     "sigma_on_counts": 26.01,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 2.47
+     },
+     "se_bracket_counts": 4.12,
+     "snr_single": 14.17,
+     "snr_rolling_2p5s": 70.8,
+     "snr_bracket": 89.5,
+     "min_detectable_N_3se": 5.64e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0007212,
+     "F_gf": 0.0735,
+     "counts": 157.9,
+     "sigma_on_counts": 25.92,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.12,
+      "unsteady": 1.2
+     },
+     "se_bracket_counts": 4.19,
+     "snr_single": 6.09,
+     "snr_rolling_2p5s": 30.5,
+     "snr_bracket": 37.6,
+     "min_detectable_N_3se": 5.75e-05
+    },
+    "sting alone": {
+     "F_N": 0.0008699,
+     "counts": 190.5,
+     "se_bracket_counts": 4.17,
+     "snr_bracket": 45.6,
+     "Cd_cyl": 1.149
+    },
+    "ina219": {
+     "I_mA": 178.89,
+     "P_mW": 2057.2,
+     "ripple_noise_mean_mA": 1.0887
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0398,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.57
+    },
+    "mpu6050": {
+     "acc_rms_mg": 22.014,
+     "fan_signal_mg": 20.746,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.2996
+    },
+    "airspeed_pair": {
+     "DP_K": 1.1331,
+     "dp_Pa": 13.046,
+     "v_dp_mps": 4.551,
+     "u_v_1sigma_pct": 4.43,
+     "u_v_bracket_noise_pct": 0.77,
+     "u5_below_room_Pa": 9.28
+    }
+   },
+   {
+    "duty_pct": 90,
+    "rpm": 2747.4,
+    "V_mps": {
+     "low": 5.989,
+     "nominal": 5.725,
+     "high": 4.85
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.002063,
+     "F_gf": 0.2104,
+     "counts": 451.8,
+     "sigma_on_counts": 26.14,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 2.74
+     },
+     "se_bracket_counts": 4.09,
+     "snr_single": 17.28,
+     "snr_rolling_2p5s": 86.4,
+     "snr_bracket": 110.4,
+     "min_detectable_N_3se": 5.6e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0008841,
+     "F_gf": 0.0902,
+     "counts": 193.6,
+     "sigma_on_counts": 26.03,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 5.63,
+      "unsteady": 1.32
+     },
+     "se_bracket_counts": 4.13,
+     "snr_single": 7.44,
+     "snr_rolling_2p5s": 37.2,
+     "snr_bracket": 46.9,
+     "min_detectable_N_3se": 5.65e-05
+    },
+    "sting alone": {
+     "F_N": 0.0010573,
+     "counts": 231.5,
+     "se_bracket_counts": 4.21,
+     "snr_bracket": 55.0,
+     "Cd_cyl": 1.14
+    },
+    "ina219": {
+     "I_mA": 233.89,
+     "P_mW": 2689.8,
+     "ripple_noise_mean_mA": 1.4234
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0379,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 6.83
+    },
+    "mpu6050": {
+     "acc_rms_mg": 26.216,
+     "fan_signal_mg": 25.16,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.3568
+    },
+    "airspeed_pair": {
+     "DP_K": 1.131,
+     "dp_Pa": 15.963,
+     "v_dp_mps": 5.034,
+     "u_v_1sigma_pct": 4.44,
+     "u_v_bracket_noise_pct": 0.63,
+     "u5_below_room_Pa": 10.98
+    }
+   },
+   {
+    "duty_pct": 100,
+    "rpm": 3000.0,
+    "V_mps": {
+     "low": 6.557,
+     "nominal": 6.269,
+     "high": 5.321
+    },
+    "case": "high",
+    "cube 12": {
+     "F_N": 0.0024829,
+     "F_gf": 0.2532,
+     "counts": 543.7,
+     "sigma_on_counts": 26.29,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 3.0
+     },
+     "se_bracket_counts": 4.18,
+     "snr_single": 20.68,
+     "snr_rolling_2p5s": 103.4,
+     "snr_bracket": 130.1,
+     "min_detectable_N_3se": 5.72e-05
+    },
+    "sphere 13.54": {
+     "F_N": 0.0010641,
+     "F_gf": 0.1085,
+     "counts": 233.0,
+     "sigma_on_counts": 26.16,
+     "sigma_parts_counts": {
+      "hx711": 24.97,
+      "johnson": 4.55,
+      "vibration": 6.15,
+      "unsteady": 1.45
+     },
+     "se_bracket_counts": 4.23,
+     "snr_single": 8.91,
+     "snr_rolling_2p5s": 44.5,
+     "snr_bracket": 55.0,
+     "min_detectable_N_3se": 5.8e-05
+    },
+    "sting alone": {
+     "F_N": 0.0012632,
+     "counts": 276.6,
+     "se_bracket_counts": 4.15,
+     "snr_bracket": 66.6,
+     "Cd_cyl": 1.131
+    },
+    "ina219": {
+     "I_mA": 300.0,
+     "P_mW": 3450.0,
+     "ripple_noise_mean_mA": 1.8257
+    },
+    "ntc": {
+     "bead_minus_room_K": 0.0362,
+     "self_heat_mW": 0.271,
+     "dissipation_mW_per_K": 7.07
+    },
+    "mpu6050": {
+     "acc_rms_mg": 30.891,
+     "fan_signal_mg": 30.0,
+     "floor_mg": 7.365,
+     "signal_above_floor": true,
+     "se_30s_mg": 0.4204
+    },
+    "airspeed_pair": {
+     "DP_K": 1.129,
+     "dp_Pa": 19.179,
+     "v_dp_mps": 5.518,
+     "u_v_1sigma_pct": 4.44,
+     "u_v_bracket_noise_pct": 0.52,
+     "u5_below_room_Pa": 12.81
+    }
+   }
+  ]
+ },
+ "checks_by_case": {
+  "low": [
+   {
+    "from_to": "0->10 %",
+    "rpm": [
+     726.3,
+     1.0
+    ],
+    "ina219_mA": [
+     11.04,
+     0.126
+    ],
+    "ina219_mW": [
+     127.0,
+     2.0
+    ],
+    "ntc_K": [
+     -0.0755,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.402,
+     0.283
+    ],
+    "mpu_mg": [
+     0.207,
+     0.144
+    ],
+    "force_cube 12": [
+     42.6,
+     4.22
+    ],
+    "force_sphere 13.54": [
+     18.2,
+     4.14
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "PASS",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "10->20 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     5.86,
+     0.191
+    ],
+    "ina219_mW": [
+     67.4,
+     2.19
+    ],
+    "ntc_K": [
+     -0.0061,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.216,
+     0.283
+    ],
+    "mpu_mg": [
+     0.456,
+     0.15
+    ],
+    "force_cube 12": [
+     37.6,
+     5.9
+    ],
+    "force_sphere 13.54": [
+     16.2,
+     5.84
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "20->30 %",
+    "rpm": [
+     252.7,
+     1.0
+    ],
+    "ina219_mA": [
+     9.82,
+     0.26
+    ],
+    "ina219_mW": [
+     112.9,
+     2.99
+    ],
+    "ntc_K": [
+     -0.0045,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.6,
+     0.283
+    ],
+    "mpu_mg": [
+     0.905,
+     0.163
+    ],
+    "force_cube 12": [
+     49.9,
+     5.86
+    ],
+    "force_sphere 13.54": [
+     21.3,
+     5.87
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "30->40 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     14.79,
+     0.368
+    ],
+    "ina219_mW": [
+     170.1,
+     4.23
+    ],
+    "ntc_K": [
+     -0.0036,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.984,
+     0.283
+    ],
+    "mpu_mg": [
+     1.467,
+     0.187
+    ],
+    "force_cube 12": [
+     62.0,
+     5.9
+    ],
+    "force_sphere 13.54": [
+     26.6,
+     5.85
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "40->50 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     20.79,
+     0.523
+    ],
+    "ina219_mW": [
+     239.1,
+     6.02
+    ],
+    "ntc_K": [
+     -0.003,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.369,
+     0.283
+    ],
+    "mpu_mg": [
+     2.064,
+     0.221
+    ],
+    "force_cube 12": [
+     74.4,
+     5.92
+    ],
+    "force_sphere 13.54": [
+     31.9,
+     5.86
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "50->60 %",
+    "rpm": [
+     252.7,
+     1.02
+    ],
+    "ina219_mA": [
+     27.82,
+     0.735
+    ],
+    "ina219_mW": [
+     319.9,
+     8.45
+    ],
+    "ntc_K": [
+     -0.0026,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.756,
+     0.283
+    ],
+    "mpu_mg": [
+     2.646,
+     0.267
+    ],
+    "force_cube 12": [
+     86.9,
+     5.91
+    ],
+    "force_sphere 13.54": [
+     37.2,
+     5.93
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "60->70 %",
+    "rpm": [
+     252.6,
+     1.15
+    ],
+    "ina219_mA": [
+     35.85,
+     1.011
+    ],
+    "ina219_mW": [
+     412.3,
+     11.62
+    ],
+    "ntc_K": [
+     -0.0023,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.144,
+     0.283
+    ],
+    "mpu_mg": [
+     3.194,
+     0.323
+    ],
+    "force_cube 12": [
+     99.2,
+     5.91
+    ],
+    "force_sphere 13.54": [
+     42.6,
+     5.92
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "70->80 %",
+    "rpm": [
+     252.6,
+     1.29
+    ],
+    "ina219_mA": [
+     44.92,
+     1.36
+    ],
+    "ina219_mW": [
+     516.5,
+     15.64
+    ],
+    "ntc_K": [
+     -0.0021,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.533,
+     0.283
+    ],
+    "mpu_mg": [
+     3.71,
+     0.39
+    ],
+    "force_cube 12": [
+     111.8,
+     5.91
+    ],
+    "force_sphere 13.54": [
+     47.9,
+     5.9
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "80->90 %",
+    "rpm": [
+     252.7,
+     1.43
+    ],
+    "ina219_mA": [
+     55.0,
+     1.792
+    ],
+    "ina219_mW": [
+     632.6,
+     20.61
+    ],
+    "ntc_K": [
+     -0.0019,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.923,
+     0.283
+    ],
+    "mpu_mg": [
+     4.202,
+     0.466
+    ],
+    "force_cube 12": [
+     124.4,
+     5.95
+    ],
+    "force_sphere 13.54": [
+     53.3,
+     5.89
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "90->100 %",
+    "rpm": [
+     252.6,
+     1.57
+    ],
+    "ina219_mA": [
+     66.11,
+     2.315
+    ],
+    "ina219_mW": [
+     760.2,
+     26.62
+    ],
+    "ntc_K": [
+     -0.0018,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     4.313,
+     0.283
+    ],
+    "mpu_mg": [
+     4.675,
+     0.551
+    ],
+    "force_cube 12": [
+     137.0,
+     5.93
+    ],
+    "force_sphere 13.54": [
+     58.7,
+     5.9
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   }
+  ],
+  "nominal": [
+   {
+    "from_to": "0->10 %",
+    "rpm": [
+     726.3,
+     1.0
+    ],
+    "ina219_mA": [
+     11.04,
+     0.126
+    ],
+    "ina219_mW": [
+     127.0,
+     2.0
+    ],
+    "ntc_K": [
+     -0.0746,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.316,
+     0.283
+    ],
+    "mpu_mg": [
+     0.207,
+     0.144
+    ],
+    "force_cube 12": [
+     39.0,
+     4.22
+    ],
+    "force_sphere 13.54": [
+     16.7,
+     4.09
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "PASS",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "10->20 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     5.86,
+     0.191
+    ],
+    "ina219_mW": [
+     67.4,
+     2.19
+    ],
+    "ntc_K": [
+     -0.0062,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.137,
+     0.283
+    ],
+    "mpu_mg": [
+     0.456,
+     0.15
+    ],
+    "force_cube 12": [
+     34.4,
+     5.9
+    ],
+    "force_sphere 13.54": [
+     14.8,
+     5.83
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "20->30 %",
+    "rpm": [
+     252.7,
+     1.0
+    ],
+    "ina219_mA": [
+     9.82,
+     0.26
+    ],
+    "ina219_mW": [
+     112.9,
+     2.99
+    ],
+    "ntc_K": [
+     -0.0045,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.493,
+     0.283
+    ],
+    "mpu_mg": [
+     0.905,
+     0.163
+    ],
+    "force_cube 12": [
+     45.5,
+     5.88
+    ],
+    "force_sphere 13.54": [
+     19.5,
+     5.9
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "30->40 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     14.79,
+     0.368
+    ],
+    "ina219_mW": [
+     170.1,
+     4.23
+    ],
+    "ntc_K": [
+     -0.0036,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.852,
+     0.283
+    ],
+    "mpu_mg": [
+     1.467,
+     0.187
+    ],
+    "force_cube 12": [
+     56.7,
+     5.9
+    ],
+    "force_sphere 13.54": [
+     24.3,
+     5.97
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "40->50 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     20.79,
+     0.523
+    ],
+    "ina219_mW": [
+     239.1,
+     6.02
+    ],
+    "ntc_K": [
+     -0.003,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.212,
+     0.283
+    ],
+    "mpu_mg": [
+     2.064,
+     0.221
+    ],
+    "force_cube 12": [
+     68.0,
+     5.87
+    ],
+    "force_sphere 13.54": [
+     29.1,
+     5.93
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "50->60 %",
+    "rpm": [
+     252.7,
+     1.02
+    ],
+    "ina219_mA": [
+     27.82,
+     0.735
+    ],
+    "ina219_mW": [
+     319.9,
+     8.45
+    ],
+    "ntc_K": [
+     -0.0026,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.572,
+     0.283
+    ],
+    "mpu_mg": [
+     2.646,
+     0.267
+    ],
+    "force_cube 12": [
+     79.3,
+     5.94
+    ],
+    "force_sphere 13.54": [
+     34.0,
+     5.88
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "60->70 %",
+    "rpm": [
+     252.6,
+     1.15
+    ],
+    "ina219_mA": [
+     35.85,
+     1.011
+    ],
+    "ina219_mW": [
+     412.3,
+     11.62
+    ],
+    "ntc_K": [
+     -0.0022,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.933,
+     0.283
+    ],
+    "mpu_mg": [
+     3.194,
+     0.323
+    ],
+    "force_cube 12": [
+     90.7,
+     5.96
+    ],
+    "force_sphere 13.54": [
+     38.9,
+     5.98
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "70->80 %",
+    "rpm": [
+     252.6,
+     1.29
+    ],
+    "ina219_mA": [
+     44.92,
+     1.36
+    ],
+    "ina219_mW": [
+     516.5,
+     15.64
+    ],
+    "ntc_K": [
+     -0.0021,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.296,
+     0.283
+    ],
+    "mpu_mg": [
+     3.71,
+     0.39
+    ],
+    "force_cube 12": [
+     102.2,
+     5.95
+    ],
+    "force_sphere 13.54": [
+     43.8,
+     5.96
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "80->90 %",
+    "rpm": [
+     252.7,
+     1.43
+    ],
+    "ina219_mA": [
+     55.0,
+     1.792
+    ],
+    "ina219_mW": [
+     632.6,
+     20.61
+    ],
+    "ntc_K": [
+     -0.0019,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.658,
+     0.283
+    ],
+    "mpu_mg": [
+     4.202,
+     0.466
+    ],
+    "force_cube 12": [
+     113.7,
+     5.9
+    ],
+    "force_sphere 13.54": [
+     48.7,
+     5.87
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "90->100 %",
+    "rpm": [
+     252.6,
+     1.57
+    ],
+    "ina219_mA": [
+     66.11,
+     2.315
+    ],
+    "ina219_mW": [
+     760.2,
+     26.62
+    ],
+    "ntc_K": [
+     -0.0018,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     4.022,
+     0.283
+    ],
+    "mpu_mg": [
+     4.675,
+     0.551
+    ],
+    "force_cube 12": [
+     125.2,
+     5.93
+    ],
+    "force_sphere 13.54": [
+     53.7,
+     5.88
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   }
+  ],
+  "high": [
+   {
+    "from_to": "0->10 %",
+    "rpm": [
+     726.3,
+     1.0
+    ],
+    "ina219_mA": [
+     11.04,
+     0.126
+    ],
+    "ina219_mW": [
+     127.0,
+     2.0
+    ],
+    "ntc_K": [
+     -0.0701,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     0.895,
+     0.283
+    ],
+    "mpu_mg": [
+     0.207,
+     0.144
+    ],
+    "force_cube 12": [
+     24.7,
+     4.21
+    ],
+    "force_sphere 13.54": [
+     10.6,
+     4.13
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "PASS",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "10->20 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     5.86,
+     0.191
+    ],
+    "ina219_mW": [
+     67.4,
+     2.19
+    ],
+    "ntc_K": [
+     -0.0067,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     0.86,
+     0.283
+    ],
+    "mpu_mg": [
+     0.456,
+     0.15
+    ],
+    "force_cube 12": [
+     24.0,
+     5.91
+    ],
+    "force_sphere 13.54": [
+     10.3,
+     5.85
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "20->30 %",
+    "rpm": [
+     252.7,
+     1.0
+    ],
+    "ina219_mA": [
+     9.82,
+     0.26
+    ],
+    "ina219_mW": [
+     112.9,
+     2.99
+    ],
+    "ntc_K": [
+     -0.0049,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.15,
+     0.283
+    ],
+    "mpu_mg": [
+     0.905,
+     0.163
+    ],
+    "force_cube 12": [
+     32.3,
+     5.85
+    ],
+    "force_sphere 13.54": [
+     13.8,
+     5.81
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "30->40 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     14.79,
+     0.368
+    ],
+    "ina219_mW": [
+     170.1,
+     4.23
+    ],
+    "ntc_K": [
+     -0.0038,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.44,
+     0.283
+    ],
+    "mpu_mg": [
+     1.467,
+     0.187
+    ],
+    "force_cube 12": [
+     40.5,
+     5.88
+    ],
+    "force_sphere 13.54": [
+     17.4,
+     5.87
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "FLAG",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "FLAG"
+    },
+    "why": {
+     "mpu_mg": "fan vibration below the sensor noise floor"
+    }
+   },
+   {
+    "from_to": "40->50 %",
+    "rpm": [
+     252.6,
+     1.0
+    ],
+    "ina219_mA": [
+     20.79,
+     0.523
+    ],
+    "ina219_mW": [
+     239.1,
+     6.02
+    ],
+    "ntc_K": [
+     -0.0031,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     1.733,
+     0.283
+    ],
+    "mpu_mg": [
+     2.064,
+     0.221
+    ],
+    "force_cube 12": [
+     49.0,
+     5.93
+    ],
+    "force_sphere 13.54": [
+     21.0,
+     5.95
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "50->60 %",
+    "rpm": [
+     252.7,
+     1.02
+    ],
+    "ina219_mA": [
+     27.82,
+     0.735
+    ],
+    "ina219_mW": [
+     319.9,
+     8.45
+    ],
+    "ntc_K": [
+     -0.0027,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.026,
+     0.283
+    ],
+    "mpu_mg": [
+     2.646,
+     0.267
+    ],
+    "force_cube 12": [
+     57.4,
+     5.89
+    ],
+    "force_sphere 13.54": [
+     24.6,
+     5.93
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "60->70 %",
+    "rpm": [
+     252.6,
+     1.15
+    ],
+    "ina219_mA": [
+     35.85,
+     1.011
+    ],
+    "ina219_mW": [
+     412.3,
+     11.62
+    ],
+    "ntc_K": [
+     -0.0023,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.322,
+     0.283
+    ],
+    "mpu_mg": [
+     3.194,
+     0.323
+    ],
+    "force_cube 12": [
+     66.0,
+     5.93
+    ],
+    "force_sphere 13.54": [
+     28.3,
+     5.91
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "70->80 %",
+    "rpm": [
+     252.6,
+     1.29
+    ],
+    "ina219_mA": [
+     44.92,
+     1.36
+    ],
+    "ina219_mW": [
+     516.5,
+     15.64
+    ],
+    "ntc_K": [
+     -0.0021,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.62,
+     0.283
+    ],
+    "mpu_mg": [
+     3.71,
+     0.39
+    ],
+    "force_cube 12": [
+     74.6,
+     5.92
+    ],
+    "force_sphere 13.54": [
+     31.9,
+     5.9
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "80->90 %",
+    "rpm": [
+     252.7,
+     1.43
+    ],
+    "ina219_mA": [
+     55.0,
+     1.792
+    ],
+    "ina219_mW": [
+     632.6,
+     20.61
+    ],
+    "ntc_K": [
+     -0.0019,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     2.917,
+     0.283
+    ],
+    "mpu_mg": [
+     4.202,
+     0.466
+    ],
+    "force_cube 12": [
+     83.3,
+     5.81
+    ],
+    "force_sphere 13.54": [
+     35.7,
+     5.88
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   },
+   {
+    "from_to": "90->100 %",
+    "rpm": [
+     252.6,
+     1.57
+    ],
+    "ina219_mA": [
+     66.11,
+     2.315
+    ],
+    "ina219_mW": [
+     760.2,
+     26.62
+    ],
+    "ntc_K": [
+     -0.0017,
+     0.01
+    ],
+    "bmp280_Pa": [
+     0.0,
+     0.031
+    ],
+    "dp_pair_Pa": [
+     3.216,
+     0.283
+    ],
+    "mpu_mg": [
+     4.675,
+     0.551
+    ],
+    "force_cube 12": [
+     91.9,
+     5.85
+    ],
+    "force_sphere 13.54": [
+     39.4,
+     5.91
+    ],
+    "verdict": {
+     "rpm": "PASS",
+     "ina219_mA": "PASS",
+     "ina219_mW": "PASS",
+     "ntc_K": "FLAG",
+     "bmp280_Pa": "N/A (U5 absolute p and T: density, not speed; the speed is the pair dp)",
+     "dp_pair_Pa": "PASS",
+     "mpu_mg": "PASS",
+     "force_cube 12": "PASS",
+     "force_sphere 13.54": "PASS"
+    },
+    "why": {}
+   }
+  ]
+ },
+ "flags_by_case": {
+  "low": {
+   "rpm": [],
+   "ina219_mA": [],
+   "ina219_mW": [],
+   "ntc_K": [
+    "10->20 %",
+    "20->30 %",
+    "30->40 %",
+    "40->50 %",
+    "50->60 %",
+    "60->70 %",
+    "70->80 %",
+    "80->90 %",
+    "90->100 %"
+   ],
+   "bmp280_Pa": [],
+   "dp_pair_Pa": [],
+   "mpu_mg": [
+    "0->10 %",
+    "10->20 %",
+    "20->30 %",
+    "30->40 %"
+   ],
+   "force_cube 12": [],
+   "force_sphere 13.54": [
+    "10->20 %"
+   ]
+  },
+  "nominal": {
+   "rpm": [],
+   "ina219_mA": [],
+   "ina219_mW": [],
+   "ntc_K": [
+    "10->20 %",
+    "20->30 %",
+    "30->40 %",
+    "40->50 %",
+    "50->60 %",
+    "60->70 %",
+    "70->80 %",
+    "80->90 %",
+    "90->100 %"
+   ],
+   "bmp280_Pa": [],
+   "dp_pair_Pa": [],
+   "mpu_mg": [
+    "0->10 %",
+    "10->20 %",
+    "20->30 %",
+    "30->40 %"
+   ],
+   "force_cube 12": [],
+   "force_sphere 13.54": [
+    "10->20 %"
+   ]
+  },
+  "high": {
+   "rpm": [],
+   "ina219_mA": [],
+   "ina219_mW": [],
+   "ntc_K": [
+    "10->20 %",
+    "20->30 %",
+    "30->40 %",
+    "40->50 %",
+    "50->60 %",
+    "60->70 %",
+    "70->80 %",
+    "80->90 %",
+    "90->100 %"
+   ],
+   "bmp280_Pa": [],
+   "dp_pair_Pa": [],
+   "mpu_mg": [
+    "0->10 %",
+    "10->20 %",
+    "20->30 %",
+    "30->40 %"
+   ],
+   "force_cube 12": [],
+   "force_sphere 13.54": [
+    "0->10 %",
+    "10->20 %",
+    "20->30 %",
+    "30->40 %"
+   ]
+  }
+ },
+ "speed_summary": {
+  "cube 12": {
+   "Cd_within_10pct_precision_only_V": 2.55,
+   "Cd_within_25pct_precision_only_V": 1.6,
+   "Cd_within_10pct_with_sting_tare_V": 2.7,
+   "Cd_within_25pct_with_sting_tare_V": 1.65,
+   "Cd_within_10pct_full_budget_V": 3.4,
+   "Cd_within_25pct_full_budget_V": 1.65,
+   "snr5_single_sample_from_V": 2.6,
+   "snr5_bracket_from_V": 1.25,
+   "full_budget_floor_pct": 8.24,
+   "Cd_within_10pct_handheld_anemometer_V": null,
+   "Cd_within_25pct_handheld_anemometer_V": 2.05,
+   "handheld_floor_pct": 11.86,
+   "Cd_within_10pct_pair_V": null,
+   "Cd_within_25pct_pair_V": 2.25,
+   "pair_floor_pct": 18.75,
+   "pair_U2_at_4_to_6p3_pct": 19.09
+  },
+  "sphere 13.54": {
+   "Cd_within_10pct_precision_only_V": 3.9,
+   "Cd_within_25pct_precision_only_V": 2.45,
+   "Cd_within_10pct_with_sting_tare_V": null,
+   "Cd_within_25pct_with_sting_tare_V": 2.6,
+   "Cd_within_10pct_full_budget_V": null,
+   "Cd_within_25pct_full_budget_V": 2.65,
+   "snr5_single_sample_from_V": 4.0,
+   "snr5_bracket_from_V": 1.65,
+   "full_budget_floor_pct": 12.59,
+   "Cd_within_10pct_handheld_anemometer_V": null,
+   "Cd_within_25pct_handheld_anemometer_V": 3.0,
+   "handheld_floor_pct": 15.21,
+   "Cd_within_10pct_pair_V": null,
+   "Cd_within_25pct_pair_V": 3.35,
+   "pair_floor_pct": 21.03,
+   "pair_U2_at_4_to_6p3_pct": 22.86
+  }
+ },
+ "target": {
+  "cube_V_mps": 4.0,
+  "cube_F_N": 0.0014031,
+  "snr_single": 11.91,
+  "snr_rolling_2p5s": 59.6,
+  "snr_bracket": 71.1,
+  "rpm": 1942.0,
+  "pass": true,
+  "basis": "single 10 Hz sample; the 2.5 s rolling mean and the 30 s bracket only add margin",
+  "noise_margin_x": 2.38,
+  "max_sigma_counts_for_pass": 61.5
+ },
+ "options_if_force_missed": [
+  {
+   "option": "13.7 mm cube (blockage with sting 5.0 %)",
+   "force_gain_x": 1.3
+  },
+  {
+   "option": "flat plate 13.7 x 13.7 mm normal to flow",
+   "force_gain_x": 1.45
+  },
+  {
+   "option": "60 s instead of 30 s segments",
+   "bracket_se_gain_x": 1.41
+  },
+  {
+   "option": "firmware 2.5 s moving average (display only; CSV keeps raw samples)",
+   "snr_gain_x": 5.0
+  },
+  {
+   "option": "HX711 80 SPS (lift RATE pin 15 from GND)",
+   "white_noise_per_second_nV": [
+    15.81,
+    10.06
+   ],
+   "note": "better on white noise, but loses the 10 Hz-spaced filter nulls that suppress fan vibration (10-50 Hz) and mains; needs a hardware change on the module"
+  }
+ ],
+ "blockage": {
+  "cube 12 + sting": 4.12,
+  "sphere 13.54 + sting": 4.09,
+  "13.7 mm cube + sting": 4.98
+ },
+ "ntc": {
+  "sensitivity_mV_per_K_at_room": 35.78,
+  "lsb_K": 0.0212,
+  "row_noise_K": 0.0395,
+  "resolution_used_K": 0.01
+ },
+ "bmp280": {
+  "u_rho_rel_pct": 0.2,
+  "resolution_used_Pa": 0.031,
+  "dp_at_sensor_Pa": "U5 (0x76) is in the sealed P10 pod on the settling-chamber tap: it reads the settling-chamber static, 7.2 Pa below room at 100 % duty (nominal) - 0.0072 % of p, negligible for rho; its job is absolute p and T for rho"
+ },
+ "airspeed_pair": {
+  "DP_K_firmware": 1.05,
+  "DP_K_at_5mps": {
+   "low": 1.0226,
+   "nominal": 1.044,
+   "high": 1.1303
+  },
+  "sigma_dp_per_reading_Pa": 0.424,
+  "sigma_dp_30s_bracket_Pa": 0.2,
+  "step_check_resolution_Pa": 0.283,
+  "source": "airspeed_pair.py (imported: dp_k, point, noise constants)"
+ },
+ "sweep": {
+  "cube 12": [
+   {
+    "V": 1.25,
+    "rpm": 642.260881,
+    "F": 0.000137,
+    "snr_single": 1.180106,
+    "snr_bracket": 6.959811,
+    "U2_prec": 0.406394,
+    "U2_tare": 0.409655,
+    "U2_full": 0.41542,
+    "U2_full_handheld": 0.483226,
+    "u_v_pair": 0.105109,
+    "U2_full_pair": 0.587996
+   },
+   {
+    "V": 1.45,
+    "rpm": 738.019907,
+    "F": 0.000184,
+    "snr_single": 1.587058,
+    "snr_bracket": 9.364443,
+    "U2_prec": 0.302039,
+    "U2_tare": 0.306205,
+    "U2_full": 0.313876,
+    "U2_full_handheld": 0.383606,
+    "u_v_pair": 0.082778,
+    "U2_full_pair": 0.452276
+   },
+   {
+    "V": 1.65,
+    "rpm": 833.522618,
+    "F": 0.000239,
+    "snr_single": 2.053747,
+    "snr_bracket": 12.124895,
+    "U2_prec": 0.233274,
+    "U2_tare": 0.238437,
+    "U2_full": 0.248211,
+    "U2_full_handheld": 0.31905,
+    "u_v_pair": 0.069082,
+    "U2_full_pair": 0.366558
+   },
+   {
+    "V": 1.85,
+    "rpm": 928.793968,
+    "F": 0.0003,
+    "snr_single": 2.579951,
+    "snr_bracket": 15.240997,
+    "U2_prec": 0.18558,
+    "U2_tare": 0.191824,
+    "U2_full": 0.203845,
+    "U2_full_handheld": 0.275015,
+    "u_v_pair": 0.06046,
+    "U2_full_pair": 0.310548
+   },
+   {
+    "V": 2.05,
+    "rpm": 1023.858446,
+    "F": 0.000369,
+    "snr_single": 3.165423,
+    "snr_bracket": 18.712557,
+    "U2_prec": 0.151151,
+    "U2_tare": 0.15855,
+    "U2_full": 0.172901,
+    "U2_full_handheld": 0.243712,
+    "u_v_pair": 0.05494,
+    "U2_full_pair": 0.273112
+   },
+   {
+    "V": 2.25,
+    "rpm": 1118.72497,
+    "F": 0.000444,
+    "snr_single": 3.809889,
+    "snr_bracket": 22.539364,
+    "U2_prec": 0.125488,
+    "U2_tare": 0.134105,
+    "U2_full": 0.150801,
+    "U2_full_handheld": 0.220676,
+    "u_v_pair": 0.05136,
+    "U2_full_pair": 0.247683
+   },
+   {
+    "V": 2.45,
+    "rpm": 1213.411629,
+    "F": 0.000526,
+    "snr_single": 4.513053,
+    "snr_bracket": 26.721185,
+    "U2_prec": 0.10585,
+    "U2_tare": 0.115735,
+    "U2_full": 0.134727,
+    "U2_full_handheld": 0.203218,
+    "u_v_pair": 0.049012,
+    "U2_full_pair": 0.230188
+   },
+   {
+    "V": 2.65,
+    "rpm": 1307.928047,
+    "F": 0.000616,
+    "snr_single": 5.274591,
+    "snr_bracket": 31.257767,
+    "U2_prec": 0.090487,
+    "U2_tare": 0.101678,
+    "U2_full": 0.122862,
+    "U2_full_handheld": 0.189645,
+    "u_v_pair": 0.047457,
+    "U2_full_pair": 0.218013
+   },
+   {
+    "V": 2.85,
+    "rpm": 1402.283059,
+    "F": 0.000712,
+    "snr_single": 6.094158,
+    "snr_bracket": 36.148838,
+    "U2_prec": 0.078244,
+    "U2_tare": 0.09076,
+    "U2_full": 0.113992,
+    "U2_full_handheld": 0.178853,
+    "u_v_pair": 0.046419,
+    "U2_full_pair": 0.20945
+   },
+   {
+    "V": 3.05,
+    "rpm": 1496.489008,
+    "F": 0.000816,
+    "snr_single": 6.971385,
+    "snr_bracket": 41.394103,
+    "U2_prec": 0.068329,
+    "U2_tare": 0.082179,
+    "U2_full": 0.107284,
+    "U2_full_handheld": 0.170103,
+    "u_v_pair": 0.045722,
+    "U2_full_pair": 0.203366
+   },
+   {
+    "V": 3.25,
+    "rpm": 1590.563323,
+    "F": 0.000926,
+    "snr_single": 7.90588,
+    "snr_bracket": 46.993249,
+    "U2_prec": 0.060188,
+    "U2_tare": 0.075362,
+    "U2_full": 0.102157,
+    "U2_full_handheld": 0.162885,
+    "u_v_pair": 0.045253,
+    "U2_full_pair": 0.199002
+   },
+   {
+    "V": 3.45,
+    "rpm": 1684.526925,
+    "F": 0.001044,
+    "snr_single": 8.89723,
+    "snr_bracket": 52.945941,
+    "U2_prec": 0.053421,
+    "U2_tare": 0.0699,
+    "U2_full": 0.098197,
+    "U2_full_handheld": 0.15684,
+    "u_v_pair": 0.044939,
+    "U2_full_pair": 0.195845
+   },
+   {
+    "V": 3.65,
+    "rpm": 1778.387105,
+    "F": 0.001168,
+    "snr_single": 9.944998,
+    "snr_bracket": 59.251825,
+    "U2_prec": 0.047736,
+    "U2_tare": 0.065488,
+    "U2_full": 0.095107,
+    "U2_full_handheld": 0.151709,
+    "u_v_pair": 0.044731,
+    "U2_full_pair": 0.193544
+   },
+   {
+    "V": 3.85,
+    "rpm": 1872.148762,
+    "F": 0.0013,
+    "snr_single": 11.04873,
+    "snr_bracket": 65.910528,
+    "U2_prec": 0.042913,
+    "U2_tare": 0.061897,
+    "U2_full": 0.092671,
+    "U2_full_handheld": 0.147301,
+    "u_v_pair": 0.044596,
+    "U2_full_pair": 0.191857
+   },
+   {
+    "V": 4.05,
+    "rpm": 1965.816087,
+    "F": 0.001438,
+    "snr_single": 12.207951,
+    "snr_bracket": 72.921654,
+    "U2_prec": 0.038787,
+    "U2_tare": 0.058955,
+    "U2_full": 0.090732,
+    "U2_full_handheld": 0.143475,
+    "u_v_pair": 0.044513,
+    "U2_full_pair": 0.190616
+   },
+   {
+    "V": 4.25,
+    "rpm": 2059.39566,
+    "F": 0.001584,
+    "snr_single": 13.422167,
+    "snr_bracket": 80.284792,
+    "U2_prec": 0.03523,
+    "U2_tare": 0.056529,
+    "U2_full": 0.089175,
+    "U2_full_handheld": 0.140122,
+    "u_v_pair": 0.044465,
+    "U2_full_pair": 0.189701
+   },
+   {
+    "V": 4.45,
+    "rpm": 2152.889107,
+    "F": 0.001737,
+    "snr_single": 14.690865,
+    "snr_bracket": 87.999509,
+    "U2_prec": 0.032141,
+    "U2_tare": 0.054514,
+    "U2_full": 0.087912,
+    "U2_full_handheld": 0.13716,
+    "u_v_pair": 0.044443,
+    "U2_full_pair": 0.189027
+   },
+   {
+    "V": 4.65,
+    "rpm": 2246.303472,
+    "F": 0.001896,
+    "snr_single": 16.013517,
+    "snr_bracket": 96.065351,
+    "U2_prec": 0.029443,
+    "U2_tare": 0.052832,
+    "U2_full": 0.086878,
+    "U2_full_handheld": 0.134522,
+    "u_v_pair": 0.044438,
+    "U2_full_pair": 0.188532
+   },
+   {
+    "V": 4.85,
+    "rpm": 2339.639817,
+    "F": 0.002063,
+    "snr_single": 17.389576,
+    "snr_bracket": 104.481848,
+    "U2_prec": 0.027071,
+    "U2_tare": 0.051418,
+    "U2_full": 0.086026,
+    "U2_full_handheld": 0.132158,
+    "u_v_pair": 0.044447,
+    "U2_full_pair": 0.188172
+   },
+   {
+    "V": 5.05,
+    "rpm": 2432.904048,
+    "F": 0.002236,
+    "snr_single": 18.81848,
+    "snr_bracket": 113.248508,
+    "U2_prec": 0.024975,
+    "U2_tare": 0.050223,
+    "U2_full": 0.085317,
+    "U2_full_handheld": 0.130027,
+    "u_v_pair": 0.044464,
+    "U2_full_pair": 0.187915
+   },
+   {
+    "V": 5.25,
+    "rpm": 2526.098219,
+    "F": 0.002417,
+    "snr_single": 20.299652,
+    "snr_bracket": 122.364822,
+    "U2_prec": 0.023115,
+    "U2_tare": 0.049206,
+    "U2_full": 0.084723,
+    "U2_full_handheld": 0.128094,
+    "u_v_pair": 0.044488,
+    "U2_full_pair": 0.187735
+   },
+   {
+    "V": 5.45,
+    "rpm": 2619.225873,
+    "F": 0.002605,
+    "snr_single": 21.832501,
+    "snr_bracket": 131.830262,
+    "U2_prec": 0.021455,
+    "U2_tare": 0.048337,
+    "U2_full": 0.084221,
+    "U2_full_handheld": 0.126334,
+    "u_v_pair": 0.044516,
+    "U2_full_pair": 0.187615
+   },
+   {
+    "V": 5.65,
+    "rpm": 2712.291084,
+    "F": 0.002799,
+    "snr_single": 23.416422,
+    "snr_bracket": 141.644278,
+    "U2_prec": 0.019969,
+    "U2_tare": 0.047589,
+    "U2_full": 0.083793,
+    "U2_full_handheld": 0.124723,
+    "u_v_pair": 0.044547,
+    "U2_full_pair": 0.187541
+   },
+   {
+    "V": 5.85,
+    "rpm": 2805.294435,
+    "F": 0.003001,
+    "snr_single": 25.050799,
+    "snr_bracket": 151.806305,
+    "U2_prec": 0.018632,
+    "U2_tare": 0.046942,
+    "U2_full": 0.083428,
+    "U2_full_handheld": 0.123242,
+    "u_v_pair": 0.044579,
+    "U2_full_pair": 0.187503
+   },
+   {
+    "V": 6.05,
+    "rpm": 2898.240713,
+    "F": 0.00321,
+    "snr_single": 26.735001,
+    "snr_bracket": 162.315759,
+    "U2_prec": 0.017425,
+    "U2_tare": 0.046379,
+    "U2_full": 0.083112,
+    "U2_full_handheld": 0.121877,
+    "u_v_pair": 0.044613,
+    "U2_full_pair": 0.187492
+   },
+   {
+    "V": 6.25,
+    "rpm": 2991.132467,
+    "F": 0.003426,
+    "snr_single": 28.468389,
+    "snr_bracket": 173.172034,
+    "U2_prec": 0.016333,
+    "U2_tare": 0.045887,
+    "U2_full": 0.082839,
+    "U2_full_handheld": 0.120613,
+    "u_v_pair": 0.044648,
+    "U2_full_pair": 0.187503
+   },
+   {
+    "V": 6.45,
+    "rpm": 3083.97025,
+    "F": 0.003648,
+    "snr_single": 30.250314,
+    "snr_bracket": 184.37451,
+    "U2_prec": 0.015341,
+    "U2_tare": 0.045455,
+    "U2_full": 0.0826,
+    "U2_full_handheld": 0.11944,
+    "u_v_pair": 0.044683,
+    "U2_full_pair": 0.187532
+   }
+  ],
+  "sphere 13.54": [
+   {
+    "V": 1.25,
+    "rpm": 642.260881,
+    "F": 5.9e-05,
+    "snr_single": 0.505909,
+    "snr_bracket": 2.982889,
+    "U2_prec": 0.948217,
+    "U2_tare": 0.955826,
+    "U2_full": 0.958311,
+    "U2_full_handheld": 0.989592,
+    "u_v_pair": 0.105109,
+    "U2_full_pair": 1.044761
+   },
+   {
+    "V": 1.45,
+    "rpm": 738.019907,
+    "F": 7.9e-05,
+    "snr_single": 0.680437,
+    "snr_bracket": 4.013538,
+    "U2_prec": 0.704722,
+    "U2_tare": 0.714442,
+    "U2_full": 0.717764,
+    "U2_full_handheld": 0.75088,
+    "u_v_pair": 0.082778,
+    "U2_full_pair": 0.788175
+   },
+   {
+    "V": 1.65,
+    "rpm": 833.522618,
+    "F": 0.000102,
+    "snr_single": 0.880629,
+    "snr_bracket": 5.196727,
+    "U2_prec": 0.544271,
+    "U2_tare": 0.556318,
+    "U2_full": 0.560577,
+    "U2_full_handheld": 0.59534,
+    "u_v_pair": 0.069082,
+    "U2_full_pair": 0.622095
+   },
+   {
+    "V": 1.85,
+    "rpm": 928.793968,
+    "F": 0.000129,
+    "snr_single": 1.106405,
+    "snr_bracket": 6.532399,
+    "U2_prec": 0.432984,
+    "U2_tare": 0.447554,
+    "U2_full": 0.452836,
+    "U2_full_handheld": 0.489021,
+    "u_v_pair": 0.06046,
+    "U2_full_pair": 0.509851
+   },
+   {
+    "V": 2.05,
+    "rpm": 1023.858446,
+    "F": 0.000158,
+    "snr_single": 1.357681,
+    "snr_bracket": 8.020486,
+    "U2_prec": 0.35265,
+    "U2_tare": 0.369915,
+    "U2_full": 0.37629,
+    "U2_full_handheld": 0.413636,
+    "u_v_pair": 0.05494,
+    "U2_full_pair": 0.431612
+   },
+   {
+    "V": 2.25,
+    "rpm": 1118.72497,
+    "F": 0.00019,
+    "snr_single": 1.63436,
+    "snr_bracket": 9.660915,
+    "U2_prec": 0.29277,
+    "U2_tare": 0.312879,
+    "U2_full": 0.32039,
+    "U2_full_handheld": 0.358618,
+    "u_v_pair": 0.05136,
+    "U2_full_pair": 0.37584
+   },
+   {
+    "V": 2.45,
+    "rpm": 1213.411629,
+    "F": 0.000226,
+    "snr_single": 1.93634,
+    "snr_bracket": 11.453605,
+    "U2_prec": 0.246946,
+    "U2_tare": 0.270016,
+    "U2_full": 0.278685,
+    "U2_full_handheld": 0.317508,
+    "u_v_pair": 0.049012,
+    "U2_full_pair": 0.335411
+   },
+   {
+    "V": 2.65,
+    "rpm": 1307.928047,
+    "F": 0.000264,
+    "snr_single": 2.263506,
+    "snr_bracket": 13.39847,
+    "U2_prec": 0.211101,
+    "U2_tare": 0.237216,
+    "U2_full": 0.247038,
+    "U2_full_handheld": 0.286178,
+    "u_v_pair": 0.047457,
+    "U2_full_pair": 0.305716
+   },
+   {
+    "V": 2.85,
+    "rpm": 1402.283059,
+    "F": 0.000305,
+    "snr_single": 2.61574,
+    "snr_bracket": 15.495413,
+    "U2_prec": 0.182533,
+    "U2_tare": 0.211743,
+    "U2_full": 0.222692,
+    "U2_full_handheld": 0.26189,
+    "u_v_pair": 0.046419,
+    "U2_full_pair": 0.283667
+   },
+   {
+    "V": 3.05,
+    "rpm": 1496.489008,
+    "F": 0.00035,
+    "snr_single": 2.992912,
+    "snr_bracket": 17.744334,
+    "U2_prec": 0.159399,
+    "U2_tare": 0.19172,
+    "U2_full": 0.203748,
+    "U2_full_handheld": 0.242772,
+    "u_v_pair": 0.045722,
+    "U2_full_pair": 0.267134
+   },
+   {
+    "V": 3.25,
+    "rpm": 1590.563323,
+    "F": 0.000397,
+    "snr_single": 3.394885,
+    "snr_bracket": 20.145124,
+    "U2_prec": 0.140403,
+    "U2_tare": 0.175817,
+    "U2_full": 0.18886,
+    "U2_full_handheld": 0.227516,
+    "u_v_pair": 0.045253,
+    "U2_full_pair": 0.254625
+   },
+   {
+    "V": 3.45,
+    "rpm": 1684.526925,
+    "F": 0.000447,
+    "snr_single": 3.821513,
+    "snr_bracket": 22.697667,
+    "U2_prec": 0.124613,
+    "U2_tare": 0.163073,
+    "U2_full": 0.177058,
+    "U2_full_handheld": 0.215187,
+    "u_v_pair": 0.044939,
+    "U2_full_pair": 0.245075
+   },
+   {
+    "V": 3.65,
+    "rpm": 1778.387105,
+    "F": 0.000501,
+    "snr_single": 4.272645,
+    "snr_bracket": 25.40184,
+    "U2_prec": 0.111347,
+    "U2_tare": 0.152778,
+    "U2_full": 0.167624,
+    "U2_full_handheld": 0.205105,
+    "u_v_pair": 0.044731,
+    "U2_full_pair": 0.237722
+   },
+   {
+    "V": 3.85,
+    "rpm": 1872.148762,
+    "F": 0.000557,
+    "snr_single": 4.748121,
+    "snr_bracket": 28.257515,
+    "U2_prec": 0.100095,
+    "U2_tare": 0.144402,
+    "U2_full": 0.160026,
+    "U2_full_handheld": 0.19677,
+    "u_v_pair": 0.044596,
+    "U2_full_pair": 0.232013
+   },
+   {
+    "V": 4.05,
+    "rpm": 1965.816087,
+    "F": 0.000616,
+    "snr_single": 5.247772,
+    "snr_bracket": 31.264555,
+    "U2_prec": 0.090468,
+    "U2_tare": 0.137538,
+    "U2_full": 0.153862,
+    "U2_full_handheld": 0.189806,
+    "u_v_pair": 0.044513,
+    "U2_full_pair": 0.227543
+   },
+   {
+    "V": 4.25,
+    "rpm": 2059.39566,
+    "F": 0.000679,
+    "snr_single": 5.771426,
+    "snr_bracket": 34.422818,
+    "U2_prec": 0.082167,
+    "U2_tare": 0.131878,
+    "U2_full": 0.148823,
+    "U2_full_handheld": 0.183931,
+    "u_v_pair": 0.044465,
+    "U2_full_pair": 0.224015
+   },
+   {
+    "V": 4.45,
+    "rpm": 2152.889107,
+    "F": 0.000744,
+    "snr_single": 6.318903,
+    "snr_bracket": 37.732153,
+    "U2_prec": 0.074961,
+    "U2_tare": 0.127179,
+    "U2_full": 0.144676,
+    "U2_full_handheld": 0.178929,
+    "u_v_pair": 0.044443,
+    "U2_full_pair": 0.22121
+   },
+   {
+    "V": 4.65,
+    "rpm": 2246.303472,
+    "F": 0.000813,
+    "snr_single": 6.890013,
+    "snr_bracket": 41.192405,
+    "U2_prec": 0.068664,
+    "U2_tare": 0.123255,
+    "U2_full": 0.141239,
+    "U2_full_handheld": 0.174633,
+    "u_v_pair": 0.044438,
+    "U2_full_pair": 0.218963
+   },
+   {
+    "V": 4.85,
+    "rpm": 2339.639817,
+    "F": 0.000884,
+    "snr_single": 7.484565,
+    "snr_bracket": 44.803411,
+    "U2_prec": 0.06313,
+    "U2_tare": 0.119957,
+    "U2_full": 0.13837,
+    "U2_full_handheld": 0.170914,
+    "u_v_pair": 0.044447,
+    "U2_full_pair": 0.217151
+   },
+   {
+    "V": 5.05,
+    "rpm": 2432.904048,
+    "F": 0.000958,
+    "snr_single": 8.102359,
+    "snr_bracket": 48.565,
+    "U2_prec": 0.05824,
+    "U2_tare": 0.117169,
+    "U2_full": 0.13596,
+    "U2_full_handheld": 0.16767,
+    "u_v_pair": 0.044464,
+    "U2_full_pair": 0.215681
+   },
+   {
+    "V": 5.25,
+    "rpm": 2526.098219,
+    "F": 0.001036,
+    "snr_single": 8.743189,
+    "snr_bracket": 52.476998,
+    "U2_prec": 0.053898,
+    "U2_tare": 0.114798,
+    "U2_full": 0.133923,
+    "U2_full_handheld": 0.16482,
+    "u_v_pair": 0.044488,
+    "U2_full_pair": 0.21448
+   },
+   {
+    "V": 5.45,
+    "rpm": 2619.225873,
+    "F": 0.001116,
+    "snr_single": 9.406845,
+    "snr_bracket": 56.53922,
+    "U2_prec": 0.050026,
+    "U2_tare": 0.11277,
+    "U2_full": 0.132188,
+    "U2_full_handheld": 0.162299,
+    "u_v_pair": 0.044516,
+    "U2_full_pair": 0.213495
+   },
+   {
+    "V": 5.65,
+    "rpm": 2712.291084,
+    "F": 0.0012,
+    "snr_single": 10.09311,
+    "snr_bracket": 60.751478,
+    "U2_prec": 0.046557,
+    "U2_tare": 0.111026,
+    "U2_full": 0.130703,
+    "U2_full_handheld": 0.160055,
+    "u_v_pair": 0.044547,
+    "U2_full_pair": 0.212682
+   },
+   {
+    "V": 5.85,
+    "rpm": 2805.294435,
+    "F": 0.001286,
+    "snr_single": 10.801764,
+    "snr_bracket": 65.113576,
+    "U2_prec": 0.043438,
+    "U2_tare": 0.109517,
+    "U2_full": 0.129424,
+    "U2_full_handheld": 0.158048,
+    "u_v_pair": 0.044579,
+    "U2_full_pair": 0.212009
+   },
+   {
+    "V": 6.05,
+    "rpm": 2898.240713,
+    "F": 0.001376,
+    "snr_single": 11.53258,
+    "snr_bracket": 69.625311,
+    "U2_prec": 0.040624,
+    "U2_tare": 0.108204,
+    "U2_full": 0.128315,
+    "U2_full_handheld": 0.156241,
+    "u_v_pair": 0.044613,
+    "U2_full_pair": 0.211449
+   },
+   {
+    "V": 6.25,
+    "rpm": 2991.132467,
+    "F": 0.001468,
+    "snr_single": 12.285327,
+    "snr_bracket": 74.286475,
+    "U2_prec": 0.038075,
+    "U2_tare": 0.107057,
+    "U2_full": 0.12735,
+    "U2_full_handheld": 0.154607,
+    "u_v_pair": 0.044648,
+    "U2_full_pair": 0.210981
+   },
+   {
+    "V": 6.45,
+    "rpm": 3083.97025,
+    "F": 0.001564,
+    "snr_single": 13.059772,
+    "snr_bracket": 79.096854,
+    "U2_prec": 0.035759,
+    "U2_tare": 0.106049,
+    "U2_full": 0.126503,
+    "U2_full_handheld": 0.153122,
+    "u_v_pair": 0.044683,
+    "U2_full_pair": 0.210591
+   }
+  ]
+ },
+ "air_path_check": "Air path vs R3.1 (`air_path_reference_R3.1.json`: outlines, holes, features, thickness and placement of 23 air-path / model / probe parts, incl. the \u00d88 mm sting hole in M13): **IDENTICAL apart from the intended R3.2 changes**. Intended R3.2 changes: M08.holes - one \u00d82 mm static-pressure tap added at X 57 mm, Z 120 mm (both copies; the P10 pod is glued airtight over it on +Y, the -Y one is taped over outside, so no air path is added); R02 removed - exhaust wire guard dropped (budget); it is downstream of the fan, and the 1-D model still counts its ~1.3 Pa loss, so the speed estimates are slightly conservative. R3.1 vs R3 (last R3.1 run of this check, 31 Oct 2026; the R3 spec is not in this package): **IDENTICAL**; changed on purpose then: R20 - screens: bought 120 GSM fibreglass net (0.3 mm modelled thickness, was 0.2); their loss is in paper_design (open area 0.64 >= 0.57); P05 - sphere storage position on the base (not in the air path); M24 - sting: 1 mm shorter at its bottom end (new P08); top still at Z 119 mm, 29 mm exposed in the flow - unchanged. So the 3-D CFD of R3 still applies (the lid sits on the wall tops as before; R3.2 flanges are bolted dry with M3 x 12 and their outside seams taped - no gasket tape, nothing inside the section changes): core non-uniformity 0.80 % at the model, laminar wall boundary layer ~2-3 mm at the model (thesis eq. 26: 2.31 mm at 5 m/s), test-section speed 6.19 m/s at 100 % PWM (CFD, 1.0 mm grid)."
+}

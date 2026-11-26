@@ -1,0 +1,6 @@
+{
+  "name": "MOCK BMP280",
+  "author": "ENR206 (mock - datasheet values; R3.2: attrs address 118/119, followPwm, offsetPa)",
+  "pins": ["VCC", "GND", "SCL", "SDA", "PWM"],
+  "controls": []
+}

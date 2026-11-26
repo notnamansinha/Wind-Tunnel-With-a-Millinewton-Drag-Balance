@@ -1,0 +1,193 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * 04 heated probe (hold) - 12v_sw -> r7 4.7k -> heat_node -> rt2 ntc -> gnd; heat_node -> r8 47k -> ntc_heat -> r9 10k
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+pmax                =  6.38605e+00 at=  3.64000e+00
+vadcmax             =  1.83967e+00 at=  6.00000e+00
+RESULT heat.vs11.4.rsweep.p_bead_max_mW 6.38605
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 151
+pmaxt               =  6.38547e+00 at=  4.50000e+01
+vadc25              =  1.28838e+00
+p25                 =  5.39307e+00
+vheat25             =  7.34376e+00
+RESULT heat.vs11.4.tsweep.p_bead_max_mW 6.38547
+RESULT heat.vs11.4.tsweep.p_bead_25C_mW 5.39307
+RESULT heat.vs11.4.tsweep.vadc_25C 1.28838
+RESULT heat.vs11.4.tsweep.vheat_25C 7.34376
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs11.4.open.vadc 1.84765
+RESULT heat.vs11.4.open.vheat 10.5316
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs11.4.short.vadc 4.25532E-07
+RESULT heat.vs11.4.short.i_r7_mA 2.42553
+RESULT heat.vs11.4.short.p_r7_mW 27.6511
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+pmax                =  7.07595e+00 at=  3.64000e+00
+vadcmax             =  1.93650e+00 at=  6.00000e+00
+RESULT heat.vs12.0.rsweep.p_bead_max_mW 7.07595
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 151
+pmaxt               =  7.07532e+00 at=  4.50000e+01
+vadc25              =  1.35619e+00
+p25                 =  5.97571e+00
+vheat25             =  7.73027e+00
+RESULT heat.vs12.0.tsweep.p_bead_max_mW 7.07532
+RESULT heat.vs12.0.tsweep.p_bead_25C_mW 5.97571
+RESULT heat.vs12.0.tsweep.vadc_25C 1.35619
+RESULT heat.vs12.0.tsweep.vheat_25C 7.73027
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs12.0.open.vadc 1.94489
+RESULT heat.vs12.0.open.vheat 11.0859
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs12.0.short.vadc 4.47928E-07
+RESULT heat.vs12.0.short.i_r7_mA 2.55319
+RESULT heat.vs12.0.short.p_r7_mW 30.6383
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+pmax                =  7.80124e+00 at=  3.64000e+00
+vadcmax             =  2.03332e+00 at=  6.00000e+00
+RESULT heat.vs12.6.rsweep.p_bead_max_mW 7.80124
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 151
+pmaxt               =  7.80054e+00 at=  4.50000e+01
+vadc25              =  1.42400e+00
+p25                 =  6.58822e+00
+vheat25             =  8.11678e+00
+RESULT heat.vs12.6.tsweep.p_bead_max_mW 7.80054
+RESULT heat.vs12.6.tsweep.p_bead_25C_mW 6.58822
+RESULT heat.vs12.6.tsweep.vadc_25C 1.424
+RESULT heat.vs12.6.tsweep.vheat_25C 8.11678
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs12.6.open.vadc 2.04214
+RESULT heat.vs12.6.open.vheat 11.6402
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.vs12.6.short.vadc 4.70325E-07
+RESULT heat.vs12.6.short.i_r7_mA 2.68085
+RESULT heat.vs12.6.short.p_r7_mW 33.7787
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+RESULT heat.worst.open_12v6_tol.vadc 2.21924
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v12                                       12.6
+heat                                   8.11617
+lgr                                          4
+adc                                    1.42389
+heatt                                  8.11617
+t                                           25
+adct                                   1.42389
+v12s                                         0
+heats                                        0
+adcs                                         0
+v12s#branch                                  0
+vt#branch                                    0
+vlgr#branch                                  0
+v12#branch                         -0.00190801
+
+
+No. of Data Rows : 15018
+vfin                =  1.35609e+00
+t63                 =  1.83411e-03
+t99                 =  4.84038e-03
+RESULT heat.settle.lgr4.vfinal 1.35608
+RESULT heat.settle.lgr4.t63_after_on 0.000834106
+RESULT heat.settle.lgr4.t99_after_on 0.00384038
+binary raw file "04_heated_probe.raw"
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v12                                       12.6
+heat                                   11.6402
+lgr                                         12
+adc                                    2.04214
+heatt                                  8.11617
+t                                           25
+adct                                   1.42389
+v12s                                         0
+heats                                        0
+adcs                                         0
+v12s#branch                                  0
+vt#branch                                    0
+vlgr#branch                                  0
+v12#branch                         -0.00115822
+
+
+No. of Data Rows : 15018
+vfin                =  1.94489e+00
+t63                 =  1.83815e-03
+t99                 =  4.85947e-03
+RESULT heat.settle.lgr12.vfinal 1.94489
+RESULT heat.settle.lgr12.t63_after_on 0.000838147
+RESULT heat.settle.lgr12.t99_after_on 0.00385947
+binary raw file "04_heated_probe.raw"
+ngspice-47 done

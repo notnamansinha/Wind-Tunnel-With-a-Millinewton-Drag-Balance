@@ -1,0 +1,867 @@
+{
+ "summary_line": "3-D LBM-LES (1.0 mm, 11.6 M cells): 6.19 m/s at 100 % PWM (1-D 6.27), loss 11.8 Pa at 5 m/s (1-D 9.3), 5 m/s at ~77.8 % PWM; core uniform to 0.80 % (1.4 mm grid); diffuser corners partly reversed (49 % of the perimeter).",
+ "verdict": "CFD supports the fan choice: at 100 % PWM the finest grid (1.0 mm) gives 6.19 m/s in the test section (Q / A, model installed), inside the 1-D range 5.50-6.53 m/s (1-D best estimate 6.27 m/s). The CFD system loss at 5 m/s is 11.8 Pa against 9.28 Pa in the 1-D model (x1.3), so 5 m/s needs about 77.8 % PWM (2440 rpm) instead of 76.5 %. Most of the extra loss is in the diffuser to J4 (+1.4 Pa) and the inlet mesh (+0.43 Pa); the diffuser corners show mean reversed flow on up to 49 % of the wall perimeter, and the wall boundary layers are thickened by the coarse grid and sub-grid viscosity, so these losses are an upper-side estimate. The 1-D speed is confirmed to within 1.3 % because the fan curve is steep near free delivery (more loss costs little flow), but the 1-D loss figure looks optimistic; check with the anemometer at the model station in the acceptance test.",
+ "method": {
+  "solver": "3-D lattice-Boltzmann LES, D3Q19, regularized BGK + Smagorinsky (Cs 0.10), bulk modes relaxed at omega 1, Guo forcing, interpolated (Bouzidi) bounce-back walls, float32, OpenCL on an NVIDIA RTX 4050 Laptop GPU",
+  "domain": "full air path from an inlet plane at X -3 mm (room total pressure held at 0 at the first interior layer) to 5 mm inside the fan annulus (fan-face outlet); no symmetry planes",
+  "porous_zones": "inlet mesh and turbulence screen = one-cell layers with K = K_mesh K_Rn(Re_w) sigma + sigma^2/beta^2 (K_mesh 1.3, beta 0.65); straws = 38 mm anisotropic Darcy-Forchheimer zone fitted to the 1-D Shah-London straw loss (fit error 0.8 %), cross-flow damped",
+  "fan": "fan-face boundary: its mass-averaged total pressure is driven to -(p_s,fan(Q) - L_inlet(Q) - L_guard(Q)) with p_s,fan from the Arctic P12 Pro curve; 'q5' runs hold Q at the 5 m/s design flow instead and report the fan static pressure needed, converted to rpm / PWM with the fan laws",
+  "lumped_1D_terms": "sharp inlet edge (K_in 0.5 on q in the settling chamber) and exhaust finger guard (K 0.3 on q in the fan annulus) come from the 1-D nominal case; they are not resolved",
+  "lattice_Mach_at_6mps": 0.0346,
+  "air": {
+   "rho": 1.2,
+   "nu": 1.52e-05
+  },
+  "averaging": "100 % fan: 0.18 s development + 0.12 s averaging; q5: 0.06 s + 0.10 s (simulated time)"
+ },
+ "grids": {
+  "1.0": {
+   "dx_mm": 1.0,
+   "cells_million": 11.6,
+   "fluid_cells_million": 5.52,
+   "cells_across_test_section": 70,
+   "cells_across_cube": 12.0,
+   "straw_zone_layers": 38,
+   "dt_s": 3.33e-06,
+   "tau0": 0.500152
+  },
+  "1.4": {
+   "dx_mm": 1.4,
+   "cells_million": 4.47,
+   "fluid_cells_million": 2.02,
+   "cells_across_test_section": 50,
+   "cells_across_cube": 8.57,
+   "straw_zone_layers": 27,
+   "dt_s": 4.67e-06,
+   "tau0": 0.5001085714285715
+  },
+  "2.0": {
+   "dx_mm": 2.0,
+   "cells_million": 1.55,
+   "fluid_cells_million": 0.691,
+   "cells_across_test_section": 35,
+   "cells_across_cube": 6.0,
+   "straw_zone_layers": 19,
+   "dt_s": 6.67e-06,
+   "tau0": 0.500076
+  }
+ },
+ "cases": {
+  "dx1.0_cube_fan100": {
+   "Q_m3s": 0.03033,
+   "Q_cfm": 64.3,
+   "v_test_mean_mps": 6.19,
+   "Q_std_pct": 0.13,
+   "Q_drift_pct": -0.089,
+   "mass_balance_max_dev_pct": 0.39,
+   "fan_static_required_Pa": 17.2,
+   "fan_static_curve_at_Q_Pa": 17.2,
+   "pt_fan_face_Pa": -14.6,
+   "wall_time_s": 580.0,
+   "MLUPS": 1810.0,
+   "steps": 90000,
+   "samples": 3600,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.718,
+    "inlet mesh": 1.85,
+    "straws + corner stops (to X 60)": 3.75,
+    "settling walls + turbulence screen": 1.48,
+    "contraction": 0.875,
+    "test section (walls + model) to J3": 2.48,
+    "diffuser to J4": 3.72,
+    "fan plate to fan face": 0.455,
+    "exhaust guard (lumped 1-D)": 1.89
+   },
+   "loss_total_incl_lumped_Pa": 17.2,
+   "loss_coefficient_on_q_test": 0.748,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.718,
+    "inlet mesh": 1.36,
+    "straws + corner stops (to X 60)": 3.51,
+    "settling walls + turbulence screen": 1.36,
+    "contraction": 0.421,
+    "test section (walls + model) to J3": 2.07,
+    "diffuser to J4": 1.7,
+    "fan plate to fan face": 0.384,
+    "exhaust guard (lumped 1-D)": 1.89
+   },
+   "one_d_sealed_total_Pa": 13.4,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 1760.0,
+    "u_mean_mps": 6.64,
+    "max_abs_dev_pct": 3.46,
+    "range_pct": 6.92,
+    "std_pct": 1.5,
+    "max_flow_angle_deg": 1.51,
+    "turb_intensity_resolved_pct": 1.33
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 49.0,
+    "x_of_max_mm": 484.2,
+    "first_x_above_2pct_mm": 396.2,
+    "u_1mm_from_wall_midlines_min_mps": 0.28,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 79.16,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.65,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 4.3,
+    "x_of_max_mm": 269.2,
+    "first_x_above_2pct_mm": 262.2,
+    "u_1mm_from_wall_midlines_min_mps": 2.5,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 0.63,
+   "nu_t_over_nu_diffuser_mean": 0.57,
+   "diffuser_Cp": 0.606,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 29.5,
+   "cube_p_front_Pa": -15.3,
+   "cube_p_rear_Pa": -45.3
+  },
+  "dx1.0_cube_q5": {
+   "Q_m3s": 0.02447,
+   "Q_cfm": 51.9,
+   "v_test_mean_mps": 4.99,
+   "Q_std_pct": 0.18,
+   "Q_drift_pct": 0.13,
+   "mass_balance_max_dev_pct": 0.42,
+   "fan_static_required_Pa": 11.8,
+   "fan_static_curve_at_Q_Pa": 30.7,
+   "pt_fan_face_Pa": -10.1,
+   "wall_time_s": 305.0,
+   "MLUPS": 1830.0,
+   "steps": 48000,
+   "samples": 3000,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.468,
+    "inlet mesh": 1.33,
+    "straws + corner stops (to X 60)": 2.73,
+    "settling walls + turbulence screen": 0.982,
+    "contraction": 0.594,
+    "test section (walls + model) to J3": 1.72,
+    "diffuser to J4": 2.51,
+    "fan plate to fan face": 0.254,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "loss_total_incl_lumped_Pa": 11.8,
+   "loss_coefficient_on_q_test": 0.789,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.468,
+    "inlet mesh": 0.905,
+    "straws + corner stops (to X 60)": 2.57,
+    "settling walls + turbulence screen": 0.905,
+    "contraction": 0.289,
+    "test section (walls + model) to J3": 1.42,
+    "diffuser to J4": 1.13,
+    "fan plate to fan face": 0.25,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "one_d_sealed_total_Pa": 9.16,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 1760.0,
+    "u_mean_mps": 5.37,
+    "max_abs_dev_pct": 3.55,
+    "range_pct": 7.07,
+    "std_pct": 1.53,
+    "max_flow_angle_deg": 1.51,
+    "turb_intensity_resolved_pct": 0.168
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 52.0,
+    "x_of_max_mm": 493.2,
+    "first_x_above_2pct_mm": 396.2,
+    "u_1mm_from_wall_midlines_min_mps": 0.84,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 79.16,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.51,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 3.6,
+    "x_of_max_mm": 273.2,
+    "first_x_above_2pct_mm": 267.2,
+    "u_1mm_from_wall_midlines_min_mps": 2.0,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 0.34,
+   "nu_t_over_nu_diffuser_mean": 0.4,
+   "diffuser_Cp": 0.605,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 29.8,
+   "cube_p_front_Pa": -10.3,
+   "cube_p_rear_Pa": -29.9
+  },
+  "dx1.4_cube_fan100": {
+   "Q_m3s": 0.02964,
+   "Q_cfm": 62.8,
+   "v_test_mean_mps": 6.05,
+   "Q_std_pct": 0.16,
+   "Q_drift_pct": -0.046,
+   "mass_balance_max_dev_pct": 0.74,
+   "fan_static_required_Pa": 19.1,
+   "fan_static_curve_at_Q_Pa": 19.1,
+   "pt_fan_face_Pa": -16.6,
+   "wall_time_s": 146.0,
+   "MLUPS": 1970.0,
+   "steps": 64285,
+   "samples": 2571,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.686,
+    "inlet mesh": 2.12,
+    "straws + corner stops (to X 60)": 3.71,
+    "settling walls + turbulence screen": 1.43,
+    "contraction": 1.06,
+    "test section (walls + model) to J3": 3.15,
+    "diffuser to J4": 4.43,
+    "fan plate to fan face": 0.662,
+    "exhaust guard (lumped 1-D)": 1.8
+   },
+   "loss_total_incl_lumped_Pa": 19.1,
+   "loss_coefficient_on_q_test": 0.868,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.686,
+    "inlet mesh": 1.3,
+    "straws + corner stops (to X 60)": 3.4,
+    "settling walls + turbulence screen": 1.3,
+    "contraction": 0.404,
+    "test section (walls + model) to J3": 1.99,
+    "diffuser to J4": 1.62,
+    "fan plate to fan face": 0.367,
+    "exhaust guard (lumped 1-D)": 1.8
+   },
+   "one_d_sealed_total_Pa": 12.9,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 900.0,
+    "u_mean_mps": 6.58,
+    "max_abs_dev_pct": 6.55,
+    "range_pct": 11.0,
+    "std_pct": 2.15,
+    "max_flow_angle_deg": 2.45,
+    "turb_intensity_resolved_pct": 0.153
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 44.0,
+    "x_of_max_mm": 516.0,
+    "first_x_above_2pct_mm": 397.0,
+    "u_1mm_from_wall_midlines_min_mps": 0.22,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 79.16,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.52,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.8,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 2.0,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 0.92,
+   "nu_t_over_nu_diffuser_mean": 0.94,
+   "diffuser_Cp": 0.584,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 10.7,
+   "cube_p_front_Pa": -12.3,
+   "cube_p_rear_Pa": -56.4,
+   "cube_Cd_pressure_faces": 1.6,
+   "cube_Cd_reference_speed_mps": 6.79,
+   "model_loss_coefficient_cube_minus_empty": 0.11,
+   "model_loss_coefficient_1D": 0.045
+  },
+  "dx1.4_cube_q5": {
+   "Q_m3s": 0.02449,
+   "Q_cfm": 51.9,
+   "v_test_mean_mps": 5.0,
+   "Q_std_pct": 0.19,
+   "Q_drift_pct": -0.024,
+   "mass_balance_max_dev_pct": 0.73,
+   "fan_static_required_Pa": 13.9,
+   "fan_static_curve_at_Q_Pa": 30.6,
+   "pt_fan_face_Pa": -12.2,
+   "wall_time_s": 78.5,
+   "MLUPS": 1950.0,
+   "steps": 34286,
+   "samples": 2143,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.468,
+    "inlet mesh": 1.68,
+    "straws + corner stops (to X 60)": 2.82,
+    "settling walls + turbulence screen": 0.997,
+    "contraction": 0.719,
+    "test section (walls + model) to J3": 2.27,
+    "diffuser to J4": 3.24,
+    "fan plate to fan face": 0.468,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "loss_total_incl_lumped_Pa": 13.9,
+   "loss_coefficient_on_q_test": 0.926,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.468,
+    "inlet mesh": 0.906,
+    "straws + corner stops (to X 60)": 2.57,
+    "settling walls + turbulence screen": 0.906,
+    "contraction": 0.289,
+    "test section (walls + model) to J3": 1.42,
+    "diffuser to J4": 1.13,
+    "fan plate to fan face": 0.25,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "one_d_sealed_total_Pa": 9.17,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 900.0,
+    "u_mean_mps": 5.44,
+    "max_abs_dev_pct": 6.98,
+    "range_pct": 11.6,
+    "std_pct": 2.26,
+    "max_flow_angle_deg": 2.53,
+    "turb_intensity_resolved_pct": 0.149
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 42.0,
+    "x_of_max_mm": 516.0,
+    "first_x_above_2pct_mm": 397.0,
+    "u_1mm_from_wall_midlines_min_mps": 0.23,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 79.16,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.42,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.8,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 1.6,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 0.68,
+   "nu_t_over_nu_diffuser_mean": 0.75,
+   "diffuser_Cp": 0.563,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 10.5,
+   "cube_p_front_Pa": -8.78,
+   "cube_p_rear_Pa": -40.0
+  },
+  "dx1.4_empty_fan100": {
+   "Q_m3s": 0.03027,
+   "Q_cfm": 64.1,
+   "v_test_mean_mps": 6.18,
+   "Q_std_pct": 0.3,
+   "Q_drift_pct": 0.11,
+   "mass_balance_max_dev_pct": 0.57,
+   "fan_static_required_Pa": 17.4,
+   "fan_static_curve_at_Q_Pa": 17.4,
+   "pt_fan_face_Pa": -14.8,
+   "wall_time_s": 146.0,
+   "MLUPS": 1970.0,
+   "steps": 64285,
+   "samples": 2571,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.715,
+    "inlet mesh": 2.29,
+    "straws + corner stops (to X 60)": 3.85,
+    "settling walls + turbulence screen": 1.49,
+    "contraction": 1.08,
+    "test section (walls + model) to J3": 1.22,
+    "diffuser to J4": 4.02,
+    "fan plate to fan face": 0.806,
+    "exhaust guard (lumped 1-D)": 1.88
+   },
+   "loss_total_incl_lumped_Pa": 17.4,
+   "loss_coefficient_on_q_test": 0.758,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.715,
+    "inlet mesh": 1.35,
+    "straws + corner stops (to X 60)": 3.5,
+    "settling walls + turbulence screen": 1.35,
+    "contraction": 0.419,
+    "test section (walls + model) to J3": 2.06,
+    "diffuser to J4": 1.69,
+    "fan plate to fan face": 0.382,
+    "exhaust guard (lumped 1-D)": 1.88
+   },
+   "one_d_sealed_total_Pa": 13.4,
+   "core60_model": {
+    "core_side_mm": 42.0,
+    "cells": 900.0,
+    "u_mean_mps": 6.93,
+    "max_abs_dev_pct": 0.795,
+    "range_pct": 1.09,
+    "std_pct": 0.168,
+    "max_flow_angle_deg": 0.488,
+    "turb_intensity_resolved_pct": 0.438
+   },
+   "core80_model": {
+    "core_side_mm": 56.0,
+    "cells": 1600.0,
+    "u_mean_mps": 6.93,
+    "max_abs_dev_pct": 31.1,
+    "range_pct": 33.6,
+    "std_pct": 1.78,
+    "max_flow_angle_deg": 1.82,
+    "turb_intensity_resolved_pct": 0.431
+   },
+   "boundary_layer_floor_model": {
+    "delta_star_mm": 1.5,
+    "delta99_mm": 4.9,
+    "U_edge_mps": 6.93
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 61.0,
+    "x_of_max_mm": 548.2,
+    "first_x_above_2pct_mm": 397.0,
+    "u_1mm_from_wall_midlines_min_mps": 1.3,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 79.16,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.54,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.8,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 2.0,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 0.6,
+   "nu_t_over_nu_diffuser_mean": 0.77,
+   "diffuser_Cp": 0.369,
+   "diffuser_Cp_ideal": 0.75
+  },
+  "dx2.0_cube_fan100": {
+   "Q_m3s": 0.02941,
+   "Q_cfm": 62.3,
+   "v_test_mean_mps": 6.0,
+   "Q_std_pct": 0.28,
+   "Q_drift_pct": 0.12,
+   "mass_balance_max_dev_pct": 0.87,
+   "fan_static_required_Pa": 19.7,
+   "fan_static_curve_at_Q_Pa": 19.7,
+   "pt_fan_face_Pa": -17.2,
+   "wall_time_s": 39.3,
+   "MLUPS": 1780.0,
+   "steps": 45000,
+   "samples": 1800,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.675,
+    "inlet mesh": 1.52,
+    "straws + corner stops (to X 60)": 3.69,
+    "settling walls + turbulence screen": 1.45,
+    "contraction": 1.4,
+    "test section (walls + model) to J3": 2.94,
+    "diffuser to J4": 5.24,
+    "fan plate to fan face": 0.993,
+    "exhaust guard (lumped 1-D)": 1.77
+   },
+   "loss_total_incl_lumped_Pa": 19.7,
+   "loss_coefficient_on_q_test": 0.911,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.675,
+    "inlet mesh": 1.28,
+    "straws + corner stops (to X 60)": 3.36,
+    "settling walls + turbulence screen": 1.28,
+    "contraction": 0.399,
+    "test section (walls + model) to J3": 1.96,
+    "diffuser to J4": 1.6,
+    "fan plate to fan face": 0.361,
+    "exhaust guard (lumped 1-D)": 1.77
+   },
+   "one_d_sealed_total_Pa": 12.7,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 441.0,
+    "u_mean_mps": 6.64,
+    "max_abs_dev_pct": 6.19,
+    "range_pct": 11.0,
+    "std_pct": 2.13,
+    "max_flow_angle_deg": 2.26,
+    "turb_intensity_resolved_pct": 0.177
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 62.0,
+    "x_of_max_mm": 548.7,
+    "first_x_above_2pct_mm": 398.7,
+    "u_1mm_from_wall_midlines_min_mps": -0.13,
+    "length_pct_midline_reversed_at_1mm": 4.8
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 80.66,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.42,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.7,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 1.5,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 1.5,
+   "nu_t_over_nu_diffuser_mean": 1.6,
+   "diffuser_Cp": 0.332,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 28.2,
+   "cube_p_front_Pa": -11.3,
+   "cube_p_rear_Pa": -44.3,
+   "cube_Cd_pressure_faces": 1.15,
+   "cube_Cd_reference_speed_mps": 6.92,
+   "model_loss_coefficient_cube_minus_empty": 0.13,
+   "model_loss_coefficient_1D": 0.045
+  },
+  "dx2.0_cube_q5": {
+   "Q_m3s": 0.02449,
+   "Q_cfm": 51.9,
+   "v_test_mean_mps": 5.0,
+   "Q_std_pct": 0.21,
+   "Q_drift_pct": 0.094,
+   "mass_balance_max_dev_pct": 0.84,
+   "fan_static_required_Pa": 14.0,
+   "fan_static_curve_at_Q_Pa": 30.6,
+   "pt_fan_face_Pa": -12.3,
+   "wall_time_s": 21.2,
+   "MLUPS": 1760.0,
+   "steps": 24000,
+   "samples": 1500,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.469,
+    "inlet mesh": 1.08,
+    "straws + corner stops (to X 60)": 2.81,
+    "settling walls + turbulence screen": 1.03,
+    "contraction": 0.946,
+    "test section (walls + model) to J3": 2.03,
+    "diffuser to J4": 3.97,
+    "fan plate to fan face": 0.428,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "loss_total_incl_lumped_Pa": 14.0,
+   "loss_coefficient_on_q_test": 0.933,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.469,
+    "inlet mesh": 0.907,
+    "straws + corner stops (to X 60)": 2.57,
+    "settling walls + turbulence screen": 0.907,
+    "contraction": 0.29,
+    "test section (walls + model) to J3": 1.42,
+    "diffuser to J4": 1.13,
+    "fan plate to fan face": 0.25,
+    "exhaust guard (lumped 1-D)": 1.23
+   },
+   "one_d_sealed_total_Pa": 9.17,
+   "core60_model_minus_25": {
+    "core_side_mm": 42.0,
+    "cells": 441.0,
+    "u_mean_mps": 5.54,
+    "max_abs_dev_pct": 5.93,
+    "range_pct": 10.9,
+    "std_pct": 2.16,
+    "max_flow_angle_deg": 2.26,
+    "turb_intensity_resolved_pct": 0.134
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 55.0,
+    "x_of_max_mm": 522.7,
+    "first_x_above_2pct_mm": 402.7,
+    "u_1mm_from_wall_midlines_min_mps": 0.14,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 80.66,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.35,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.7,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 1.3,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 1.3,
+   "nu_t_over_nu_diffuser_mean": 1.3,
+   "diffuser_Cp": 0.433,
+   "diffuser_Cp_ideal": 0.75,
+   "cube_recirculation_length_mm": 30.6,
+   "cube_p_front_Pa": -7.83,
+   "cube_p_rear_Pa": -31.1
+  },
+  "dx2.0_empty_fan100": {
+   "Q_m3s": 0.03013,
+   "Q_cfm": 63.8,
+   "v_test_mean_mps": 6.15,
+   "Q_std_pct": 0.47,
+   "Q_drift_pct": 0.34,
+   "mass_balance_max_dev_pct": 0.78,
+   "fan_static_required_Pa": 17.6,
+   "fan_static_curve_at_Q_Pa": 17.7,
+   "pt_fan_face_Pa": -15.1,
+   "wall_time_s": 39.3,
+   "MLUPS": 1780.0,
+   "steps": 45000,
+   "samples": 1800,
+   "Cs": 0.1,
+   "loss_components_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.709,
+    "inlet mesh": 1.58,
+    "straws + corner stops (to X 60)": 3.78,
+    "settling walls + turbulence screen": 1.51,
+    "contraction": 1.33,
+    "test section (walls + model) to J3": 1.3,
+    "diffuser to J4": 3.37,
+    "fan plate to fan face": 2.18,
+    "exhaust guard (lumped 1-D)": 1.86
+   },
+   "loss_total_incl_lumped_Pa": 17.6,
+   "loss_coefficient_on_q_test": 0.777,
+   "one_d_sealed_same_Q_Pa": {
+    "inlet edge (lumped 1-D, K_in 0.5)": 0.709,
+    "inlet mesh": 1.34,
+    "straws + corner stops (to X 60)": 3.48,
+    "settling walls + turbulence screen": 1.34,
+    "contraction": 0.416,
+    "test section (walls + model) to J3": 2.04,
+    "diffuser to J4": 1.67,
+    "fan plate to fan face": 0.379,
+    "exhaust guard (lumped 1-D)": 1.86
+   },
+   "one_d_sealed_total_Pa": 13.2,
+   "core60_model": {
+    "core_side_mm": 42.0,
+    "cells": 441.0,
+    "u_mean_mps": 7.09,
+    "max_abs_dev_pct": 1.78,
+    "range_pct": 2.39,
+    "std_pct": 0.391,
+    "max_flow_angle_deg": 0.877,
+    "turb_intensity_resolved_pct": 0.28
+   },
+   "core80_model": {
+    "core_side_mm": 56.0,
+    "cells": 841.0,
+    "u_mean_mps": 7.08,
+    "max_abs_dev_pct": 58.4,
+    "range_pct": 63.3,
+    "std_pct": 5.3,
+    "max_flow_angle_deg": 5.8,
+    "turb_intensity_resolved_pct": 0.287
+   },
+   "boundary_layer_floor_model": {
+    "delta_star_mm": 2.01,
+    "delta99_mm": 5.0,
+    "U_edge_mps": 7.1
+   },
+   "separation_diffuser": {
+    "max_pct_of_wall_perimeter_reversed": 60.0,
+    "x_of_max_mm": 544.7,
+    "first_x_above_2pct_mm": 396.7,
+    "u_1mm_from_wall_midlines_min_mps": 1.1,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 80.66,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 0.43,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "separation_contraction_exit": {
+    "max_pct_of_wall_perimeter_reversed": 0.0,
+    "x_of_max_mm": 224.7,
+    "first_x_above_2pct_mm": null,
+    "u_1mm_from_wall_midlines_min_mps": 1.6,
+    "length_pct_midline_reversed_at_1mm": 0.0
+   },
+   "nu_t_over_nu_test_section_mean": 1.1,
+   "nu_t_over_nu_diffuser_mean": 1.3,
+   "diffuser_Cp": 0.224,
+   "diffuser_Cp_ideal": 0.75
+  }
+ },
+ "one_d": {
+  "nominal": {
+   "v_test_100pct_mps": 6.27,
+   "v_range_low_high_mps": [
+    5.5,
+    6.53
+   ],
+   "loss_at_5mps_Pa": 9.28,
+   "pwm_5mps_pct": 76.5
+  },
+  "nominal_sealed": {
+   "v_test_100pct_mps": 6.42,
+   "loss_at_5mps_Pa": 9.18,
+   "rpm_5mps": 2350.0,
+   "pwm_5mps_pct": 74.4
+  },
+  "note": "the CFD air path is sealed and has no fan-inlet distortion penalty, so the like-for-like 1-D case is 'nominal' with leak 0 and penalty 0"
+ },
+ "predictions": {
+  "dx2.0": {
+   "v_test_mean_100pct_mps": 6.0,
+   "Q_100pct_cfm": 62.3,
+   "loss_100pct_Pa": 19.7,
+   "v_core_model_station_100pct_mps": 6.92,
+   "loss_at_5mps_Pa": 14.0,
+   "rpm_for_5mps": 2510.0,
+   "pwm_for_5mps_pct": 80.6
+  },
+  "dx1.4": {
+   "v_test_mean_100pct_mps": 6.05,
+   "Q_100pct_cfm": 62.8,
+   "loss_100pct_Pa": 19.1,
+   "v_core_model_station_100pct_mps": 6.79,
+   "loss_at_5mps_Pa": 13.9,
+   "rpm_for_5mps": 2510.0,
+   "pwm_for_5mps_pct": 80.4
+  },
+  "dx1.0": {
+   "v_test_mean_100pct_mps": 6.19,
+   "Q_100pct_cfm": 64.3,
+   "loss_100pct_Pa": 17.2,
+   "loss_at_5mps_Pa": 11.8,
+   "rpm_for_5mps": 2440.0,
+   "pwm_for_5mps_pct": 77.8
+  }
+ },
+ "checks": {
+  "Core flow uniformity at the model station, 1.4 mm grid": {
+   "value": "0.80 % max deviation in the central 42 x 42 mm (31 % in 56 x 56 mm)",
+   "criterion": "max deviation from the core mean <= 2 % pass, 2-3 % marginal (empty tunnel, central 60 %)",
+   "result": "PASS",
+   "meaning": "the 12 mm model and its wake sit in air of the same speed to within this figure; the wider square reaches into the corner boundary layers"
+  },
+  "Diffuser separation (empty tunnel, 1.4 mm grid)": {
+   "value": "61 % of the wall perimeter with mean reversed flow (max, at X 548 mm)",
+   "criterion": "<= 2 % of the perimeter (only isolated corner cells) = attached",
+   "result": "FAIL",
+   "meaning": "above 2 % part of the diffuser wall (in this case the corners) is stalled: pressure recovery drops, loss and fan load rise, flow at the fan is uneven"
+  },
+  "Separation at the contraction exit (empty tunnel, 1.4 mm grid)": {
+   "value": "0 % of the wall perimeter reversed",
+   "criterion": "<= 2 % of the perimeter",
+   "result": "PASS",
+   "meaning": "a pass means the 12 deg straight-wall contraction delivers attached flow into the test section (no bubble at the joint)"
+  },
+  "Diffuser separation (with model)": {
+   "value": "49 % of the wall perimeter reversed",
+   "criterion": "<= 2 % of the perimeter",
+   "result": "FAIL",
+   "meaning": "same check with the cube wake entering the diffuser"
+  },
+  "Test-section speed at 100 % PWM (with model)": {
+   "value": "6.19 m/s (Q / A)",
+   "criterion": ">= 5.25 m/s (paper_design acceptance test)",
+   "result": "PASS",
+   "meaning": "the chosen fan reaches the 5 m/s design speed with margin"
+  },
+  "Mass balance": {
+   "value": "0.39 % max deviation of the mean flow rate along the tunnel",
+   "criterion": "< 1 %",
+   "result": "PASS",
+   "meaning": "the solver carries the same flow rate through every section, so speeds and losses are consistent"
+  },
+  "Statistical convergence": {
+   "value": "-0.089 % drift of Q, 0.13 % rms",
+   "criterion": "drift < 0.5 %",
+   "result": "PASS",
+   "meaning": "the averaged results are steady, not a transient"
+  }
+ },
+ "sgs_sensitivity": {
+  "Cs_0.10": {
+   "v_test_mps": 6.19,
+   "loss_Pa": 17.2,
+   "diffuser_reversed_pct": 49.0,
+   "diffuser_Cp": 0.606
+  },
+  "Cs_0.14": {
+   "v_test_mps": 6.12,
+   "loss_Pa": 18.2,
+   "diffuser_reversed_pct": 55.0,
+   "diffuser_Cp": 0.49
+  }
+ },
+ "runs_not_used": [
+  {
+   "run": "dx1.0_empty_fan100",
+   "reason": "spurious core turbulence 2.4 % at the model station (numerical instability)"
+  },
+  {
+   "run": "first production set, U_lb 0.04 / Cs 0.14 (results/debug/superseded_Ulb0.04_core_instability/)",
+   "reason": "a numerical instability started at the contraction exit and filled the test-section core with 6-7 % resolved 'turbulence' (physically it should be < 1 %), which also inflated the diffuser losses; superseded by the U_lb 0.02 runs"
+  },
+  {
+   "run": "dx 1.4 mm runs of that set (results/debug/invalid_dx1.4_two_inlet_layers/)",
+   "reason": "grid-origin bug left two inlet layers, the second one copied its own velocity and drove the flow to 11.8 m/s (loss -345 Pa); bug fixed (exactly one inlet layer is now asserted) and the case rerun"
+  },
+  {
+   "run": "development tests (results/debug/tests/)",
+   "reason": "staircase walls (false separation in the contraction), a room plenum with total-pressure side faces (injected energy), an actuator-disc fan (exaggerated exit losses) and stability tests for U_lb / Cs; used only to choose the final set-up"
+  }
+ ],
+ "limitations": [
+  "Straw honeycomb = anisotropic porous zone (Darcy-Forchheimer fitted to the 1-D Shah-London model); individual straws, their wakes and the 1 mm gaps around the 138 mm pack are not resolved.",
+  "Screens = one-cell porous layers using the Barlow K(Re) of the 1-D model (K_mesh 1.3, beta 0.65); the wire-scale flow is not resolved, so their loss is only as good as that input.",
+  "Fan = fan-face boundary that follows the published static-pressure curve (fan laws for PWM): no rotor, swirl, tip gap, hub wake or inlet-distortion penalty. The exhaust guard and the sharp inlet edge are lumped 1-D terms, not CFD.",
+  "LES with Smagorinsky Cs 0.10 on 2.0 / 1.4 / 1.0 mm cells: the 2-3 mm laminar wall boundary layers get only 2-4 cells at 1 mm and some sub-grid viscosity, so boundary-layer thickness, wall friction and diffuser separation are the least grid-converged results (they tend to be over-predicted).",
+  "Lattice Boltzmann is weakly compressible; lattice Mach 0.035 at 6 m/s keeps density changes below 0.1 %. Velocities are reported as mass flux / rho.",
+  "Inlet = uniform total-pressure plane (room at rest); the vena contracta at the inlet lip is not simulated (lumped K_in 0.5 instead).",
+  "The air path is sealed and smooth: no leakage at joints or the sting hole, no gasket steps or mis-alignment at the 3 mm flanges.",
+  "Averages cover 0.12 s of simulated time (about 6 shedding periods of the 12 mm cube): mean values are converged to about 1 %, fluctuation statistics only roughly.",
+  "One fan curve digitised from the Arctic datasheet; a real fan can deliver about +/-10 % (see paper_design worst case)."
+ ],
+ "run_time_final_runs_min": 32.2,
+ "grid_change_pct": {
+  "between_mm": [
+   1.4,
+   1.0
+  ],
+  "v_test_mean_100pct_mps": 2.3,
+  "Q_100pct_cfm": 2.4,
+  "loss_100pct_Pa": -9.9,
+  "loss_at_5mps_Pa": -15.0,
+  "rpm_for_5mps": -2.8,
+  "pwm_for_5mps_pct": -3.2
+ },
+ "verdict_lines": [
+  "CFD supports the fan choice: at 100 % PWM the finest grid (1.0 mm) gives 6.19 m/s in the test section (Q / A, model installed), inside the 1-D range 5.50-6.53 m/s (1-D best estimate 6.27 m/s).",
+  "The CFD system loss at 5 m/s is 11.8 Pa against 9.28 Pa in the 1-D model (x1.3), so 5 m/s needs about 77.8 % PWM (2440 rpm) instead of 76.5 %.",
+  "Most of the extra loss is in the diffuser to J4 (+1.4 Pa) and the inlet mesh (+0.43 Pa); the diffuser corners show mean reversed flow on up to 49 % of the wall perimeter, and the wall boundary layers are thickened by the coarse grid and sub-grid viscosity, so these losses are an upper-side estimate.",
+  "The 1-D speed is confirmed to within 1.3 % because the fan curve is steep near free delivery (more loss costs little flow), but the 1-D loss figure looks optimistic; check with the anemometer at the model station in the acceptance test."
+ ]
+}

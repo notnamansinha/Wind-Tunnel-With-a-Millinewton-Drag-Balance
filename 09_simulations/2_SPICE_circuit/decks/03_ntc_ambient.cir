@@ -1,0 +1,120 @@
+* 03 Ambient NTC divider - 3V3 -> R6 10k -> NTC_AMB (GPIO35) -> RT1 10k NTC (B 3950) -> GND, C4 100 nF
+*
+* Part (R3.1 final): RT1 = HaiWang MF58 10 k, B25/50 = 3950 K, glass-sealed DO-35 axial bead.
+*   (Superseded: MF52-103, B 3435.) Firmware converts with the beta equation, R25 10 k, beta 3950,
+*   supply 3300 mV, R6 10 k; reading > 3000 mV = open, < 20 mV = short.
+* NTC model: B-parameter equation R(T) = R25 * k * exp(B*(1/T - 1/298.15)), implemented as a behavioural
+*   current source I = V/R(T). Node "t" = temperature in degC (swept by VT); node "kntc" = R25 tolerance
+*   factor k (1.00 nominal); node "bntc" = B value in K (3950 nominal).
+*   The B-equation is an approximation of the manufacturer R-T table (error not modelled here; MF58
+*   sellers publish the B value only).
+* Tolerances (ASSUMED - the purchased grade is not marked): R25 +/-5 %, B +/-1 % (typical MF58 listing),
+*   R6 +/-5 %, 3V3 rail 3.2-3.4 V. The ESP32 ADC is not ratiometric to 3V3, so the rail tolerance shows
+*   up as a temperature error when firmware assumes 3300 mV.
+* Analyses:
+*   1. nominal DC sweep T = -25..85 C, 0.5 C steps: ADC voltage, sensitivity (deriv, mV/C), NTC power
+*   2. 16 tolerance corners (R6, R25, B, supply), T = 0..60 C
+*   3. Monte Carlo, 500 runs, each parameter uniform within the same limits (seed 42), T = 0..60 C
+* Outputs: 03_ntc_ambient.raw (binary; plot 1 nominal, plots 2-17 corners, plots 18-517 Monte Carlo; each
+*          run carries constant vectors r6, kv, bv, vs with its parameter values), RESULT lines in the log.
+
+V33  v33 0 DC 3.3
+R6   v33 adc 10k
+BNTC adc 0 I = V(adc) / (10k * V(kntc) * exp(V(bntc)*(1/(V(t)+273.15) - 1/298.15)))
+C4   adc 0 100n
+VT   t 0 DC 25
+VK   kntc 0 DC 1
+VB   bntc 0 DC 3950
+
+* tight DC tolerances so the nominal curve matches the closed-form divider to < 1 uV
+.options reltol=1e-6 vntol=1e-9 abstol=1e-15
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+setseed 42
+
+* ---- 1. nominal ------------------------------------------------------------------------------
+dc vt -25 85 0.5
+let rntc = 10k*v(kntc)*exp(v(bntc)*(1/(v(t)+273.15) - 1/298.15))
+let sens_mv_per_c = deriv(v(adc))*1000
+let p_ntc_mw = v(adc)*v(adc)/rntc*1000
+let i_div_ma = (v(v33)-v(adc))/10k*1000
+let r6 = v(t)*0 + 10k
+let kv = v(t)*0 + 1
+let bv = v(t)*0 + 3950
+let vs = v(t)*0 + 3.3
+foreach tt -20 -10 0 10 20 25 30 40 50 60 70 80
+  meas dc vx find v(adc) at=$tt
+  meas dc rx find rntc at=$tt
+  echo "RESULT ntc.nom.v_{$tt}C $&vx"
+  echo "RESULT ntc.nom.r_{$tt}C $&rx"
+end
+foreach tt 0 10 25 40 60
+  meas dc sx find sens_mv_per_c at=$tt
+  echo "RESULT ntc.nom.sens_{$tt}C_mV_per_C $&sx"
+end
+meas dc pmax max p_ntc_mw from=0 to=60
+meas dc imax max i_div_ma from=0 to=60
+meas dc t245 when v(adc)=2.45 fall=1
+echo "RESULT ntc.nom.p_ntc_max_mW $&pmax"
+echo "RESULT ntc.nom.i_div_max_mA $&imax"
+echo "RESULT ntc.nom.T_at_2v45_C $&t245"
+write 03_ntc_ambient.raw v(adc) sens_mv_per_c p_ntc_mw i_div_ma rntc r6 kv bv vs
+
+* ---- 2. corners ------------------------------------------------------------------------------
+foreach sr -1 1
+  foreach sk -1 1
+    foreach sb -1 1
+      foreach sv -1 1
+        let r6val = 10k*(1+0.05*$sr)
+        let kval  = 1+0.05*$sk
+        let bval  = 3950*(1+0.01*$sb)
+        let vval  = 3.3+0.1*$sv
+        set r6s = "$&r6val"
+        set ks  = "$&kval"
+        set bs  = "$&bval"
+        set vss = "$&vval"
+        alter r6 = $r6s
+        alter vk dc = $ks
+        alter vb dc = $bs
+        alter v33 dc = $vss
+        dc vt 0 60 0.5
+        let r6 = v(t)*0 + $r6s
+        let kv = v(t)*0 + $ks
+        let bv = v(t)*0 + $bs
+        let vs = v(t)*0 + $vss
+        meas dc vc0 find v(adc) at=0
+        echo "RESULT ntc.corner.r6_{$r6s}.k_{$ks}.b_{$bs}.vs_{$vss}.v_0C $&vc0"
+        write 03_ntc_ambient.raw v(adc) r6 kv bv vs
+      end
+    end
+  end
+end
+
+* ---- 3. Monte Carlo (uniform) ----------------------------------------------------------------
+repeat 500
+  let r6val = 10k*(1+0.05*sunif(0))
+  let kval  = 1+0.05*sunif(0)
+  let bval  = 3950*(1+0.01*sunif(0))
+  let vval  = 3.3+0.1*sunif(0)
+  set r6s = "$&r6val"
+  set ks  = "$&kval"
+  set bs  = "$&bval"
+  set vss = "$&vval"
+  alter r6 = $r6s
+  alter vk dc = $ks
+  alter vb dc = $bs
+  alter v33 dc = $vss
+  dc vt 0 60 0.5
+  let r6 = v(t)*0 + $r6s
+  let kv = v(t)*0 + $ks
+  let bv = v(t)*0 + $bs
+  let vs = v(t)*0 + $vss
+  write 03_ntc_ambient.raw v(adc) r6 kv bv vs
+  destroy
+end
+echo "RESULT ntc.mc.runs 500"
+quit
+.endc
+.end

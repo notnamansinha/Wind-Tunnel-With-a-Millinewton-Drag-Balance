@@ -1,0 +1,20 @@
+MOCK HX711 drag: 1 kg cell, 12 mm cube, 19.2 counts/(m/s)^2, noise 25.4 counts, PWM on GPIO25 (inverted)
+MOCK HX711 t=15.1 s: duty 58.1 % -> V 3.98 m/s -> cube drag 305 counts (0.001391 N)
+MOCK HX711 t=25.1 s: duty 0.0 % -> V 0.02 m/s -> cube drag 0 counts (0.000000 N)
+MOCK HX711 t=35.3 s: duty 76.7 % -> V 4.98 m/s -> cube drag 477 counts (0.002177 N)
+MOCK HX711 t=45.3 s: duty 0.0 % -> V 0.02 m/s -> cube drag 0 counts (0.000000 N)
+MOCK HX711 t=55.4 s: duty 100.0 % -> V 6.25 m/s -> cube drag 750 counts (0.003426 N)
+MOCK HX711 t=65.4 s: duty 0.0 % -> V 0.02 m/s -> cube drag 0 counts (0.000000 N)
+segment means (counts, after 3 s settling):
+  seg 0 duty   0.00 %: n 70 mean 83997.7
+  seg 1 duty  58.15 %: n 70 mean 84309.6
+  seg 2 duty   0.00 %: n 70 mean 83997.9
+  seg 3 duty  76.65 %: n 70 mean 84476.1
+  seg 4 duty   0.00 %: n 70 mean 84004.2
+  seg 5 duty 100.00 %: n 70 mean 84754.3
+  seg 6 duty   0.00 %: n 70 mean 84004.8
+step 1 (duty 58.15 %): 311.8 counts, expected 307.3 (cube drag at 4.00 m/s) -> PASS
+step 2 (duty 76.65 %): 475.0 counts, expected 480.1 (cube drag at 5.00 m/s) -> PASS
+step 3 (duty 100.00 %): 749.8 counts, expected 755.0 (cube drag at 6.27 m/s) -> PASS
+reads skipped because DOUT was not ready: 1 (expected 1: the read at t = 0.0005 s, before the first 100 ms conversion)
+protocol errors (DOUT not HIGH after the 25th pulse): 0

@@ -1,0 +1,18 @@
+LTspice 26.1.1 for Windows
+Circuit: <home>'s LOQ\Desktop\Projects\autodesk-fusion-plugin\ENR206_Wind_Tunnel\Simulation\SPICE\out\ltspice\fan_pwm_interface.cir
+Start Time: Sat Oct 31 14:35:39 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.498 seconds.
+Total iterations: 24939
+
+Files loaded:
+<home>'s LOQ\Desktop\Projects\autodesk-fusion-plugin\ENR206_Wind_Tunnel\Simulation\SPICE\out\ltspice\fan_pwm_interface.cir
+
+Warning: Non-compliant database <home>'s LOQ\Desktop\Projects\autodesk-fusion-plugin\ENR206_Wind_Tunnel\Simulation\SPICE\out\ltspice\fan_pwm_interface.db
+SQLite exception: near "s": syntax error

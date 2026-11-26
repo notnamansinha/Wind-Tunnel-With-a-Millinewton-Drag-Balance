@@ -1,0 +1,29 @@
+* ENR206 - 2N2222A transistor models used by decks 01 and 02
+*
+* (1) Q2N2222A : National Semiconductor model ("National pid=19 case=TO18", "88-09-07 bam creation").
+*     This is the parameter set distributed as Q2N2222A in the PSpice evaluation library and reproduced
+*     widely. Text copied verbatim on 2026-10-30 from
+*       github.com/kicad-spice-library/KiCad-Spice-Library
+*       Models/Manufacturer/TRT-Electronics/2n2222a.lib
+*     Used as the PRIMARY model for Q1 (fan PWM sink) and as a generic stand-in for the fan's internal
+*     tach transistor (deck 02).
+*
+.model Q2N2222A NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307
++		Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1
++		Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75
++		Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+*		National	pid=19		case=TO18
+*		88-09-07 bam	creation
+*
+* (2) Q2N2222A_ZTX : Zetex Spice Model Library 2V0 (Sept 1995), "ZETEX 2N2222A Spice model,
+*     last revision 9/12/92". Copied verbatim on 2026-10-30 from
+*       github.com/kicad-spice-library/KiCad-Spice-Library
+*       Models/Manufacturer/Zetex Semiconductors/ZMODELS.LIB
+*     Only change: model name Q2N2222A -> Q2N2222A_ZTX to avoid a name clash.
+*     Used ONLY as a model-sensitivity cross-check in deck 01.
+*
+.MODEL Q2N2222A_ZTX NPN IS=3.0611E-14 NF=1.00124 BF=220 IKF=0.52
++              VAF=104 ISE=7.5E-15 NE=1.41 NR=1.005 BR=4 IKR=0.24
++              VAR=28 ISC=1.06525E-11 NC=1.3728 RB=0.13 RE=0.22
++              RC=0.12 CJC=9.12E-12 MJC=0.3508 VJC=0.4089
++              CJE=27.01E-12 TF=0.325E-9 TR=100E-9

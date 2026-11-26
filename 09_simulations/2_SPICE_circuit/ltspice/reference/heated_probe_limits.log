@@ -1,0 +1,23 @@
+LTspice 26.1.1 for Windows
+Circuit: <home>\Documents\Codex\2026-10-27\referenced-chatgpt-conversation-this-is-an\outputs\ENR206_Design_R1\Simulation\heated_probe_limits.cir
+Start Time: Thu Oct 29 23:55:55 2026
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+Direct Newton iteration succeeded in finding operating point.
+Direct Newton iteration succeeded in finding operating point.
+Direct Newton iteration succeeded in finding operating point.
+Direct Newton iteration succeeded in finding operating point.
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.435 seconds.
+Total iterations: 3
+
+Files loaded:
+<home>\Documents\Codex\2026-10-27\referenced-chatgpt-conversation-this-is-an\outputs\ENR206_Design_R1\Simulation\heated_probe_limits.cir
+
+adc_voltage: V(adc)=1.9448946431
+bead_power: V(heat)*V(heat)/RT=1.22897166962e-10

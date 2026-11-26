@@ -1,0 +1,58 @@
+# R3 evidence (30 Oct 2026): logic-analyser timing of the R3 Wokwi runs. Not re-measured for R3.1 (HX711 / PWM code unchanged).
+ENR206 Wokwi run 1 - logic analyser evidence (summary)
+=====================================================
+
+How it was obtained
+- Wokwi's logic analyser writes a VCD file when the simulation stops; the web editor then starts a browser
+  download of it (here "enr206-logic.vcd", 15,994,063 bytes). That download was blocked in the page
+  (no file was saved to disk without the user's approval). The VCD was parsed in the page with a short
+  script and only the numbers below were copied out. The raw VCD is NOT in this folder.
+- To keep a VCD: run the project locally/manually in Wokwi and allow the download, or use Wokwi for VS Code
+  (it writes wokwi.vcd into the project folder).
+
+Recording
+- Channels: D0 PWM_GPIO25, D1 TACH_GPIO27, D2 HX_SCK_GPIO26, D3 HX_DT_GPIO33. Timescale 1 ns.
+- Recorded sim time 0 .. 94.140 s (buffer limit of 1,000,000 samples reached; the 25 kHz PWM fills it fast).
+  Events after 94.1 s in serial_output.txt (duty 30 override, auto, tare, 1.85 kg load) are not in the VCD.
+
+D0 GPIO25 fan PWM (inverted: GPIO high = Q1 on = fan input low = fan duty 0 %)
+- 0 .. 0.620 s: high (before firmware starts; Wokwi shows the undriven pin as high - on the real board R2
+  keeps Q1 OFF here, so the real fan runs FULL speed during boot; that hazard is not reproduced by Wokwi).
+- 0.620 s: two short low pulses (22.1 us and 60.8 us) while LEDC is attached, then
+- 0.621 .. 75.47 s: steady high = fan duty 0 % (interlock, knob not yet at zero, then knob at zero).
+- 75.47 s onward (knob turned to ~50 %): PWM 25.000 kHz. Rising-edge period over 466,739 periods:
+  min 39.984 us, median 40.000 us, mean 40.002 us.
+- GPIO high-time per 200 ms bin falls with the slew-limited ramp:
+  75.4 s 93.8 % | 75.6 s 90.5 | 75.8 s 86.7 | 76.0 s 82.6 | 76.2 s 78.5 | 76.4 s 74.7 | 76.6 s 70.5 |
+  76.8 s 66.7 | 77.0 s 62.6 | 77.2 s 58.6 | 77.4 s 54.8 | 77.6 s 50.9 | 77.8 s onward 50.1 %
+  -> GPIO high 50.1 % = fan duty 49.9 %, matching duty_cmd_pct 49.8 in the CSV (10-bit resolution).
+  Example at 94.140 s: rise 94.139999051 s, fall 94.140019091 s (high 20.04 us), next rise +40.000 us.
+
+D1 GPIO27 tach (MOCK clock generator, 100 Hz)
+- 9,415 falling edges; period min = median = max = 10.000 ms (100 Hz -> 3000 rpm at the assumed 2 PPR).
+
+D2 / D3 HX711 PD_SCK / DOUT (bit-bang read, interrupts off during the 25 pulses)
+  [run 1 firmware used HX_CLOCK_US = 2 - superseded; the 6 us timing is in the run 4 section below]
+- 917 read bursts, every burst exactly 25 SCK pulses (channel A, gain 128).
+- SCK high width over 22,925 pulses: min 1.60 us, median 2.36 us, mean 2.30 us, max 3.33 us
+  (HX711 power-down needs > 60 us; requirement < 50 us is met with a large margin).
+- Burst length 107.9 .. 112.4 us; burst interval median 100.0 ms (10 SPS), min 72.8, max 127.0 ms.
+- Example read at 50.0227 s: DOUT falls (data ready); first SCK rise 1220.1 us later (loop latency);
+  25 pulses; DOUT returns high with the 25th pulse at +1330.1 us. Data bits all 0 (no load applied yet).
+- Note: SCK reads high from 0 s until the firmware drives it low (Wokwi start-up level).
+
+Runs 3 and 4 - HX711 clock after the level-converter change (same method: download blocked, VCD parsed in page)
+=========================================================================================================
+Run 3: HX_CLOCK_US = 5 (VCD 6,417,105 bytes, 0 .. 24.70 s)
+- SCK high width: min 4.53 us, median 5.28 us, max 6.26 us (5,575 pulses); 160 high phases < 5 us.
+- SCK low width inside a burst: min 4.88 us, median 5.35 us; 392 low phases < 5 us.
+- Cause: delayMicroseconds() compares whole-microsecond timer values, so "5 us" can be just over 4 us.
+  -> requirement ">= 5 us high and low" NOT met; firmware changed to HX_CLOCK_US = 6.
+Run 4: HX_CLOCK_US = 6 - the R3 firmware of 30 Oct (VCD 6,107,679 bytes, 0 .. 18.63 s). R3.1 did not change the HX711 or PWM code, so these timings still apply; the R3.1 runs are in TEST_MATRIX_RESULTS.md
+- SCK high width: min 5.76 us, median 6.26 us, mean 6.45 us, max 7.23 us (4,075 pulses); 0 below 5 us.
+- SCK low width inside a burst: min 5.85 us, median 6.67 us, max 6.99 us (3,912); 0 below 5 us.
+- 163 read bursts, every one exactly 25 pulses; burst length 310.2 .. 320.7 us (interrupts off for this time).
+- Max SCK high 7.23 us is far below the 50 us power-down limit.
+- GPIO25: high (fan 0 %) until 0.6157 s, short attach transient, steady high 0.6165 .. 11.25 s (interlock /
+  knob at zero), then PWM; period median 40.000 us (25.000 kHz), GPIO high 50.1 % for fan duty 49.8 %.
+- Tach: 1,863 periods, all 10.000 ms.

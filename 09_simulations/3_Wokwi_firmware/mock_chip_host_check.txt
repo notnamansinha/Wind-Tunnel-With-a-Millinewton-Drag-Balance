@@ -1,0 +1,16 @@
+Host check of the two MOCK custom chips (not a Wokwi run).
+Date: 2026-10-30T13:27:43+05:30. Compiler: gcc.exe (Rev8, Built by MSYS2 project) 15.2.0
+Method: chip .c files compiled with gcc against a stub wokwi-api.h; a harness replays the
+I2C transactions the Adafruit BMP280 / INA219 libraries make and applies the Adafruit
+integer compensation code to the returned bytes.
+
+== bmp280-mock.chip.c ==
+MOCK BMP280 at 0x76: fixed datasheet example values (25.08 C, 100653 Pa)
+addr 0x76 chip id 0x58
+adc_T 519888 adc_P 415148
+T = 25.08 C   p = 100653.25 Pa   rho = 1.1758 kg/m3
+
+== ina219-mock.chip.c (cal = 4096, Adafruit 32V_2A) ==
+MOCK INA219 at 0x40: fixed 12.0 V, 30.00 mV shunt (300 mA with 0.1 ohm)
+addr 0x40 cal reg 4096
+bus 12.000 V  shunt 30.00 mV  current 300.0 mA  power 3600 mW

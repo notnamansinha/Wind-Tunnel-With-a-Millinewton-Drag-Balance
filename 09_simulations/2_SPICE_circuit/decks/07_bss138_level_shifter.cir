@@ -1,0 +1,363 @@
+* 07 BSS138 level-shifter channels - HX711 SCK (3.3 -> 5 V), HX711 DT (5 -> 3.3 V), LCD I2C line
+*
+* R3.2 - TO RE-RUN WITH NGSPICE: U10 (second GY-BMP280) is fitted with its SDA / SCL pull-ups LIFTED, and U5's pair is lifted too
+* when the MPU6050 is fitted (PENDING_CHANGES row 6): LV 2422.7 ohm (3333.3 without the MPU6050). Edited on a PC without ngspice; out/07_bss138_level_shifter.log and the deck 07 numbers in
+* SPICE_results.md are still the R3.1 run (LV 1950.2 / 3333.3). See decks/06_i2c_rise_R3.2_hand_calc.md.
+*
+* Topology (4-channel bidirectional BSS138 converter board, 10 k pull-ups on both sides of every channel): gate = LV (3.3 V), source = LV signal
+* with 10 k pull-up to 3.3 V, drain = HV signal with 10 k pull-up to 5 V.
+* HX711 (green module, VCC = 5V_AUX, so DOUT is 5 V logic) uses channels 3 (DT) and 4 (SCK).
+* Models: bss138lt1 = ON Semiconductor BSS138LT1 SPICE3 model (primary);
+*         BSS138_FC = Fairchild BSS138 model (cross-check copy of the SCK and DT channels).
+*         Provenance of both in models/BSS138.lib.
+*
+* HX711 clock, 25 pulses = 24 data bits + 1 gain pulse (channel A, gain 128), two timings:
+*   run 1: 1 us high / 1 us low (HX711 Arduino-library timing, the first analysis);
+*   run 2: 6 us high / 6 us low = FINAL firmware (Firmware/ENR206_WindTunnel, HX_CLOCK_US = 6).
+*   ESP32 GPIO26 = push-pull 0/3.3 V with 40 ohm output resistance (assumed).
+*   HX711 PD_SCK input + wire to the HX711 under the floor: 50 pF (assumed). LV side: 20 pF (assumed).
+*   HX711 logic thresholds: the HX711 datasheet gives NO VIH/VIL; 3.5 V = 0.7 x DVDD and 1.5 V = 0.3 x DVDD
+*   are generic-CMOS ASSUMPTIONS. Datasheet timing: PD_SCK high time T3 0.2 us min / 1 us typ / 50 us max;
+*   high for > 60 us = power-down.
+* HX711 DOUT: push-pull 0/5 V, 100 ohm (assumed), toggling every bit (worst case), each edge 0.3 us after
+*   the ESP32 SCK rising edge (allows for shifter delay + HX711 T2 <= 0.1 us). The ESP32 reads DT about
+*   1 us (run 1) or 6 us (run 2, firmware) after it raises SCK.
+*   ESP32 thresholds: VIH = 2.475 V, VIL = 0.825 V.
+* LCD I2C line (channels 1-2), final parts (R3.2). Pull-ups (ASSUMED values, measure each module):
+*   3.3 V side: CJMCU-219 INA219 10 k || GY-521 MPU6050 4.7 k || converter LV 10 k = 2422.7 (both GY-BMP280 pairs lifted)
+*               3333.3 without the optional MPU6050 (U5 10 k kept, U10 lifted); R3.1 (with U5, no U10): 1950.2 / 3333.3
+*   5 V side  : converter HV 10 k || JHD162A "MH" PCF8574 backpack 4.7 k (it HAS pull-ups) = 3197.3 (realistic)
+*               5000   = backpack pull-ups measure 10 k instead of 4.7 k
+*               1902.8 = R10/R11 4.7 k wrongly fitted on top of the backpack pull-ups (shows why they stay DNP)
+*               10000  = backpack without pull-ups (reference only)
+*   Cases (LV, HV): (2422.7, 3197.3) (2422.7, 5000) (2422.7, 1902.8) (2422.7, 10000) (3333.3, 3197.3)
+*   Bus capacitance 50 / 100 / 200 / 300 / 400 pF, same value on both sides (assumed range; 400 pF = I2C max).
+*   Events in each transient: ESP32 (50 ohm open-drain switch on the 3.3 V side) holds the line low 2-7 us
+*   and releases it; then the PCF8574 (133 ohm switch on the 5 V side = 0.4 V at 3 mA, an I2C-compliant
+*   output - ASSUMED, no PCF8574 output model) holds it low 18-23 us (ACK / read data) and releases it.
+*   Rise time, both definitions: 0.3 -> 0.7 VDD absolute (UM10204) and 30 -> 70 % of the actual swing.
+*   Criterion: rise <= 1000 ns (standard mode 100 kHz; PCF8574 ticr <= 1 us), fall <= 300 ns.
+* DC checks (operating points, both models):
+*   ack : PCF8574 (133 ohm) pulls the 5 V line low and must sink BOTH pull-up sets (the 3.3 V set through
+*         the BSS138 channel) - sink current vs 3 mA (I2C standard-mode IOL, TI PCF8574 SDA IOL 3 mA min at
+*         0.4 V) and the low level seen on each side vs VIL.
+*   lvd : the weakest 3.3 V-side device (BMP280 / INA219 / MPU6050, 133 ohm = 3 mA at 0.4 V) pulls the
+*         3.3 V line low and must sink the 3.3 V pull-ups plus the 5 V pull-ups through the channel.
+*   off : SW1 OFF (5V_AUX = 0 V, ESP32 still on USB): 3.3 V-side high level with the channel conducting
+*         into the dead 5 V pull-ups, vs ESP32 VIH 2.475 V.
+* Outputs: 07_bss138_level_shifter.raw (binary; plot 1 HX711 burst 1 us, plot 2 HX711 burst 6 us,
+*          plots 3-27 LCD line in loop order case x capacitance), RESULT lines in the log.
+
+.include ../models/BSS138.lib
+.model SWOD SW(VT=0.5 VH=0.1 RON=50 ROFF=1e12)
+
+V33  v33 0 DC 3.3
+V5   v5 0 DC 5
+
+* ---- channel 4: HX711 SCK, LV -> HV (onsemi model)
+VSCK  sck_src 0 PULSE(0 3.3 2u 5n 5n 1u 2u 25)
+RGS   sck_src sck_lv 40
+RLV4  v33 sck_lv 10k
+CLV4  sck_lv 0 20p
+X4    sck_hv v33 sck_lv bss138lt1
+RHV4  v5 sck_hv 10k
+CHV4  sck_hv 0 50p
+* ---- same channel, Fairchild model
+RGSF  sck_src sck_lvf 40
+RLV4F v33 sck_lvf 10k
+CLV4F sck_lvf 0 20p
+X4F   sck_hvf v33 sck_lvf BSS138_FC
+RHV4F v5 sck_hvf 10k
+CHV4F sck_hvf 0 50p
+
+* ---- channel 3: HX711 DT, HV -> LV (onsemi model)
+VDT   dt_src 0 PULSE(0 5 2.3u 10n 10n 2u 4u 13)
+RDT   dt_src dt_hv 100
+RHV3  v5 dt_hv 10k
+CHV3  dt_hv 0 50p
+X3    dt_hv v33 dt_lv bss138lt1
+RLV3  v33 dt_lv 10k
+CLV3  dt_lv 0 20p
+* ---- same channel, Fairchild model
+RDTF  dt_src dt_hvf 100
+RHV3F v5 dt_hvf 10k
+CHV3F dt_hvf 0 50p
+X3F   dt_hvf v33 dt_lvf BSS138_FC
+RLV3F v33 dt_lvf 10k
+CLV3F dt_lvf 0 20p
+
+* ---- channel 1: LCD I2C line (onsemi model). ESP32 open-drain on the LV side (control drvl),
+*      PCF8574 open-drain on the HV side (control drvh). The PWL sources are 0 at t = 0, so the operating
+*      points use the series DC sources VACKDC / VLVD (0 = off, 1 = pulling low).
+VDRV  drvl 0 PWL(0 0 2u 0 2.001u 1 7u 1 7.001u 0)
+VACK  drvh mack PWL(0 0 18u 0 18.001u 1 23u 1 23.001u 0)
+VACKDC mack 0 DC 0
+VLVD  drvd 0 DC 0
+SLCD  lcd_lv 0 drvl 0 SWOD
+RLVB  v33 lcd_lv 1.6319k
+CLVB  lcd_lv 0 100p
+X1    lcd_hv v33 lcd_lv bss138lt1
+RHV1  v5 lcd_hv 3197.3
+CHV1  lcd_hv 0 100p
+SACK  lcd_hv ackk drvh 0 SWACK
+VACKI ackk 0 0
+SLVD  lcd_lv lvdk drvd 0 SWACK
+VLVDI lvdk 0 0
+* ---- same LCD line, Fairchild model (own switches, same controls)
+SLCDF lcd_lvf 0 drvl 0 SWOD
+RLVBF v33 lcd_lvf 1.6319k
+CLVBF lcd_lvf 0 100p
+X1F   lcd_hvf v33 lcd_lvf BSS138_FC
+RHV1F v5 lcd_hvf 3197.3
+CHV1F lcd_hvf 0 100p
+SACKF lcd_hvf ackkf drvh 0 SWACK
+VACKIF ackkf 0 0
+SLVDF lcd_lvf lvdkf drvd 0 SWACK
+VLVDIF lvdkf 0 0
+.model SWACK SW(VT=0.5 VH=0.1 RON=133 ROFF=1e12)
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+* ================= HX711 burst: 25 clock pulses =================
+tran 2n 56u 0 2n
+* --- SCK, 10th pulse (steady state) and extremes over the burst
+meas tran th50   trig v(sck_hv) val=2.5 rise=10 targ v(sck_hv) val=2.5 fall=10
+meas tran thvih  trig v(sck_hv) val=3.5 rise=10 targ v(sck_hv) val=3.5 fall=10
+meas tran tdr    trig v(sck_src) val=1.65 rise=10 targ v(sck_hv) val=3.5 rise=10
+meas tran tdf    trig v(sck_src) val=1.65 fall=10 targ v(sck_hv) val=1.5 fall=10
+meas tran hvmax  max v(sck_hv)
+meas tran hvmin  min v(sck_hv)
+meas tran lvmax  max v(sck_lv)
+meas tran hvlow  find v(sck_hv) at=3.9u
+meas tran hvpk10 max v(sck_hv) from=20u to=21.2u
+echo "RESULT ls.sck.onsemi.high_time_50pct $&th50"
+echo "RESULT ls.sck.onsemi.high_time_above_VIH $&thvih"
+echo "RESULT ls.sck.onsemi.delay_rise_to_VIH $&tdr"
+echo "RESULT ls.sck.onsemi.delay_fall_to_VIL $&tdf"
+echo "RESULT ls.sck.onsemi.hv_max $&hvmax"
+echo "RESULT ls.sck.onsemi.hv_min $&hvmin"
+echo "RESULT ls.sck.onsemi.lv_max $&lvmax"
+echo "RESULT ls.sck.onsemi.hv_low_level $&hvlow"
+echo "RESULT ls.sck.onsemi.hv_peak_pulse10 $&hvpk10"
+meas tran th50f  trig v(sck_hvf) val=2.5 rise=10 targ v(sck_hvf) val=2.5 fall=10
+meas tran tdrf   trig v(sck_src) val=1.65 rise=10 targ v(sck_hvf) val=3.5 rise=10
+meas tran tdff   trig v(sck_src) val=1.65 fall=10 targ v(sck_hvf) val=1.5 fall=10
+meas tran thvihf trig v(sck_hvf) val=3.5 rise=10 targ v(sck_hvf) val=3.5 fall=10
+meas tran hvpk10f max v(sck_hvf) from=20u to=21.2u
+echo "RESULT ls.sck.fairchild.high_time_50pct $&th50f"
+echo "RESULT ls.sck.fairchild.delay_rise_to_VIH $&tdrf"
+echo "RESULT ls.sck.fairchild.delay_fall_to_VIL $&tdff"
+echo "RESULT ls.sck.fairchild.high_time_above_VIH $&thvihf"
+echo "RESULT ls.sck.fairchild.hv_peak_pulse10 $&hvpk10f"
+* --- DT, 3rd rising / falling edge
+meas tran dtr  trig v(dt_src) val=2.5 rise=3 targ v(dt_lv) val=2.475 rise=3
+meas tran dtf  trig v(dt_src) val=2.5 fall=3 targ v(dt_lv) val=0.825 fall=3
+meas tran dlvmax max v(dt_lv)
+meas tran dlvmin min v(dt_lv)
+meas tran dlvlow find v(dt_lv) at=6.2u
+meas tran dtrf trig v(dt_src) val=2.5 rise=3 targ v(dt_lvf) val=2.475 rise=3
+meas tran dtff trig v(dt_src) val=2.5 fall=3 targ v(dt_lvf) val=0.825 fall=3
+echo "RESULT ls.dt.onsemi.delay_rise_to_VIH $&dtr"
+echo "RESULT ls.dt.onsemi.delay_fall_to_VIL $&dtf"
+echo "RESULT ls.dt.onsemi.lv_max $&dlvmax"
+echo "RESULT ls.dt.onsemi.lv_min $&dlvmin"
+echo "RESULT ls.dt.onsemi.lv_low_level $&dlvlow"
+echo "RESULT ls.dt.fairchild.delay_rise_to_VIH $&dtrf"
+echo "RESULT ls.dt.fairchild.delay_fall_to_VIL $&dtff"
+write 07_bss138_level_shifter.raw v(sck_src) v(sck_lv) v(sck_hv) v(sck_hvf) v(dt_src) v(dt_hv) v(dt_lv) v(dt_lvf)
+
+* ================= HX711 burst, FINAL firmware timing (HX_CLOCK_US = 6): 6 us high / 6 us low =========
+alter @vsck[pulse] = [ 0 3.3 2u 5n 5n 6u 12u 25 ]
+alter @vdt[pulse]  = [ 0 5 2.3u 10n 10n 12u 24u 13 ]
+tran 10n 305u 0 10n
+* pulse 10 rises at 2 + 9 x 12 = 110 us
+meas tran s6th50   trig v(sck_hv) val=2.5 rise=10 targ v(sck_hv) val=2.5 fall=10
+meas tran s6thvih  trig v(sck_hv) val=3.5 rise=10 targ v(sck_hv) val=3.5 fall=10
+meas tran s6tdr    trig v(sck_src) val=1.65 rise=10 targ v(sck_hv) val=3.5 rise=10
+meas tran s6tdf    trig v(sck_src) val=1.65 fall=10 targ v(sck_hv) val=1.5 fall=10
+meas tran s6pk     max v(sck_hv) from=110u to=116.2u
+meas tran s6lvmax  max v(sck_lv)
+echo "RESULT ls6.sck.onsemi.high_time_50pct $&s6th50"
+echo "RESULT ls6.sck.onsemi.high_time_above_VIH $&s6thvih"
+echo "RESULT ls6.sck.onsemi.delay_rise_to_VIH $&s6tdr"
+echo "RESULT ls6.sck.onsemi.delay_fall_to_VIL $&s6tdf"
+echo "RESULT ls6.sck.onsemi.hv_peak_pulse10 $&s6pk"
+echo "RESULT ls6.sck.onsemi.lv_max $&s6lvmax"
+meas tran s6th50f  trig v(sck_hvf) val=2.5 rise=10 targ v(sck_hvf) val=2.5 fall=10
+meas tran s6thvihf trig v(sck_hvf) val=3.5 rise=10 targ v(sck_hvf) val=3.5 fall=10
+meas tran s6tdrf   trig v(sck_src) val=1.65 rise=10 targ v(sck_hvf) val=3.5 rise=10
+meas tran s6pkf    max v(sck_hvf) from=110u to=116.2u
+echo "RESULT ls6.sck.fairchild.high_time_50pct $&s6th50f"
+echo "RESULT ls6.sck.fairchild.high_time_above_VIH $&s6thvihf"
+echo "RESULT ls6.sck.fairchild.delay_rise_to_VIH $&s6tdrf"
+echo "RESULT ls6.sck.fairchild.hv_peak_pulse10 $&s6pkf"
+meas tran s6dtr  trig v(dt_src) val=2.5 rise=3 targ v(dt_lv) val=2.475 rise=3
+meas tran s6dtf  trig v(dt_src) val=2.5 fall=3 targ v(dt_lv) val=0.825 fall=3
+meas tran s6dtrf trig v(dt_src) val=2.5 rise=3 targ v(dt_lvf) val=2.475 rise=3
+meas tran s6dtff trig v(dt_src) val=2.5 fall=3 targ v(dt_lvf) val=0.825 fall=3
+echo "RESULT ls6.dt.onsemi.delay_rise_to_VIH $&s6dtr"
+echo "RESULT ls6.dt.onsemi.delay_fall_to_VIL $&s6dtf"
+echo "RESULT ls6.dt.fairchild.delay_rise_to_VIH $&s6dtrf"
+echo "RESULT ls6.dt.fairchild.delay_fall_to_VIL $&s6dtff"
+write 07_bss138_level_shifter.raw v(sck_src) v(sck_lv) v(sck_hv) v(sck_hvf) v(dt_src) v(dt_hv) v(dt_lv) v(dt_lvf)
+
+* ================= LCD I2C line: ESP32 releases at 7 us, PCF8574 pulls low 18-23 us =================
+foreach cs 1 2 3 4 5
+  if $cs = 1
+    set rlv = 2422.7
+    set rhv = 3197.3
+  end
+  if $cs = 2
+    set rlv = 2422.7
+    set rhv = 5000
+  end
+  if $cs = 3
+    set rlv = 2422.7
+    set rhv = 1902.8
+  end
+  if $cs = 4
+    set rlv = 2422.7
+    set rhv = 10000
+  end
+  if $cs = 5
+    set rlv = 3333.3
+    set rhv = 3197.3
+  end
+  alter rlvb = $rlv
+  alter rlvbf = $rlv
+  alter rhv1 = $rhv
+  alter rhv1f = $rhv
+  foreach cb 50p 100p 200p 300p 400p
+    alter clvb = $cb
+    alter clvbf = $cb
+    alter chv1 = $cb
+    alter chv1f = $cb
+    tran 2n 40u 0 2n
+    set tag = "lcd.rlv{$rlv}.rhv{$rhv}.c{$cb}"
+    * --- low levels while the ESP32 holds the line (6 us) and while the PCF8574 holds it (22 us)
+    meas tran volhv find v(lcd_hv) at=6u
+    meas tran vollv find v(lcd_lv) at=6u
+    meas tran vahv  find v(lcd_hv) at=22u
+    meas tran valv  find v(lcd_lv) at=22u
+    meas tran iack  find i(vacki) at=22u
+    meas tran vahvf find v(lcd_hvf) at=22u
+    meas tran valvf find v(lcd_lvf) at=22u
+    meas tran vhvh  find v(lcd_hv) at=17.9u
+    meas tran vlvh  find v(lcd_lv) at=17.9u
+    * --- ESP32 release (first rise): absolute 0.3/0.7 VDD and 30-70 % of swing
+    let h30 = volhv + 0.3*(5-volhv)
+    let h70 = volhv + 0.7*(5-volhv)
+    let l30 = vollv + 0.3*(3.3-vollv)
+    let l70 = vollv + 0.7*(3.3-vollv)
+    meas tran trhv  trig v(lcd_hv) val=1.5 rise=1 targ v(lcd_hv) val=3.5 rise=1
+    meas tran trhvs trig v(lcd_hv) val=$&h30 rise=1 targ v(lcd_hv) val=$&h70 rise=1
+    meas tran trlv  trig v(lcd_lv) val=0.99 rise=1 targ v(lcd_lv) val=2.31 rise=1
+    meas tran trlvs trig v(lcd_lv) val=$&l30 rise=1 targ v(lcd_lv) val=$&l70 rise=1
+    meas tran trhvf trig v(lcd_hvf) val=1.5 rise=1 targ v(lcd_hvf) val=3.5 rise=1
+    meas tran trlvf trig v(lcd_lvf) val=0.99 rise=1 targ v(lcd_lvf) val=2.31 rise=1
+    * --- PCF8574 pulls low: fall times; then releases (second rise)
+    meas tran tfhv  trig v(lcd_hv) val=3.5 fall=2 targ v(lcd_hv) val=1.5 fall=2
+    meas tran tflv  trig v(lcd_lv) val=2.31 fall=2 targ v(lcd_lv) val=0.99 fall=2
+    meas tran tflvf trig v(lcd_lvf) val=2.31 fall=2 targ v(lcd_lvf) val=0.99 fall=2
+    meas tran tr2hv  trig v(lcd_hv) val=1.5 rise=2 targ v(lcd_hv) val=3.5 rise=2
+    meas tran tr2lv  trig v(lcd_lv) val=0.99 rise=2 targ v(lcd_lv) val=2.31 rise=2
+    meas tran tr2hvf trig v(lcd_hvf) val=1.5 rise=2 targ v(lcd_hvf) val=3.5 rise=2
+    meas tran tr2lvf trig v(lcd_lvf) val=0.99 rise=2 targ v(lcd_lvf) val=2.31 rise=2
+    meas tran lvmx max v(lcd_lv)
+    let iackm = iack*1000
+    echo "RESULT ls.{$tag}.hv_low_esp $&volhv"
+    echo "RESULT ls.{$tag}.lv_low_esp $&vollv"
+    echo "RESULT ls.{$tag}.hv_low_pcf $&vahv"
+    echo "RESULT ls.{$tag}.lv_low_pcf $&valv"
+    echo "RESULT ls.{$tag}.hv_low_pcf_fairchild $&vahvf"
+    echo "RESULT ls.{$tag}.lv_low_pcf_fairchild $&valvf"
+    echo "RESULT ls.{$tag}.i_pcf_mA $&iackm"
+    echo "RESULT ls.{$tag}.hv_high_before_ack $&vhvh"
+    echo "RESULT ls.{$tag}.lv_high_before_ack $&vlvh"
+    echo "RESULT ls.{$tag}.hv_rise_abs $&trhv"
+    echo "RESULT ls.{$tag}.hv_rise_swing $&trhvs"
+    echo "RESULT ls.{$tag}.lv_rise_abs $&trlv"
+    echo "RESULT ls.{$tag}.lv_rise_swing $&trlvs"
+    echo "RESULT ls.{$tag}.hv_rise_abs_fairchild $&trhvf"
+    echo "RESULT ls.{$tag}.lv_rise_abs_fairchild $&trlvf"
+    echo "RESULT ls.{$tag}.hv_fall_pcf $&tfhv"
+    echo "RESULT ls.{$tag}.lv_fall_pcf $&tflv"
+    echo "RESULT ls.{$tag}.lv_fall_pcf_fairchild $&tflvf"
+    echo "RESULT ls.{$tag}.hv_rise2_abs $&tr2hv"
+    echo "RESULT ls.{$tag}.lv_rise2_abs $&tr2lv"
+    echo "RESULT ls.{$tag}.hv_rise2_abs_fairchild $&tr2hvf"
+    echo "RESULT ls.{$tag}.lv_rise2_abs_fairchild $&tr2lvf"
+    echo "RESULT ls.{$tag}.lv_max $&lvmx"
+    write 07_bss138_level_shifter.raw v(drvl) v(drvh) v(lcd_lv) v(lcd_hv) v(lcd_lvf) v(lcd_hvf)
+  end
+end
+
+* ================= DC operating points =================
+foreach cs 1 2 3 4 5
+  if $cs = 1
+    set rlv = 2422.7
+    set rhv = 3197.3
+  end
+  if $cs = 2
+    set rlv = 2422.7
+    set rhv = 5000
+  end
+  if $cs = 3
+    set rlv = 2422.7
+    set rhv = 1902.8
+  end
+  if $cs = 4
+    set rlv = 2422.7
+    set rhv = 10000
+  end
+  if $cs = 5
+    set rlv = 3333.3
+    set rhv = 3197.3
+  end
+  alter rlvb = $rlv
+  alter rlvbf = $rlv
+  alter rhv1 = $rhv
+  alter rhv1f = $rhv
+  set tag = "dc.rlv{$rlv}.rhv{$rhv}"
+  * --- ack: PCF8574 pulls the 5 V line low
+  alter vackdc dc = 1
+  op
+  let ia = i(vacki)*1000
+  let iaf = i(vackif)*1000
+  echo "RESULT ls.{$tag}.ack.i_sink_mA $&ia"
+  echo "RESULT ls.{$tag}.ack.hv_low $&v(lcd_hv)"
+  echo "RESULT ls.{$tag}.ack.lv_low $&v(lcd_lv)"
+  echo "RESULT ls.{$tag}.ack.i_sink_mA_fairchild $&iaf"
+  echo "RESULT ls.{$tag}.ack.lv_low_fairchild $&v(lcd_lvf)"
+  alter vackdc dc = 0
+  * --- lvd: weakest 3.3 V-side device pulls the 3.3 V line low
+  alter vlvd dc = 1
+  op
+  let il = i(vlvdi)*1000
+  let ilf = i(vlvdif)*1000
+  echo "RESULT ls.{$tag}.lvd.i_sink_mA $&il"
+  echo "RESULT ls.{$tag}.lvd.lv_low $&v(lcd_lv)"
+  echo "RESULT ls.{$tag}.lvd.hv_low $&v(lcd_hv)"
+  echo "RESULT ls.{$tag}.lvd.i_sink_mA_fairchild $&ilf"
+  echo "RESULT ls.{$tag}.lvd.hv_low_fairchild $&v(lcd_hvf)"
+  alter vlvd dc = 0
+  * --- off: SW1 OFF, 5V_AUX = 0 V, bus idle (nobody pulling)
+  alter v5 dc = 0
+  op
+  let ioff = (3.3-v(lcd_lv))/$rlv*1000
+  echo "RESULT ls.{$tag}.off.lv_high $&v(lcd_lv)"
+  echo "RESULT ls.{$tag}.off.hv_high $&v(lcd_hv)"
+  echo "RESULT ls.{$tag}.off.lv_high_fairchild $&v(lcd_lvf)"
+  echo "RESULT ls.{$tag}.off.i_lv_pullups_mA $&ioff"
+  alter v5 dc = 5
+  * --- idle, powered: high levels
+  op
+  echo "RESULT ls.{$tag}.idle.lv_high $&v(lcd_lv)"
+  echo "RESULT ls.{$tag}.idle.hv_high $&v(lcd_hv)"
+end
+quit
+.endc
+.end

@@ -1,0 +1,363 @@
+# ENR206 R3.1 - brief section 12 Wokwi test runs (2026-10-31, wokwi.com, not signed in, project not saved)
+# Firmware: sketch.ino = Firmware/ENR206_WindTunnel/ENR206_WindTunnel.ino, sha256 f49bb46cc42f812e... (R3.1: NTC_BETA 3950,
+#   FAN_STOP_PCT 6, force in N with 6 decimals). The text in the Wokwi editor was hash-checked against the file
+#   (SubtleCrypto SHA-256 in the page) before the runs. Wokwi built it with Arduino-ESP32 core 3.3.7 (printed by the firmware).
+# Diagram: Simulation/Wokwi/diagram.json (NTC beta 3950), changed per run only as stated in each run header.
+# Excerpt rule (as R3): every info line ('#') kept; the first 3 data rows, every row where a value other than
+#   millis/duty changes, the first and last row of each duty ramp, one row per 10 s and the last row. Omissions are
+#   marked '# [excerpt] ...'. The ESP32 ROM boot text before the firmware banner is dropped. Nothing else is edited.
+# Complete captures of every run: serial_full_R31/run_*.txt (each one SHA-256-checked against the page text).
+# Stimuli are MOCKs: the tach is a clock generator (no fan model), BMP280/INA219 are fixed custom chips,
+#   sw1-late-mock is a timed stand-in for the LCD backpack + HX711 on 5V_AUX. Knob/pot moves during a run were
+#   made by setting the wokwi-potentiometer value in the page (same effect as dragging it).
+
+
+=== RUN A: tach 20 Hz (expect 600 rpm), knob 700/1023 at boot (interlock); knob -> 0 at ~20.5 s, -> 1023 at ~27 s, -> 0 at ~46 s ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# INTERLOCK: fan stays off until the knob is turned to zero
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+2535,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0015
+2635,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0015
+2735,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0015
+# [excerpt] 6 rows omitted (millis 2835..3335): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3435,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0011
+# [excerpt] 90 rows omitted (millis 3535..12435): only millis and/or a slew-limited duty ramp changed
+12535,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0011
+# [excerpt] 80 rows omitted (millis 12635..20535): only millis and/or a slew-limited duty ramp changed
+# knob at zero: fan control enabled
+20635,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 18 rows omitted (millis 20735..22435): only millis and/or a slew-limited duty ramp changed
+22535,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 47 rows omitted (millis 22635..27235): only millis and/or a slew-limited duty ramp changed
+27335,7.2,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 46 rows omitted (millis 27435..31935): only millis and/or a slew-limited duty ramp changed
+32035,100.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 4 rows omitted (millis 32135..32435): only millis and/or a slew-limited duty ramp changed
+32535,100.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 99 rows omitted (millis 32635..42435): only millis and/or a slew-limited duty ramp changed
+42535,100.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 38 rows omitted (millis 42635..46335): only millis and/or a slew-limited duty ramp changed
+46435,99.2,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 46 rows omitted (millis 46535..51035): only millis and/or a slew-limited duty ramp changed
+51135,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 13 rows omitted (millis 51235..52435): only millis and/or a slew-limited duty ramp changed
+52535,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 68 rows omitted (millis 52635..59335): only millis and/or a slew-limited duty ramp changed
+59435,0.0,600,20.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+
+=== RUN B: tach 50 Hz (expect 1500 rpm), NTC module at -40 C (open-NTC test), knob 0 at boot ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+# knob at zero: fan control enabled
+2535,0.0,0,0.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,NA,0x0214
+2636,0.0,0,0.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,NA,0x0214
+2735,0.0,0,0.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,NA,0x0214
+# [excerpt] 6 rows omitted (millis 2835..3335): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3435,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 90 rows omitted (millis 3548..12435): only millis and/or a slew-limited duty ramp changed
+12535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 12635..22435): only millis and/or a slew-limited duty ramp changed
+22535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 22635..32435): only millis and/or a slew-limited duty ramp changed
+32535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 32635..42435): only millis and/or a slew-limited duty ramp changed
+42535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 42635..52435): only millis and/or a slew-limited duty ramp changed
+52535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 52635..62435): only millis and/or a slew-limited duty ramp changed
+62535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 99 rows omitted (millis 62635..72435): only millis and/or a slew-limited duty ramp changed
+72535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+# [excerpt] 39 rows omitted (millis 72635..76435): only millis and/or a slew-limited duty ramp changed
+76535,0.0,1500,50.00,0,NA,100653.2,25.08,NA,1153,12.000,300.0,3600,1.1758,0.0000,0x0210
+
+=== RUN C: tach 100 Hz (expect 3000 rpm), MPU6050 and its wires REMOVED from the diagram, knob 0 ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: missing (optional) - acc_rms_g = NA
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+# knob at zero: fan control enabled
+2273,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0094
+2373,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0094
+2473,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0094
+# [excerpt] 6 rows omitted (millis 2573..3073): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3173,0.0,3000,100.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0090
+# [excerpt] 90 rows omitted (millis 3286..12173): only millis and/or a slew-limited duty ramp changed
+12273,0.0,3000,100.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0090
+# [excerpt] 83 rows omitted (millis 12373..20573): only millis and/or a slew-limited duty ramp changed
+20673,0.0,3000,100.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x0090
+
+=== RUN D: tach clock REMOVED (0 Hz = stall), LCD and HX711 REMOVED (as with SW1 off), knob 0 at boot -> 1023 at ~11.5 s ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : MISSING (0x27/0x3F) - looking again every 2 s
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# knob at zero: fan control enabled
+1352,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+1452,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+1552,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+# [excerpt] 6 rows omitted (millis 1652..2152): only millis and/or a slew-limited duty ramp changed
+2252,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1118
+# [excerpt] 90 rows omitted (millis 2352..11252): only millis and/or a slew-limited duty ramp changed
+11352,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1118
+# [excerpt] 1 rows omitted (millis 11452..11452): only millis and/or a slew-limited duty ramp changed
+11552,6.4,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1118
+# [excerpt] 37 rows omitted (millis 11652..15252): only millis and/or a slew-limited duty ramp changed
+15352,82.4,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1518
+# [excerpt] 8 rows omitted (millis 15452..16152): only millis and/or a slew-limited duty ramp changed
+16252,100.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1518
+# [excerpt] 50 rows omitted (millis 16352..21252): only millis and/or a slew-limited duty ramp changed
+21352,100.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1518
+# [excerpt] 99 rows omitted (millis 21452..31252): only millis and/or a slew-limited duty ramp changed
+31352,100.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1518
+# [excerpt] 85 rows omitted (millis 31452..39852): only millis and/or a slew-limited duty ramp changed
+39952,100.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1518
+
+=== RUN E: LCD + HX711 replaced by MOCK chip sw1-late-mock (LCD 0x3F + HX711 unpowered until 12 s, off again at 40 s), tach 100 Hz, knob 0.
+#   R3.1 firmware = R3 final firmware for this path, so this one run covers R3 cases 10, 11, 14 and 14b (R3 needed runs E and E2) ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : MISSING (0x27/0x3F) - looking again every 2 s
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# knob at zero: fan control enabled
+1351,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+1453,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+1551,0.0,0,0.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,NA,0x1118
+# [excerpt] 6 rows omitted (millis 1651..2151): only millis and/or a slew-limited duty ramp changed
+2251,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1118
+# [excerpt] 90 rows omitted (millis 2351..11251): only millis and/or a slew-limited duty ramp changed
+11351,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x1118
+# [excerpt] 7 rows omitted (millis 11451..12051): only millis and/or a slew-limited duty ramp changed
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+12151,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0114
+# [excerpt] 8 rows omitted (millis 12251..12951): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 1000 counts
+13051,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0110
+# [excerpt] 2 rows omitted (millis 13151..13251): only millis and/or a slew-limited duty ramp changed
+# LCD    : found at 0x3F
+14363,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 69 rows omitted (millis 14482..21263): only millis and/or a slew-limited duty ramp changed
+21363,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 99 rows omitted (millis 21463..31263): only millis and/or a slew-limited duty ramp changed
+31363,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 90 rows omitted (millis 31463..40363): only millis and/or a slew-limited duty ramp changed
+# LCD    : lost - looking again every 2 s
+40463,0.0,3000,100.00,1000,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0110
+# [excerpt] 4 rows omitted (millis 40563..40863): only millis and/or a slew-limited duty ramp changed
+# HX711: no valid data (5V_AUX off / not wired?) - force = NA, 118 bad reads
+40963,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0118
+# [excerpt] 3 rows omitted (millis 41063..41263): only millis and/or a slew-limited duty ramp changed
+41363,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0118
+# [excerpt] 99 rows omitted (millis 41463..51263): only millis and/or a slew-limited duty ramp changed
+51363,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0118
+# [excerpt] 23 rows omitted (millis 51463..53663): only millis and/or a slew-limited duty ramp changed
+53763,0.0,3000,100.00,NA,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0118
+
+=== SWEEP T40: tach 40 Hz (expect 1200 rpm), NTC 0 C, heated-probe pot 100/1023, knob 0 ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+# knob at zero: fan control enabled
+2534,0.0,0,0.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,NA,0x0014
+2635,0.0,0,0.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,NA,0x0014
+2734,0.0,0,0.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,NA,0x0014
+# [excerpt] 6 rows omitted (millis 2834..3334): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3434,0.0,1200,40.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 90 rows omitted (millis 3547..12434): only millis and/or a slew-limited duty ramp changed
+12534,0.0,1200,40.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 99 rows omitted (millis 12634..22434): only millis and/or a slew-limited duty ramp changed
+22534,0.0,1200,40.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 7 rows omitted (millis 22634..23234): only millis and/or a slew-limited duty ramp changed
+23334,0.0,1200,40.00,0,NA,100653.2,25.08,-6.68,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+
+=== SWEEP T60: tach 60 Hz (expect 1800 rpm), NTC 24 C, heated-probe pot 500 at boot, then stepped (every ~1.8 s real) to
+#   0, 25, 50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950, 1000, 1023 and back to 500 (ADC transfer curve) ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+# knob at zero: fan control enabled
+2535,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,NA,0x0014
+2636,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,NA,0x0014
+2735,0.0,0,0.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,NA,0x0014
+# [excerpt] 6 rows omitted (millis 2835..3335): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3435,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 49 rows omitted (millis 3548..8335): only millis and/or a slew-limited duty ramp changed
+8435,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,142,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 8535..9335): only millis and/or a slew-limited duty ramp changed
+9435,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,226,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 9535..10335): only millis and/or a slew-limited duty ramp changed
+10435,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,236,12.000,300.0,3600,1.1758,0.0000,0x0010
+10535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,310,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 10635..11435): only millis and/or a slew-limited duty ramp changed
+11535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 11635..12435): only millis and/or a slew-limited duty ramp changed
+12535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,479,12.000,300.0,3600,1.1758,0.0000,0x0010
+12635,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,647,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 12735..13535): only millis and/or a slew-limited duty ramp changed
+13635,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,816,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 13735..14635): only millis and/or a slew-limited duty ramp changed
+14735,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1153,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 14835..15635): only millis and/or a slew-limited duty ramp changed
+15735,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1489,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 15835..16735): only millis and/or a slew-limited duty ramp changed
+16835,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 16935..17735): only millis and/or a slew-limited duty ramp changed
+17835,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2163,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 17935..18835): only millis and/or a slew-limited duty ramp changed
+18935,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2500,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 19035..19835): only millis and/or a slew-limited duty ramp changed
+19935,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2760,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 20035..20835): only millis and/or a slew-limited duty ramp changed
+20935,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2866,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 21035..21935): only millis and/or a slew-limited duty ramp changed
+22035,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2961,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 4 rows omitted (millis 22135..22435): only millis and/or a slew-limited duty ramp changed
+22535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,2961,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 4 rows omitted (millis 22635..22935): only millis and/or a slew-limited duty ramp changed
+23035,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,3050,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 23135..23935): only millis and/or a slew-limited duty ramp changed
+24035,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,3133,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 24135..25035): only millis and/or a slew-limited duty ramp changed
+25135,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,3171,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 25235..26035): only millis and/or a slew-limited duty ramp changed
+26135,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 63 rows omitted (millis 26235..32435): only millis and/or a slew-limited duty ramp changed
+32535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 99 rows omitted (millis 32635..42435): only millis and/or a slew-limited duty ramp changed
+42535,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 63 rows omitted (millis 42635..48835): only millis and/or a slew-limited duty ramp changed
+48935,0.0,1800,60.00,0,NA,100653.2,25.08,18.20,1826,12.000,300.0,3600,1.1758,0.0000,0x0010
+
+=== SWEEP T80: tach 80 Hz (expect 2400 rpm), NTC 40 C, heated-probe pot 700 at boot, then 725, 750, 775, 788, 800, 825, 850, 875, 900, 700
+#   (the capture ends in a partly written row "22635,0"; it is in serial_full_R31/run_T80.txt, not in this excerpt) ===
+# ENR206 wind tunnel firmware - classic ESP32 DevKit V1
+# Arduino-ESP32 core 3.3.7
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : ok (0x76)
+# INA219 : ok (0x40)
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# tare: pending - waits for valid HX711 data (SW1 on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | servo <deg>
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags
+# HX711: valid data - auto-tare will run when the fan has been stopped 2 s
+# tare: averaging 10 HX711 samples, keep the model still and the fan off
+# knob at zero: fan control enabled
+2535,0.0,0,0.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,NA,0x0014
+2636,0.0,0,0.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,NA,0x0014
+2735,0.0,0,0.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,NA,0x0014
+# [excerpt] 6 rows omitted (millis 2835..3335): only millis and/or a slew-limited duty ramp changed
+# tare done: offset = 0 counts
+3435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 48 rows omitted (millis 3548..8235): only millis and/or a slew-limited duty ramp changed
+8335,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2580,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 8435..9235): only millis and/or a slew-limited duty ramp changed
+9335,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2641,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 9435..10335): only millis and/or a slew-limited duty ramp changed
+10435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2702,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 10535..11335): only millis and/or a slew-limited duty ramp changed
+11435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2733,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 8 rows omitted (millis 11535..12235): only millis and/or a slew-limited duty ramp changed
+12335,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2760,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 1 rows omitted (millis 12435..12435): only millis and/or a slew-limited duty ramp changed
+12535,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2760,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 7 rows omitted (millis 12635..13235): only millis and/or a slew-limited duty ramp changed
+13335,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2814,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 13435..14335): only millis and/or a slew-limited duty ramp changed
+14435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2866,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 14535..15335): only millis and/or a slew-limited duty ramp changed
+15435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2916,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 9 rows omitted (millis 15535..16335): only millis and/or a slew-limited duty ramp changed
+16435,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2961,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 10 rows omitted (millis 16535..17435): only millis and/or a slew-limited duty ramp changed
+17535,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,0.0000,0x0010
+# [excerpt] 49 rows omitted (millis 17635..22435): only millis and/or a slew-limited duty ramp changed
+22535,0.0,2400,80.00,0,NA,100653.2,25.08,33.93,2500,12.000,300.0,3600,1.1758,0.0000,0x0010

@@ -1,0 +1,35 @@
+# Wokwi for VS Code / wokwi-cli configuration (the wokwi.com web editor does not need this file).
+# Hand-over package copy: firmware paths point into 05_Firmware_and_Logger/compiled_binaries.
+# 1) Build the firmware:  python ../../05_Firmware_and_Logger/compile_firmware.py (binaries already in compiled_binaries/)
+#    (it uses --build-path, not --output-dir: the esp32 3.3.12 export hook fails on the apostrophe in this user path)
+# 2) Build the mock chips to WebAssembly (e.g. `wokwi-cli chip compile bmp280-mock.chip.c`) and put the .wasm files
+#    in chips/. They were NOT compiled to wasm in this repo; wokwi.com compiles them itself.
+# 3) diagram.json = section-12 test bench (Wokwi HX711 model); diagram_drag_steps.json = drag-step check
+#    (MOCK HX711 that follows the fan duty). Copy the one you want over diagram.json before running wokwi-cli.
+# R3.2: both diagrams carry U10 = a second bmp280-mock instance at 0x77 (attrs address 119, followPwm 1, offsetPa 4)
+#    whose pressure follows the GPIO25 duty; diagram_drag_steps.json also swaps the fixed tach clock for fan-tach-mock
+#    (rpm follows the duty and reads 0 when stopped, so the dp zero can be learnt). NOT run here: no wokwi-cli on this PC.
+[wokwi]
+version = 1
+firmware = '../../05_Firmware_and_Logger/compiled_binaries/ENR206_WindTunnel.ino.merged.bin'
+elf = '../../05_Firmware_and_Logger/compiled_binaries/ENR206_WindTunnel.ino.elf'
+
+[[chip]]
+name = 'bmp280-mock'
+binary = 'chips/bmp280-mock.chip.wasm'
+
+[[chip]]
+name = 'ina219-mock'
+binary = 'chips/ina219-mock.chip.wasm'
+
+[[chip]]
+name = 'hx711-drag-mock'
+binary = 'chips/hx711-drag-mock.chip.wasm'
+
+[[chip]]
+name = 'sw1-late-mock'
+binary = 'chips/sw1-late-mock.chip.wasm'
+
+[[chip]]
+name = 'fan-tach-mock'
+binary = 'chips/fan-tach-mock.chip.wasm'

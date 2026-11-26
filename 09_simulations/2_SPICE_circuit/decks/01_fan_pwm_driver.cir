@@ -1,0 +1,113 @@
+* 01 Fan PWM driver - ESP32 GPIO25 -> R1 1k -> Q1 2N2222A (R2 10k base pull-down) -> fan pin 4 (PWM in)
+*
+* Circuit (design/ELECTRICAL_NOTES.md): GPIO25 -> R1 1k -> Q1 base; R2 10k base-GND; emitter GND;
+* collector -> fan pin 4 (open collector). 25 kHz LEDC PWM, duty inverted in firmware.
+*
+* Models and assumptions
+*   Q1      : Q2N2222A, National Semiconductor model (models/2N2222A.lib, provenance stated there).
+*             A second copy of the stage uses the Zetex 2N2222A model as a model-sensitivity check.
+*   GPIO    : ideal 0/3.3 V pulse, 10 ns edges, 30 ohm series output resistance (assumed ESP32 drive
+*             at default strength; negligible against R1 = 1 k).
+*   Fan PWM input (Arctic P12 Pro manual / Intel 4-wire fan spec limits, as given by the project):
+*             open-circuit voltage up to 5.25 V, source current at most 5 mA, logic low < 0.8 V,
+*             frequency 25 kHz (21-28 kHz accepted). The fan's internal circuit is unknown, so two
+*             pull-up cases bracket it, both with 100 pF (fan input + cable, assumed):
+*               SPEC  : 5.25 V through 1.05 k  (5 mA short-circuit = strongest allowed pull-up;
+*                       worst case for Vce(sat) / V_low)
+*               WEAK  : 5.25 V through 10 k    (0.525 mA; worst case for the rising edge)
+*   Floating/reset: GPIO output high-Z (1 Tohm), or ESP32 internal pull-up (~45 k assumed) to 3.3 V.
+*
+* Outputs (written to the working directory = SPICE/out):
+*   01_fan_pwm_driver.raw (binary, one plot per case, in loop order: rp 1050 d10/50/90, rp 10000 d10/50/90,
+*   then 4 operating points), RESULT lines in 01_fan_pwm_driver.log.
+
+.include ../models/2N2222A.lib
+
+* ---- ESP32 GPIO25 -------------------------------------------------------------
+VG   gsrc 0 PULSE(0 3.3 2u 10n 10n 20u 40u)
+RGO  gsrc gpio 30
+
+* ---- Q1 stage, primary model (National Q2N2222A) -------------------------------
+R1   gpio b1 1k
+R2   b1 0 10k
+VIB  b1 bq 0
+Q1   cq bq 0 Q2N2222A
+VIC  fanpwm cq 0
+VPU  pu 0 DC 5.25
+RPU  pu fanpwm 1.05k
+CIN  fanpwm 0 100p
+
+* ---- identical stage with the Zetex 2N2222A model (cross-check), own GPIO source -------------
+VGZ  gsrcz 0 PULSE(0 3.3 2u 10n 10n 20u 40u)
+RGOZ gsrcz gpioz 30
+R1Z  gpioz b1z 1k
+R2Z  b1z 0 10k
+VIBZ b1z bqz 0
+Q1Z  cqz bqz 0 Q2N2222A_ZTX
+VICZ fanz cqz 0
+RPUZ pu fanz 1.05k
+CINZ fanz 0 100p
+
+.control
+set appendwrite
+set filetype=binary
+option numdgt=7
+
+* period 40 us; third period starts at 82 us (2 us delay + 2 periods)
+* rp = fan pull-up resistance: 1050 = SPEC (5 mA short-circuit), 10000 = WEAK
+foreach rp 1050 10000
+  alter rpu = $rp
+  alter rpuz = $rp
+  foreach d 10 50 90
+    let tw = $d/100*40e-6
+    alter @vg[pulse]  = [ 0 3.3 2u 10n 10n $&tw 40u ]
+    alter @vgz[pulse] = [ 0 3.3 2u 10n 10n $&tw 40u ]
+    * saved window 40-122 us (2 us lead-in + periods 2 and 3); max step 4 ns
+    tran 4n 122u 40u 4n
+    * levels in the 3rd period: low near end of GPIO-high, high near end of GPIO-low
+    let tlo = 82e-6 + 0.9*tw
+    let thi = 82e-6 + tw + 0.95*(40e-6 - tw)
+    meas tran vlow   find v(fanpwm) at=$&tlo
+    meas tran vhigh  find v(fanpwm) at=$&thi
+    meas tran ib_on  find i(vib)    at=$&tlo
+    meas tran ic_on  find i(vic)    at=$&tlo
+    meas tran ig_on  find i(vg)     at=$&tlo
+    meas tran vbe_on find v(b1)     at=$&tlo
+    meas tran vlowz  find v(fanz)   at=$&tlo
+    meas tran ibz_on find i(vibz)   at=$&tlo
+    echo "RESULT fan.rp{$rp}.d{$d}.vlow $&vlow"
+    echo "RESULT fan.rp{$rp}.d{$d}.vhigh $&vhigh"
+    echo "RESULT fan.rp{$rp}.d{$d}.ib_on $&ib_on"
+    echo "RESULT fan.rp{$rp}.d{$d}.ic_on $&ic_on"
+    echo "RESULT fan.rp{$rp}.d{$d}.igpio_on $&ig_on"
+    echo "RESULT fan.rp{$rp}.d{$d}.vbe_on $&vbe_on"
+    echo "RESULT fan.rp{$rp}.d{$d}.vlow_zetex $&vlowz"
+    echo "RESULT fan.rp{$rp}.d{$d}.ib_on_zetex $&ibz_on"
+    write 01_fan_pwm_driver.raw v(gpio) v(b1) v(fanpwm) i(vib) i(vic) v(fanz) i(vibz)
+  end
+end
+
+* ---- GPIO floating / reset cases, DC operating point ------------------------------------------
+foreach rp 1050 10000
+  alter rpu = $rp
+  * (a) GPIO output high-Z: only R2 acts on the base
+  alter @vg[pulse] = [ 0 0 0 1n 1n 1 2 ]
+  alter rgo = 1e12
+  op
+  echo "RESULT fan.rp{$rp}.float.vfan $&v(fanpwm)"
+  echo "RESULT fan.rp{$rp}.float.vbase $&v(b1)"
+  echo "RESULT fan.rp{$rp}.float.ic $&i(vic)"
+  write 01_fan_pwm_driver.raw
+  * (b) ESP32 internal pull-up (~45 k assumed) to 3.3 V enabled during reset
+  alter @vg[pulse] = [ 3.3 3.3 0 1n 1n 1 2 ]
+  alter rgo = 45k
+  op
+  echo "RESULT fan.rp{$rp}.pullup45k.vfan $&v(fanpwm)"
+  echo "RESULT fan.rp{$rp}.pullup45k.vbase $&v(b1)"
+  echo "RESULT fan.rp{$rp}.pullup45k.ic $&i(vic)"
+  write 01_fan_pwm_driver.raw
+  alter rgo = 30
+end
+quit
+.endc
+.end

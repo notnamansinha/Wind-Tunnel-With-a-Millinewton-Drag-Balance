@@ -1,0 +1,6 @@
+{
+  "name": "MOCK SW1 late (LCD 0x3F + HX711)",
+  "author": "ENR206 (test stimulus: unpowered until 12 s, off again at 40 s)",
+  "pins": ["VCC", "GND", "SCL", "SDA", "SCK", "DOUT"],
+  "controls": []
+}
