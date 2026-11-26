@@ -1,0 +1,50 @@
+section,item,qty,vendor,vendor_id_or_SKU,price_inr_31Oct2026,link,in_final_build,used_for
+4 Electronics,Arctic P12 Pro ACFAN00305A,1 pcs,Amazon.in,B0DJDC74BP,779,https://www.amazon.in/dp/B0DJDC74BP,yes,"FAN1. Sold by Clicktech Retail, M.R.P. Rs 1,999."
+2 Mechanical parts,"paper straws 6 x 200 mm, 200 pcs",1 pack,Amazon.in,B08YWF144F,239,https://www.amazon.in/dp/B08YWF144F,no (plastic straws used: paper swells with moisture),"Listing: 6 mm x 200 mm (200), seller Inn Mart. 5 cells of 38 mm per straw."
+2 Mechanical parts,120 GSM fibreglass net,1 roll,Amazon.in,B0FJGCMFDD,169,https://www.amazon.in/dp/B0FJGCMFDD,yes,"Listing: grey, 4 ft x 3 ft (1.22 x 0.91 m), seller maha shiva enterprises."
+4b Power + wiring,RIVER FOX 12 V 2 A 5.5 x 2.1 mm adapter,1 pcs,Amazon.in,B08QSHWJVQ,250,https://www.amazon.in/dp/B08QSHWJVQ,no (bench supply used),Feeds J1. Bullets do not state polarity: check centre-positive with a meter first.
+4 Electronics,LM2596,2 pcs,Amazon.in,B0BHNTGF23,196,https://www.amazon.in/dp/B0BHNTGF23,yes (1 of 2),"U2, 12 V to 5.0 V (1 used, 1 spare)."
+4 Electronics,"BMP280 GY-BMP280 6-pin, pack of 2 (Robodo BE0033)",1 pack of 2,Amazon.in,B07DDJ3MFX,111,https://www.amazon.in/dp/B07DDJ3MFX,yes (BMP180 boards received),"Arrived as 2 x BMP180 (GY-68), which the firmware needs: one in the settling-chamber pod, one in the balance-box pod, both at 0x77 on separate I2C buses. Buy boards sold as BMP180."
+4b Power + wiring,DC jack screw-terminal pair,1 pair,Robu.in,31471,29,https://robu.in/product/male-female-2-15-5mm-dc-power-jack-adapter-connector-plug-cctv-camera/,no,"J1. Male + female 2.1 x 5.5 mm, screwdriver terminals, SKU 31471."
+4b Power + wiring,1 A 5x20 fuse,3 pcs,Robu.in,615179,27,https://robu.in/product/520mm-250v-1a-glass-tube-fuse-pack-of-10/,no,"F1 + 2 spares. 5 x 20 mm 250 V 1 A glass, fast-acting; 1 per qty (URL says pack of 10), SKU 615179."
+4b Power + wiring,PCB 5x20 fuse holder with lid,1 pcs,Robu.in,R260423,19,https://robu.in/product/520mm-fuse-holder-hq-with-lid/,no,"FH1 on the perfboard. 5x20 mm PCB fuse holder HQ with lid, 6.3 A, SKU R260423."
+4b Power + wiring,1N5822,1 pcs,Robu.in,579817,8,https://robu.in/product/1n5822-1w-schottky-diode-pack-of-10/,no,D1. Page title says pack of 10 but 'Package includes 1 x' at Rs 8; SKU 579817.
+4b Power + wiring,KCD1-101,1 pcs,Robu.in,R132455,9,https://robu.in/product/kcd1-101-spst-mini-rocker-switch-2pinon-off/,no,"SW1. Daier KCD1-101 SPST 2-pin, SKU R132455."
+4 Electronics,4-ch bidirectional level converter (10 k pull-ups),1 pcs,Robu.in,16919,39,https://robu.in/product/level-converter-4-channel/,yes,U3. SKU 16919. The page text does not state the pull-up value (10 k per the team).
+4 Electronics,"2N2222A (ALJ, E-B-C)",1 pcs,Robu.in,R217530,2.37,https://robu.in/product/2n2222a-338-alj-to-92-bipolar-bjt-rohs/,no,"Q1. 2N2222A-338 ALJ TO-92, SKU R217530. Pinout not on the page: E-B-C per the team, check with a meter."
+4 Electronics,metal-film resistor 1 k,1 pcs,Robu.in,582209,0.39,https://robu.in/product/1k-ohm-0-25w-metal-film-resistor-pack-of-100/,no,"0.25 W 1 %, sold singly, SKU 582209."
+4 Electronics,metal-film resistor 10 k,4 pcs,Robu.in,582314,1.56,https://robu.in/product/10k-ohm-0-25w-metal-film-resistor-pack-of-100/,yes (2 of 4),"0.25 W 1 %, sold singly, SKU 582314."
+4 Electronics,metal-film resistor 4.7 k,4 pcs,Robu.in,582448,1.4,https://robu.in/product/4-7k-ohm-0-25w-metal-film-resistor-pack-of-100/,no,"0.25 W 1 %, sold singly, SKU 582448."
+4 Electronics,metal-film resistor 47 k,1 pcs,Robu.in,583934,0.39,https://robu.in/product/47k-ohm-0-25w-metal-film-resistor-pack-of-100/,no,"0.25 W 1 %, sold singly, SKU 583934."
+4 Electronics,Murata 0.1 uF,3 pcs,Robu.in,R181521,51,https://robu.in/product/rder71h104k0k1h03b-murata-multilayer-ceramic-capacitor-0-1-%c2%b5f-50-v-%c2%b1-10-radial-leaded-x7r-5-mm/,yes (1 of 3),"RDER71H104K0K1H03B, 50 V X7R radial 5 mm, SKU R181521."
+4 Electronics,Rubycon 100 uF 25 V,1 pcs,Robu.in,,2.58,https://robu.in/product/25yxj100mffct15x11-rubycon-100uf-25v-400m%cf%89100khz-%c2%b120-250ma100khz-plugind5xl11mm-aluminum-electrolytic-capacitors-leaded-rohs/,recommended (not fitted yet),C1. Rubycon 25YXJ100M 5 x 11 mm; page shows a bag MOQ but the quantity box accepts 1 at Rs 2.58. Bend the 2 mm leads to 
+4 Electronics,10 k pot,1 pcs,Robu.in,,29,https://robu.in/product/10k-ohm-3pin-15mm-shaft-potentiometer-pack-of-3/,no,"RV1. 10 k, 3-pin, 15 mm shaft, 1 piece per quantity (ignore 'pack of 3' in the address). Taper not stated: B10K expected"
+4 Electronics,HaiWang MF58 10 k B3950 NTC,1 pcs,Robu.in,R211389,30,https://robu.in/product/haiwang-mf58-10k-3950-1-ntc-thermistor-temperature-sensor/,yes,"RT1. 1 %, glass, SKU R211389."
+4 Electronics,INA219 CJMCU-219 (0.1 ohm),1 pcs,Robu.in,421237,139,https://robu.in/product/cjmcu-219-ina219-i2c-interface-no-drift-bi-directional-current-power-monitoring-sensor-module/,no,"U7. 0.1 ohm 1 % 2 W shunt, SKU 421237."
+4b Power + wiring,1x40 header,1 pcs,Robu.in,,8,https://robu.in/product/1x40-berg-strip-male-connector/,no,"J2 (cut 4 pins). 1x40 2.54 mm berg strip, 1 strip per quantity."
+4b Power + wiring,5x7 cm PCB,1 pcs,Robu.in,R264391,39,https://robu.in/product/single-side-prototype-paper-copper-pcb-universal-experiment-matrix-circuit-board-5x7cm-brand/,no,"12 V side board. Single-side copper, 1.5 mm holes, SKU R264391."
+4b Power + wiring,M-F jumpers 30 cm x40,1 set of 40,Robu.in,31328,71,https://robu.in/product/male-to-female-jumper-wires-40-pin-30cm/,yes,SKU 31328.
+4b Power + wiring,M-M jumpers 20 cm x20 (2 packs = 40),2 pack of 20,Robu.in,,58,https://robu.in/product/bread-board-jumper-wire-20-cm-x-20-male-to-male/,yes,The 40-pc M-M listing was out of stock on 31-Oct; 2 x 20-pc packs (in stock) give the 40 wires (25 needed).
+4b Power + wiring,140-pc 22 AWG U-kit,1 kit,Robu.in,28362,109,https://robu.in/product/140-pcs-u-shape-solderless-breadboard-jumper-cable-wire-kit/,yes,"U-shape solid 22 AWG links, SKU 28362."
+4b Power + wiring,silicone 22 AWG red 2 m,2 m,Robu.in,1824998,50,https://robu.in/product/high-quality-ultra-flexible-22awg-silicone-wire-1000m-red/,yes,"1 qty = 1 m (page note), SKU 1824998. 12 V leads."
+4b Power + wiring,silicone 22 AWG black 2 m,2 m,Robu.in,1824995,50,https://robu.in/product/high-quality-ultra-flexible-22awg-silicone-wire-1000m-black/,yes,"1 qty = 1 m (page note), SKU 1824995. 12 V leads."
+3 Fasteners + consumables,M3 x 6 heat-set inserts x25,1 pack of 25,Robu.in,261224,91,https://robu.in/product/m3-x-6-mm-brass-heat-set-knurl-threaded-round-insert-nut-25-pcs/,yes,"Brass, 25 pcs per pack, SKU 261224."
+4 Electronics,ESP32 DevKit V1 30-pin micro-USB,1 pcs,Owned,,,,yes,U1.
+4 Electronics,"JHD162A 16x2 LCD + black ""MH"" PCF8574 I2C backpack (0x27/0x3F, has pull-ups)",1 pcs,Owned,,,,yes,"DS1. Backpack pull-ups present, so the 4.7 k DNP pull-ups stay unfitted."
+4 Electronics,green HX711 module 4 pins VCC/SCK/DT/GND,1 pcs,Owned,,,,yes,U4.
+4 Electronics,GY-521 MPU6050,1 pcs,Owned,,,,yes,U6.
+4 Electronics,SG90 (optional),1 pcs,Owned,,,,"no (optional, not fitted)",Optional servo; not fitted in the finished tunnel.
+4 Electronics,830-point breadboard,2 pcs,Owned,,,,yes,The ESP32 straddles both boards (Step 22).
+4 Electronics,"1 kg bar load cell (80 x 12.7 x 12.7, red/black/green/white)",1 pcs,Owned,,,,yes,"LC1. Identified: 1 kg bar cell, red E+, black E-, green S+, white S-; caliper values not needed: P03 / P08 are UNIVERSAL"
+3 Fasteners + consumables,"M3/M4 screws, nuts, washers",1 stock,Owned,,,,yes,Supplies lists the screws you need (and the ones you only need if you bolt instead of gluing).
+3 Fasteners + consumables,glue,1 stock,Owned,,,,yes,
+3 Fasteners + consumables,tapes,1 stock,Owned,,,,yes,R3.2: also seals every flange seam (no gasket tape).
+2 Mechanical parts,rubber feet,1 stock,Owned,,,,yes,
+2 Mechanical parts,Ø2 rod,1 stock,Owned,,,,yes,Sting rod is cut from it.
+4b Power + wiring,USB cable,1 pcs,Owned,,,,yes,"Micro-USB, must carry data."
+3 Fasteners + consumables,"thread, small masses 0.1-5 g, 80 gsm paper (calibration / stop gauge)",1 stock,Owned / borrowed,,,,yes,Not bought: owned or borrowed from the lab.
+1 Sheet stock (pick ONE build),3 mm acrylic / MDF from the lab,1 stock,Lab,,,,yes,Tinkering Lab sheet stock.
+1 Sheet stock,"3 mm cast acrylic A3 (red body, 8 sheets + clear, 1 sheet)",9 sheets,University Tinkering Lab,,,,yes,laser-cut structure
+1 Sheet stock,PLA filament,~150 g,University Tinkering Lab,,,,yes,printed parts
+2 Mechanical parts,"Plastic drinking straws, 6 mm x 200 mm",106 (pack of 200),local shop,,,,yes,"honeycomb, 529 cells of 38 mm"
+Equipment,"Bench DC power supply 12.0 V, 1 A limit",1,University lab,,,,yes,fan + LM2596
