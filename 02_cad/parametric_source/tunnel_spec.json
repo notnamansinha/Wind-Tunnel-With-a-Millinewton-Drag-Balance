@@ -1,0 +1,8712 @@
+{
+ "params": {
+  "t_sheet": {
+   "value": 3.0,
+   "unit": "mm",
+   "comment": "Sheet thickness: 3 mm clear acrylic (MDF set: 3 mm MDF)"
+  },
+  "axis_height": {
+   "value": 120.0,
+   "unit": "mm",
+   "comment": "Tunnel centreline height above base underside"
+  },
+  "test_side": {
+   "value": 70.0,
+   "unit": "mm",
+   "comment": "Test section internal side (thesis eq. 20-21 on the \u00d8117 fan bore)"
+  },
+  "inlet_side": {
+   "value": 140.0,
+   "unit": "mm",
+   "comment": "Settling chamber side h_tot (eq. 1, CR 4)"
+  },
+  "exit_side": {
+   "value": 98.99,
+   "unit": "mm",
+   "comment": "Diffuser exit side (eq. 19, AR 2)"
+  },
+  "settling_len": {
+   "value": 70.0,
+   "unit": "mm",
+   "comment": "Settling chamber wall length (eq. 31)"
+  },
+  "contraction_len": {
+   "value": 164.66,
+   "unit": "mm",
+   "comment": "Contraction wall length (eq. 3, 12 deg)"
+  },
+  "test_len": {
+   "value": 140.0,
+   "unit": "mm",
+   "comment": "Test section wall length (2 x side, thesis 4.1)"
+  },
+  "diffuser_len": {
+   "value": 165.71,
+   "unit": "mm",
+   "comment": "Diffuser wall length (eq. 18, 5 deg)"
+  },
+  "straw_len": {
+   "value": 38.0,
+   "unit": "mm",
+   "comment": "Straw cell length (eq. 4, L/D 7)"
+  },
+  "flange_land": {
+   "value": 15.0,
+   "unit": "mm",
+   "comment": "Flange width outside the duct walls"
+  },
+  "fan_hole_pitch": {
+   "value": 105.0,
+   "unit": "mm",
+   "comment": "120 mm fan mounting-hole pitch"
+  }
+ },
+ "parts": {
+  "M05": {
+   "id": "M05",
+   "name": "Flange 140 (settling / contraction)",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -88.0,
+     -88.0
+    ],
+    [
+     88.0,
+     -88.0
+    ],
+    [
+     88.0,
+     88.0
+    ],
+    [
+     -88.0,
+     88.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       -70.0,
+       -70.0
+      ],
+      [
+       70.0,
+       -70.0
+      ],
+      [
+       70.0,
+       70.0
+      ],
+      [
+       -70.0,
+       70.0
+      ]
+     ],
+     "layer": "CUT",
+     "note": "air opening 140.00 sq"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M05",
+     "pos": [
+      -85.0,
+      -85.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued to the end edges of the duct walls. Inlet (with M06 + mesh) and joint J1 (two M05 + turbulence mesh): 8 x M3 x 12 + washer + nut each (16 bolts), the mesh pulled taut and clamped dry between the faces; tape the outside seam.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Settling chamber",
+   "simple_dims": [
+    {
+     "p1": [
+      -80.5,
+      -80.5
+     ],
+     "p2": [
+      80.5,
+      -80.5
+     ],
+     "kind": "h",
+     "off": -8,
+     "label": "hole spacing 161.00"
+    },
+    {
+     "p1": [
+      -70.0,
+      70.0
+     ],
+     "p2": [
+      70.0,
+      70.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "opening 140.00"
+    }
+   ]
+  },
+  "M12": {
+   "id": "M12",
+   "name": "Flange 70 (test section joints)",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -53.0,
+     -53.0
+    ],
+    [
+     53.0,
+     -53.0
+    ],
+    [
+     53.0,
+     53.0
+    ],
+    [
+     -53.0,
+     53.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       -35.0,
+       -35.0
+      ],
+      [
+       35.0,
+       -35.0
+      ],
+      [
+       35.0,
+       35.0
+      ],
+      [
+       -35.0,
+       35.0
+      ]
+     ],
+     "layer": "CUT",
+     "note": "air opening 70.00 sq"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -45.5,
+      -45.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      45.5,
+      -45.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      45.5,
+      45.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -45.5,
+      45.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M12",
+     "pos": [
+      -50.0,
+      -50.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued to the end edges of the duct walls; joints J2 and J3 bolted dry with 4 x M3 x 12 + washer + nut each; tape the outside seam. The two UPPER bolts of J2 and J3 go head toward the lid (inside the lid's corner notches).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Test section",
+   "simple_dims": [
+    {
+     "p1": [
+      -45.5,
+      -45.5
+     ],
+     "p2": [
+      45.5,
+      -45.5
+     ],
+     "kind": "h",
+     "off": -8,
+     "label": "hole spacing 91.00"
+    },
+    {
+     "p1": [
+      -35.0,
+      35.0
+     ],
+     "p2": [
+      35.0,
+      35.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "opening 70.00"
+    }
+   ]
+  },
+  "M18": {
+   "id": "M18",
+   "name": "Flange 98.99 (diffuser exit)",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -73.5,
+     -73.5
+    ],
+    [
+     73.5,
+     -73.5
+    ],
+    [
+     73.5,
+     73.5
+    ],
+    [
+     -73.5,
+     73.5
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       49.495,
+       49.150376886872195
+      ],
+      [
+       50.65490183880804,
+       48.39565927637994
+      ],
+      [
+       51.989288091123264,
+       48.029074665560664
+      ],
+      [
+       53.371970564076385,
+       48.08528966574427
+      ],
+      [
+       54.67219386186556,
+       48.55898822299735
+      ],
+      [
+       55.767000461517284,
+       49.40537433855953
+      ],
+      [
+       56.55285837136742,
+       50.54440826816101
+      ],
+      [
+       56.955451785685824,
+       51.86837559782018
+      ],
+      [
+       56.93670886783166,
+       53.25207341536841
+      ],
+      [
+       56.498402069318885,
+       54.56465030745317
+      ],
+      [
+       55.68198051533946,
+       55.68198051533946
+      ],
+      [
+       54.56465030745317,
+       56.498402069318885
+      ],
+      [
+       53.25207341536841,
+       56.93670886783166
+      ],
+      [
+       51.86837559782018,
+       56.955451785685824
+      ],
+      [
+       50.54440826816101,
+       56.55285837136742
+      ],
+      [
+       49.40537433855953,
+       55.767000461517284
+      ],
+      [
+       48.55898822299735,
+       54.672193861865566
+      ],
+      [
+       48.08528966574427,
+       53.371970564076385
+      ],
+      [
+       48.029074665560664,
+       51.989288091123264
+      ],
+      [
+       48.39565927637994,
+       50.65490183880804
+      ],
+      [
+       49.150376886872195,
+       49.495
+      ],
+      [
+       -49.150376886872195,
+       49.495
+      ],
+      [
+       -48.39565927637994,
+       50.65490183880804
+      ],
+      [
+       -48.029074665560664,
+       51.989288091123264
+      ],
+      [
+       -48.08528966574427,
+       53.371970564076385
+      ],
+      [
+       -48.55898822299735,
+       54.67219386186556
+      ],
+      [
+       -49.40537433855953,
+       55.767000461517284
+      ],
+      [
+       -50.54440826816101,
+       56.55285837136742
+      ],
+      [
+       -51.86837559782018,
+       56.955451785685824
+      ],
+      [
+       -53.25207341536841,
+       56.93670886783166
+      ],
+      [
+       -54.56465030745317,
+       56.498402069318885
+      ],
+      [
+       -55.68198051533946,
+       55.68198051533946
+      ],
+      [
+       -56.498402069318885,
+       54.56465030745317
+      ],
+      [
+       -56.93670886783166,
+       53.25207341536841
+      ],
+      [
+       -56.955451785685824,
+       51.86837559782018
+      ],
+      [
+       -56.55285837136742,
+       50.54440826816101
+      ],
+      [
+       -55.767000461517284,
+       49.40537433855953
+      ],
+      [
+       -54.672193861865566,
+       48.55898822299735
+      ],
+      [
+       -53.371970564076385,
+       48.08528966574427
+      ],
+      [
+       -51.989288091123264,
+       48.029074665560664
+      ],
+      [
+       -50.65490183880804,
+       48.39565927637994
+      ],
+      [
+       -49.495,
+       49.150376886872195
+      ],
+      [
+       -49.495000000000005,
+       -49.15037688687219
+      ],
+      [
+       -50.654901838808044,
+       -48.39565927637993
+      ],
+      [
+       -51.98928809112327,
+       -48.02907466556066
+      ],
+      [
+       -53.37197056407639,
+       -48.08528966574426
+      ],
+      [
+       -54.672193861865566,
+       -48.55898822299734
+      ],
+      [
+       -55.76700046151729,
+       -49.405374338559525
+      ],
+      [
+       -56.55285837136743,
+       -50.544408268161
+      ],
+      [
+       -56.95545178568583,
+       -51.868375597820176
+      ],
+      [
+       -56.93670886783167,
+       -53.2520734153684
+      ],
+      [
+       -56.49840206931889,
+       -54.564650307453164
+      ],
+      [
+       -55.68198051533947,
+       -55.681980515339454
+      ],
+      [
+       -54.56465030745318,
+       -56.49840206931888
+      ],
+      [
+       -53.252073415368415,
+       -56.936708867831655
+      ],
+      [
+       -51.86837559782019,
+       -56.95545178568582
+      ],
+      [
+       -50.544408268161014,
+       -56.552858371367414
+      ],
+      [
+       -49.40537433855954,
+       -55.76700046151728
+      ],
+      [
+       -48.55898822299736,
+       -54.67219386186556
+      ],
+      [
+       -48.08528966574428,
+       -53.37197056407638
+      ],
+      [
+       -48.02907466556067,
+       -51.98928809112326
+      ],
+      [
+       -48.395659276379945,
+       -50.65490183880803
+      ],
+      [
+       -49.1503768868722,
+       -49.49499999999999
+      ],
+      [
+       49.15037688687219,
+       -49.495000000000005
+      ],
+      [
+       48.39565927637993,
+       -50.654901838808044
+      ],
+      [
+       48.02907466556066,
+       -51.98928809112327
+      ],
+      [
+       48.08528966574426,
+       -53.37197056407639
+      ],
+      [
+       48.55898822299734,
+       -54.672193861865566
+      ],
+      [
+       49.405374338559525,
+       -55.76700046151729
+      ],
+      [
+       50.544408268161,
+       -56.55285837136743
+      ],
+      [
+       51.868375597820176,
+       -56.95545178568583
+      ],
+      [
+       53.2520734153684,
+       -56.93670886783167
+      ],
+      [
+       54.564650307453164,
+       -56.49840206931889
+      ],
+      [
+       55.681980515339454,
+       -55.68198051533947
+      ],
+      [
+       56.49840206931888,
+       -54.56465030745318
+      ],
+      [
+       56.936708867831655,
+       -53.252073415368415
+      ],
+      [
+       56.95545178568582,
+       -51.86837559782019
+      ],
+      [
+       56.552858371367414,
+       -50.544408268161014
+      ],
+      [
+       55.76700046151728,
+       -49.40537433855954
+      ],
+      [
+       54.67219386186556,
+       -48.55898822299736
+      ],
+      [
+       53.37197056407638,
+       -48.08528966574428
+      ],
+      [
+       51.98928809112326,
+       -48.02907466556067
+      ],
+      [
+       50.65490183880803,
+       -48.395659276379945
+      ],
+      [
+       49.49499999999999,
+       -49.1503768868722
+      ]
+     ],
+     "layer": "CUT",
+     "note": "air opening 98.99 sq + 4 x \u00d89 fan-screw reliefs"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 clearance"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M18",
+     "pos": [
+      -70.5,
+      -70.5
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued to the diffuser exit; bolted dry to the fan plate M25 with 8 x M3 x 12; tape the outside seam. The 4 corner reliefs (\u00d89) take the button heads of the fan screws: fit the fan to M25 first, then bolt M25 on; press Blu-Tack into the reliefs.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Diffuser",
+   "simple_dims": [
+    {
+     "p1": [
+      -66.0,
+      -66.0
+     ],
+     "p2": [
+      66.0,
+      -66.0
+     ],
+     "kind": "h",
+     "off": -8,
+     "label": "hole spacing 132.00"
+    },
+    {
+     "p1": [
+      -49.495,
+      49.495
+     ],
+     "p2": [
+      49.495,
+      49.495
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "opening 98.99"
+    }
+   ]
+  },
+  "M06": {
+   "id": "M06",
+   "name": "Inlet retainer frame",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -88.0,
+     -88.0
+    ],
+    [
+     88.0,
+     -88.0
+    ],
+    [
+     88.0,
+     88.0
+    ],
+    [
+     -88.0,
+     88.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       -70.0,
+       -70.0
+      ],
+      [
+       70.0,
+       -70.0
+      ],
+      [
+       70.0,
+       70.0
+      ],
+      [
+       -70.0,
+       70.0
+      ]
+     ],
+     "layer": "CUT",
+     "note": "opening 140 sq, flush with the duct"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      -80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      80.5
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      -80.5,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      80.5,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M06 INLET",
+     "pos": [
+      -85.0,
+      -85.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Clamps the inlet fibreglass mesh against flange M05 (8 x M3 x 12, dry joint, seam taped outside); opening flush with the duct, the mesh stops the straws falling out forward.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Settling chamber",
+   "simple_dims": [
+    {
+     "p1": [
+      -80.5,
+      -80.5
+     ],
+     "p2": [
+      80.5,
+      -80.5
+     ],
+     "kind": "h",
+     "off": -8,
+     "label": "hole spacing 161.0"
+    },
+    {
+     "p1": [
+      -70.0,
+      70.0
+     ],
+     "p2": [
+      70.0,
+      70.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "opening 140"
+    }
+   ]
+  },
+  "M25": {
+   "id": "M25",
+   "name": "Fan mounting plate",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -73.5,
+     -73.5
+    ],
+    [
+     73.5,
+     -73.5
+    ],
+    [
+     73.5,
+     73.5
+    ],
+    [
+     -73.5,
+     73.5
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      0,
+      0
+     ],
+     "d": 117.0,
+     "layer": "CUT",
+     "note": "fan air opening \u00d8117 (Arctic cut-out)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -52.5,
+      -52.5
+     ],
+     "d": 4.3,
+     "layer": "CUT",
+     "note": "fan screw M4"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -52.5,
+      52.5
+     ],
+     "d": 4.3,
+     "layer": "CUT",
+     "note": "fan screw M4"
+    },
+    {
+     "type": "circle",
+     "c": [
+      52.5,
+      -52.5
+     ],
+     "d": 4.3,
+     "layer": "CUT",
+     "note": "fan screw M4"
+    },
+    {
+     "type": "circle",
+     "c": [
+      52.5,
+      52.5
+     ],
+     "d": 4.3,
+     "layer": "CUT",
+     "note": "fan screw M4"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      -66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      66.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      -66.0,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    },
+    {
+     "type": "circle",
+     "c": [
+      66.0,
+      0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "to M18, M3"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M25 FAN PLATE",
+     "pos": [
+      -70.5,
+      -70.5
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Fan section of the thesis (4.6): the \u00d8117 fan bore is larger than the 99 mm diffuser exit, so the fan sits on its own plate.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Fan stack",
+   "simple_dims": [
+    {
+     "p1": [
+      -52.5,
+      -52.5
+     ],
+     "p2": [
+      52.5,
+      -52.5
+     ],
+     "kind": "h",
+     "off": -14,
+     "label": "fan holes 105"
+    },
+    {
+     "p1": [
+      -66.0,
+      66.0
+     ],
+     "p2": [
+      66.0,
+      66.0
+     ],
+     "kind": "h",
+     "off": 8,
+     "label": "M3 holes 132.00"
+    }
+   ]
+  },
+  "M07": {
+   "id": "M07",
+   "name": "Settling chamber top / bottom",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     70.0,
+     0
+    ],
+    [
+     70.0,
+     146.0
+    ],
+    [
+     0,
+     146.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M07",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      12,
+      71.0
+     ],
+     "h": 5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Covers the side walls (butt joint).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Settling chamber",
+   "simple_dims": []
+  },
+  "M08": {
+   "id": "M08",
+   "name": "Settling chamber side",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     70.0,
+     0
+    ],
+    [
+     70.0,
+     140.0
+    ],
+    [
+     0,
+     140.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      54.0,
+      70.0
+     ],
+     "d": 2.0,
+     "layer": "CUT",
+     "note": "\u00d82 static-pressure tap (the P10 pod sits over it on +Y; on the -Y copy tape it over outside)"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M08",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      6,
+      20
+     ],
+     "h": 5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "\u00d82 static tap at X 57, Z 120 for the BMP280 airspeed pair. Keep its inner edge sharp and burr-free (do not sand it); on the +Y wall the sealed P10 pod covers it, on the -Y wall cover it with tape from outside.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Settling chamber",
+   "simple_dims": []
+  },
+  "M09": {
+   "id": "M09",
+   "name": "Straw corner stop",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     12.0,
+     0
+    ],
+    [
+     0,
+     12.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [],
+   "status": "REVIEW",
+   "notes": "4 small triangles glued in the duct corners right behind the straws; the straw pack seats on them under suction (no wall steps).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Settling chamber",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      0
+     ],
+     "p2": [
+      12.0,
+      0
+     ],
+     "kind": "h",
+     "off": -5,
+     "label": "12"
+    },
+    {
+     "p1": [
+      0,
+      0
+     ],
+     "p2": [
+      0,
+      12.0
+     ],
+     "kind": "v",
+     "off": -5,
+     "label": "12"
+    }
+   ]
+  },
+  "R19": {
+   "id": "R19",
+   "name": "Straw pack 529 cells 6 x 38",
+   "kind": "solid",
+   "material": "Paper straws 6 x 200 mm cut into 38 mm cells",
+   "process": "Hand assembly",
+   "features": [
+    {
+     "op": "straws",
+     "n": 23,
+     "pitch": 6.0,
+     "od": 6.0,
+     "id": 5.4,
+     "h": 38.0,
+     "x0": -66.0,
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "529 straws in a 138 mm square bundle (one wrap of masking tape), porosity 0.855 on the whole section with a 0.3 mm wall; 6 mm straws are kept up to a 0.5 mm wall (porosity 0.767).",
+   "appearance": "Paper (White)",
+   "group": "Settling chamber",
+   "print": null
+  },
+  "M10": {
+   "id": "M10",
+   "name": "Contraction top / bottom",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     -73.0
+    ],
+    [
+     168.3386931159916,
+     -38.0
+    ],
+    [
+     168.3386931159916,
+     38.0
+    ],
+    [
+     0,
+     73.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M10",
+     "pos": [
+      3,
+      -8
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      69.1693465579958,
+      0
+     ],
+     "h": 5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Flat (slant) length 168.34 for an axial length 164.66 (wall angle 12.00 deg). Sand only the narrow end (at the 70 mm flange) to the wall angle; fill the small wedge at the wide end with cement. Covers the side panels.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Contraction",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      -73.0
+     ],
+     "p2": [
+      0,
+      73.0
+     ],
+     "kind": "v",
+     "off": -8,
+     "label": "146.00"
+    },
+    {
+     "p1": [
+      168.3386931159916,
+      -38.0
+     ],
+     "p2": [
+      168.3386931159916,
+      38.0
+     ],
+     "kind": "v",
+     "off": 8,
+     "label": "76.00"
+    }
+   ]
+  },
+  "M11": {
+   "id": "M11",
+   "name": "Contraction side",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     -70.0
+    ],
+    [
+     168.3386931159916,
+     -35.0
+    ],
+    [
+     168.3386931159916,
+     35.0
+    ],
+    [
+     0,
+     70.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M11",
+     "pos": [
+      3,
+      -8
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Fits between the top and bottom panels; flat length 168.34. Sand only the narrow end to the wall angle.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Contraction",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      -70.0
+     ],
+     "p2": [
+      0,
+      70.0
+     ],
+     "kind": "v",
+     "off": -8,
+     "label": "140.00"
+    },
+    {
+     "p1": [
+      168.3386931159916,
+      -35.0
+     ],
+     "p2": [
+      168.3386931159916,
+      35.0
+     ],
+     "kind": "v",
+     "off": 8,
+     "label": "70.00"
+    }
+   ]
+  },
+  "M16": {
+   "id": "M16",
+   "name": "Diffuser top / bottom",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     -38.0
+    ],
+    [
+     166.34274593441103,
+     -52.495
+    ],
+    [
+     166.34274593441103,
+     52.495
+    ],
+    [
+     0,
+     38.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M16",
+     "pos": [
+      3,
+      -8
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      68.17137296720551,
+      0
+     ],
+     "h": 5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Flat (slant) length 166.34 for an axial length 165.71 (wall angle 5.00 deg). Sand only the narrow end (at the 70 mm flange) to the wall angle; fill the small wedge at the wide end with cement. Covers the side panels.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Diffuser",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      -38.0
+     ],
+     "p2": [
+      0,
+      38.0
+     ],
+     "kind": "v",
+     "off": -8,
+     "label": "76.00"
+    },
+    {
+     "p1": [
+      166.34274593441103,
+      -52.495
+     ],
+     "p2": [
+      166.34274593441103,
+      52.495
+     ],
+     "kind": "v",
+     "off": 8,
+     "label": "104.99"
+    }
+   ]
+  },
+  "M17": {
+   "id": "M17",
+   "name": "Diffuser side",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     -35.0
+    ],
+    [
+     166.34274593441103,
+     -49.495
+    ],
+    [
+     166.34274593441103,
+     49.495
+    ],
+    [
+     0,
+     35.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M17",
+     "pos": [
+      3,
+      -8
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Fits between the top and bottom panels; flat length 166.34. Sand only the narrow end to the wall angle.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Diffuser",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      -35.0
+     ],
+     "p2": [
+      0,
+      35.0
+     ],
+     "kind": "v",
+     "off": -8,
+     "label": "70.00"
+    },
+    {
+     "p1": [
+      166.34274593441103,
+      -49.495
+     ],
+     "p2": [
+      166.34274593441103,
+      49.495
+     ],
+     "kind": "v",
+     "off": 8,
+     "label": "98.99"
+    }
+   ]
+  },
+  "M13": {
+   "id": "M13",
+   "name": "Test section floor",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "ACRYLIC (floor window)",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     140.0,
+     0
+    ],
+    [
+     140.0,
+     76.0
+    ],
+    [
+     0,
+     76.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      70.0,
+      38.0
+     ],
+     "d": 8.0,
+     "layer": "CUT",
+     "note": "sting hole (model station)"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M13 FLOOR",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      12,
+      36.0
+     ],
+     "h": 5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Clear acrylic in both builds (all four test-section sides clear, user decision 4 Nov 2026). Sting passes the \u00d88 hole without touching.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Test section",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      38.0
+     ],
+     "p2": [
+      70.0,
+      38.0
+     ],
+     "kind": "h",
+     "off": 10,
+     "label": "70 to hole centre"
+    }
+   ]
+  },
+  "M14": {
+   "id": "M14",
+   "name": "Test section side wall",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "ACRYLIC (both side walls)",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     140.0,
+     0
+    ],
+    [
+     140.0,
+     70.0
+    ],
+    [
+     0,
+     70.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M14",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Both side walls clear acrylic in both builds (all four test-section sides clear, user decision 4 Nov 2026).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Test section",
+   "simple_dims": []
+  },
+  "M15": {
+   "id": "M15",
+   "name": "Test section removable lid (window)",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "ACRYLIC (window)",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     3.5,
+     0
+    ],
+    [
+     135.5,
+     0
+    ],
+    [
+     135.5,
+     11.5
+    ],
+    [
+     139.0,
+     11.5
+    ],
+    [
+     139.0,
+     92.5
+    ],
+    [
+     135.5,
+     92.5
+    ],
+    [
+     135.5,
+     104.0
+    ],
+    [
+     3.5,
+     104.0
+    ],
+    [
+     3.5,
+     92.5
+    ],
+    [
+     0,
+     92.5
+    ],
+    [
+     0,
+     11.5
+    ],
+    [
+     3.5,
+     11.5
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      24.49999999999997,
+      34.0
+     ],
+     "d": 6.0,
+     "layer": "CUT",
+     "note": "ambient NTC port"
+    },
+    {
+     "type": "circle",
+     "c": [
+      39.49999999999997,
+      70.0
+     ],
+     "d": 6.0,
+     "layer": "CUT",
+     "note": "heated probe port (HOLD use)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      69.49999999999997,
+      52.0
+     ],
+     "d": 12.0,
+     "layer": "CUT",
+     "note": "anemometer port at the model station; P12 plug"
+    },
+    {
+     "type": "circle",
+     "c": [
+      9.499999999999972,
+      7.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 x 8 lid screw"
+    },
+    {
+     "type": "circle",
+     "c": [
+      9.499999999999972,
+      97.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 x 8 lid screw"
+    },
+    {
+     "type": "circle",
+     "c": [
+      129.49999999999997,
+      7.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 x 8 lid screw"
+    },
+    {
+     "type": "circle",
+     "c": [
+      129.49999999999997,
+      97.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "M3 x 8 lid screw"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M15 LID",
+     "pos": [
+      6,
+      13
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "LID  FLOW ->",
+     "pos": [
+      60,
+      60.0
+     ],
+     "h": 4.5,
+     "layer": "ENGRAVE"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Top window (thesis 5.4). Lifts straight off between the flanges (the corner notches clear the upper J2 / J3 bolt heads); 4 x M3 x 8 into heat-set inserts in the P07 blocks. It sits acrylic-on-acrylic on the wall tops (no foam under it: the 70 mm section height and the CFD stay exact); before each run tape the two long seams on the outside and the two 0.5 mm lid end gaps.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Test section",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      11.5
+     ],
+     "p2": [
+      0,
+      92.5
+     ],
+     "kind": "v",
+     "off": -8,
+     "label": "81 between notches"
+    },
+    {
+     "p1": [
+      0,
+      104.0
+     ],
+     "p2": [
+      3.5,
+      104.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "4 corner notches 3.5 x 11.5"
+    }
+   ]
+  },
+  "M19": {
+   "id": "M19",
+   "name": "Saddle - settling chamber",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -86.5,
+     3.0
+    ],
+    [
+     -86.5,
+     77.0
+    ],
+    [
+     -73.5,
+     77.0
+    ],
+    [
+     -73.5,
+     47.0
+    ],
+    [
+     73.5,
+     47.0
+    ],
+    [
+     73.5,
+     77.0
+    ],
+    [
+     86.5,
+     77.0
+    ],
+    [
+     86.5,
+     3.0
+    ],
+    [
+     66.0,
+     3.0
+    ],
+    [
+     66.0,
+     0
+    ],
+    [
+     54.0,
+     0
+    ],
+    [
+     54.0,
+     3.0
+    ],
+    [
+     -54.0,
+     3.0
+    ],
+    [
+     -54.0,
+     0
+    ],
+    [
+     -66.0,
+     0
+    ],
+    [
+     -66.0,
+     3.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M19",
+     "pos": [
+      -82.5,
+      6.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Tabs (12 x 3) locate in base slots 12.2 x 3.2. The duct sits straight in the cradle (0.5 mm side clearance, no liner); tack it with a few dots of hot glue.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": [
+    {
+     "p1": [
+      -73.5,
+      47.0
+     ],
+     "p2": [
+      73.5,
+      47.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "cradle 147.0"
+    },
+    {
+     "p1": [
+      73.5,
+      0
+     ],
+     "p2": [
+      73.5,
+      47.0
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "cradle floor 47.0"
+    },
+    {
+     "p1": [
+      54.0,
+      0
+     ],
+     "p2": [
+      66.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "tab 12 x 3"
+    }
+   ]
+  },
+  "M20": {
+   "id": "M20",
+   "name": "Saddle - test section",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -52.0,
+     3.0
+    ],
+    [
+     -52.0,
+     104.0
+    ],
+    [
+     -38.5,
+     104.0
+    ],
+    [
+     -38.5,
+     82.0
+    ],
+    [
+     38.5,
+     82.0
+    ],
+    [
+     38.5,
+     104.0
+    ],
+    [
+     52.0,
+     104.0
+    ],
+    [
+     52.0,
+     3.0
+    ],
+    [
+     36.0,
+     3.0
+    ],
+    [
+     36.0,
+     0
+    ],
+    [
+     24.0,
+     0
+    ],
+    [
+     24.0,
+     3.0
+    ],
+    [
+     -24.0,
+     3.0
+    ],
+    [
+     -24.0,
+     0
+    ],
+    [
+     -36.0,
+     0
+    ],
+    [
+     -36.0,
+     3.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      0.0,
+      53.3
+     ],
+     "d": 6.0,
+     "layer": "CUT",
+     "note": "hex-key access to the overload stop"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M20",
+     "pos": [
+      -48.0,
+      6.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Tabs (12 x 3) locate in base slots 12.2 x 3.2. The duct sits straight in the cradle (0.5 mm side clearance, no liner); tack it with a few dots of hot glue. S2 / S3 are also the ends of the sealed balance box: the \u00d86 hole lines up with the P13 stop screw (2.5 mm hex key from outside); keep it taped shut while running.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": [
+    {
+     "p1": [
+      -38.5,
+      82.0
+     ],
+     "p2": [
+      38.5,
+      82.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "cradle 77.0"
+    },
+    {
+     "p1": [
+      38.5,
+      0
+     ],
+     "p2": [
+      38.5,
+      82.0
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "cradle floor 82.0"
+    },
+    {
+     "p1": [
+      24.0,
+      0
+     ],
+     "p2": [
+      36.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "tab 12 x 3"
+    }
+   ]
+  },
+  "M21": {
+   "id": "M21",
+   "name": "Saddle - diffuser",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -59.2475,
+     3.0
+    ],
+    [
+     -59.2475,
+     98.7525
+    ],
+    [
+     -45.7475,
+     98.7525
+    ],
+    [
+     -45.7475,
+     74.7525
+    ],
+    [
+     45.7475,
+     74.7525
+    ],
+    [
+     45.7475,
+     98.7525
+    ],
+    [
+     59.2475,
+     98.7525
+    ],
+    [
+     59.2475,
+     3.0
+    ],
+    [
+     44.0,
+     3.0
+    ],
+    [
+     44.0,
+     0
+    ],
+    [
+     32.0,
+     0
+    ],
+    [
+     32.0,
+     3.0
+    ],
+    [
+     -32.0,
+     3.0
+    ],
+    [
+     -32.0,
+     0
+    ],
+    [
+     -44.0,
+     0
+    ],
+    [
+     -44.0,
+     3.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M21",
+     "pos": [
+      -55.2475,
+      6.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Tabs (12 x 3) locate in base slots 12.2 x 3.2. The duct sits straight in the cradle (0.5 mm side clearance, no liner); tack it with a few dots of hot glue.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": [
+    {
+     "p1": [
+      -45.7475,
+      74.7525
+     ],
+     "p2": [
+      45.7475,
+      74.7525
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "cradle 91.5"
+    },
+    {
+     "p1": [
+      45.7475,
+      0
+     ],
+     "p2": [
+      45.7475,
+      74.7525
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "cradle floor 74.8"
+    },
+    {
+     "p1": [
+      32.0,
+      0
+     ],
+     "p2": [
+      44.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "tab 12 x 3"
+    }
+   ]
+  },
+  "M22": {
+   "id": "M22",
+   "name": "Saddle - fan",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     -72.0,
+     3.0
+    ],
+    [
+     -72.0,
+     85.0
+    ],
+    [
+     -60.5,
+     85.0
+    ],
+    [
+     -60.5,
+     60.0
+    ],
+    [
+     60.5,
+     60.0
+    ],
+    [
+     60.5,
+     85.0
+    ],
+    [
+     72.0,
+     85.0
+    ],
+    [
+     72.0,
+     3.0
+    ],
+    [
+     51.0,
+     3.0
+    ],
+    [
+     51.0,
+     0
+    ],
+    [
+     39.0,
+     0
+    ],
+    [
+     39.0,
+     3.0
+    ],
+    [
+     -39.0,
+     3.0
+    ],
+    [
+     -39.0,
+     0
+    ],
+    [
+     -51.0,
+     0
+    ],
+    [
+     -51.0,
+     3.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M22",
+     "pos": [
+      -68.0,
+      6.0
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Tabs (12 x 3) locate in base slots 12.2 x 3.2. The duct sits straight in the cradle (0.5 mm side clearance, no liner); tack it with a few dots of hot glue.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": [
+    {
+     "p1": [
+      -60.5,
+      60.0
+     ],
+     "p2": [
+      60.5,
+      60.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "cradle 121.0"
+    },
+    {
+     "p1": [
+      60.5,
+      0
+     ],
+     "p2": [
+      60.5,
+      60.0
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "cradle floor 60.0"
+    },
+    {
+     "p1": [
+      39.0,
+      0
+     ],
+     "p2": [
+      51.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "tab 12 x 3"
+    }
+   ]
+  },
+  "M01": {
+   "id": "M01",
+   "name": "Base segment A",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     220.0,
+     0
+    ],
+    [
+     220.0,
+     240.0
+    ],
+    [
+     0,
+     240.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       56.4,
+       163.9
+      ],
+      [
+       59.6,
+       163.9
+      ],
+      [
+       59.6,
+       176.1
+      ],
+      [
+       56.4,
+       176.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       56.4,
+       43.900000000000006
+      ],
+      [
+       59.6,
+       43.900000000000006
+      ],
+      [
+       59.6,
+       56.10000000000001
+      ],
+      [
+       56.4,
+       56.10000000000001
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "circle",
+     "c": [
+      207.5,
+      40.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      207.5,
+      180.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M01 BASE SEGMENT A",
+     "pos": [
+      5,
+      5
+     ],
+     "h": 4,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      95.0,
+      225.0
+     ],
+     "h": 6,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "+",
+     "pos": [
+      56.5,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      56.5,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Base in three pieces so every part fits A3 stock / a 400 x 300 bed; joined by two M04 splices; rubber feet on the engraved + marks (MDF: mark them through to the underside).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": []
+  },
+  "M02": {
+   "id": "M02",
+   "name": "Base segment B",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     320.0,
+     0
+    ],
+    [
+     320.0,
+     240.0
+    ],
+    [
+     0,
+     240.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       83.05999999999995,
+       133.9
+      ],
+      [
+       86.25999999999995,
+       133.9
+      ],
+      [
+       86.25999999999995,
+       146.1
+      ],
+      [
+       83.05999999999995,
+       146.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       83.05999999999995,
+       73.9
+      ],
+      [
+       86.25999999999995,
+       73.9
+      ],
+      [
+       86.25999999999995,
+       86.10000000000001
+      ],
+      [
+       83.05999999999995,
+       86.10000000000001
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       153.05999999999995,
+       133.9
+      ],
+      [
+       156.25999999999993,
+       133.9
+      ],
+      [
+       156.25999999999993,
+       146.1
+      ],
+      [
+       153.05999999999995,
+       146.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       153.05999999999995,
+       73.9
+      ],
+      [
+       156.25999999999993,
+       73.9
+      ],
+      [
+       156.25999999999993,
+       86.10000000000001
+      ],
+      [
+       153.05999999999995,
+       86.10000000000001
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       276.91499999999996,
+       141.9
+      ],
+      [
+       280.11499999999995,
+       141.9
+      ],
+      [
+       280.11499999999995,
+       154.1
+      ],
+      [
+       276.91499999999996,
+       154.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       276.91499999999996,
+       65.9
+      ],
+      [
+       280.11499999999995,
+       65.9
+      ],
+      [
+       280.11499999999995,
+       78.10000000000001
+      ],
+      [
+       276.91499999999996,
+       78.10000000000001
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      40.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      180.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      307.5,
+      40.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      307.5,
+      180.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      103.15999999999997,
+      45.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P03 cell pedestal bolt M3 x 12"
+    },
+    {
+     "type": "circle",
+     "c": [
+      103.15999999999997,
+      65.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P03 cell pedestal bolt M3 x 12"
+    },
+    {
+     "type": "circle",
+     "c": [
+      136.15999999999997,
+      45.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P03 cell pedestal bolt M3 x 12"
+    },
+    {
+     "type": "circle",
+     "c": [
+      136.15999999999997,
+      65.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P03 cell pedestal bolt M3 x 12"
+    },
+    {
+     "type": "circle",
+     "c": [
+      119.65999999999997,
+      100.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P13 overload-stop frame bolt M3 x 12"
+    },
+    {
+     "type": "circle",
+     "c": [
+      119.65999999999997,
+      120.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "P13 overload-stop frame bolt M3 x 12"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M02 BASE SEGMENT B",
+     "pos": [
+      5,
+      5
+     ],
+     "h": 4,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      145.0,
+      225.0
+     ],
+     "h": 6,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "+",
+     "pos": [
+      83.15999999999997,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      83.15999999999997,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      118.15999999999997,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      118.15999999999997,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      153.15999999999997,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      153.15999999999997,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      277.015,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      277.015,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Base in three pieces so every part fits A3 stock / a 400 x 300 bed; joined by two M04 splices; rubber feet on the engraved + marks (MDF: mark them through to the underside).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": []
+  },
+  "M03": {
+   "id": "M03",
+   "name": "Base segment C",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     150.0,
+     0
+    ],
+    [
+     150.0,
+     240.0
+    ],
+    [
+     0,
+     240.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       58.26999999999998,
+       148.9
+      ],
+      [
+       61.469999999999985,
+       148.9
+      ],
+      [
+       61.469999999999985,
+       161.1
+      ],
+      [
+       58.26999999999998,
+       161.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       58.26999999999998,
+       58.9
+      ],
+      [
+       61.469999999999985,
+       58.9
+      ],
+      [
+       61.469999999999985,
+       71.1
+      ],
+      [
+       58.26999999999998,
+       71.1
+      ]
+     ],
+     "layer": "CUT",
+     "note": "saddle tab slot"
+    },
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      40.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    },
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      180.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": "splice bolt M3 x 10"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M03 BASE SEGMENT C",
+     "pos": [
+      5,
+      5
+     ],
+     "h": 4,
+     "layer": "LABEL_DO_NOT_CUT"
+    },
+    {
+     "text": "FLOW ->",
+     "pos": [
+      60.0,
+      225.0
+     ],
+     "h": 6,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "+",
+     "pos": [
+      58.370000000000005,
+      208.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    },
+    {
+     "text": "+",
+     "pos": [
+      58.370000000000005,
+      8.0
+     ],
+     "h": 4,
+     "layer": "ENGRAVE",
+     "note": "rubber foot centre"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Base in three pieces so every part fits A3 stock / a 400 x 300 bed; joined by two M04 splices; rubber feet on the engraved + marks (MDF: mark them through to the underside).",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": []
+  },
+  "M04": {
+   "id": "M04",
+   "name": "Base splice plate",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     50.0,
+     0
+    ],
+    [
+     50.0,
+     180.0
+    ],
+    [
+     0,
+     180.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      20.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      12.5,
+      160.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      37.5,
+      20.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    },
+    {
+     "type": "circle",
+     "c": [
+      37.5,
+      160.0
+     ],
+     "d": 3.4,
+     "layer": "CUT",
+     "note": ""
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M04",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued and bolted on top of each base joint.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Base and supports",
+   "simple_dims": [
+    {
+     "p1": [
+      12.5,
+      20.0
+     ],
+     "p2": [
+      37.5,
+      20.0
+     ],
+     "kind": "h",
+     "off": -8,
+     "label": "25"
+    },
+    {
+     "p1": [
+      37.5,
+      20.0
+     ],
+     "p2": [
+      37.5,
+      160.0
+     ],
+     "kind": "v",
+     "off": 8,
+     "label": "140"
+    }
+   ]
+  },
+  "M28": {
+   "id": "M28",
+   "name": "Balance box side",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     67.0,
+     0
+    ],
+    [
+     67.0,
+     79.0
+    ],
+    [
+     0,
+     79.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "circle",
+     "c": [
+      55.0,
+      39.5
+     ],
+     "d": 6.0,
+     "layer": "CUT",
+     "note": "cable hole - seal with Blu-Tack"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "M28",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Two side walls of the sealed balance box between saddles S2 and S3. +Y: under the floor edge, glued; its cable hole takes the 4 HX711 wires (seal with Blu-Tack). -Y: moved out to Y -85 (R3.1, room for the 80 mm cell), glued to the base and the two M30 end plates; tape over its unused cable hole. Access to the balance is through the removable M29 cover.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Force balance",
+   "simple_dims": [
+    {
+     "p1": [
+      55.0,
+      39.5
+     ],
+     "p2": [
+      67.0,
+      39.5
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "12"
+    }
+   ]
+  },
+  "M29": {
+   "id": "M29",
+   "name": "Balance box cover (-Y extension)",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     73.0,
+     0
+    ],
+    [
+     73.0,
+     33.0
+    ],
+    [
+     69.7,
+     33.0
+    ],
+    [
+     69.7,
+     46.7
+    ],
+    [
+     3.3,
+     46.7
+    ],
+    [
+     3.3,
+     33.0
+    ],
+    [
+     0,
+     33.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M29",
+     "pos": [
+      6,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Top of the -Y extension of the balance box, flush with the test-section floor (Z 82-85). Rests on the tops of the moved M28 and of the two M30 end plates (its wide end spans them); the narrow end sits between the saddles and butts against the floor edge at Y -38. Not glued: hold it with thin tape over every seam, so it lifts off for access to P03, the cell and the HX711.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Force balance",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      0
+     ],
+     "p2": [
+      73.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "73"
+    },
+    {
+     "p1": [
+      73.0,
+      0
+     ],
+     "p2": [
+      73.0,
+      33.0
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "33"
+    },
+    {
+     "p1": [
+      3.0,
+      47.0
+     ],
+     "p2": [
+      70.0,
+      47.0
+     ],
+     "kind": "h",
+     "off": 6,
+     "label": "67"
+    }
+   ]
+  },
+  "M30": {
+   "id": "M30",
+   "name": "Balance box end plate",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     33.0,
+     0
+    ],
+    [
+     33.0,
+     79.0
+    ],
+    [
+     0,
+     79.0
+    ]
+   ],
+   "holes": [],
+   "engrave": [
+    {
+     "text": "M30",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Closes the box ends beyond the saddles (Y -85 to -52), in the saddle planes, up to Z 82; the M29 cover rests on its top edge. Glue to the base, the saddle edge and the moved M28.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Force balance",
+   "simple_dims": [
+    {
+     "p1": [
+      0,
+      0
+     ],
+     "p2": [
+      33.0,
+      0
+     ],
+     "kind": "h",
+     "off": -6,
+     "label": "33"
+    },
+    {
+     "p1": [
+      33.0,
+      0
+     ],
+     "p2": [
+      33.0,
+      79.0
+     ],
+     "kind": "v",
+     "off": 6,
+     "label": "79"
+    }
+   ]
+  },
+  "M23": {
+   "id": "M23",
+   "name": "Control panel",
+   "kind": "sheet",
+   "material": "3 mm clear cast acrylic",
+   "mdf_build": "MDF",
+   "thickness": 3.0,
+   "process": "LASER (CO2)",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     180.0,
+     0
+    ],
+    [
+     180.0,
+     90.0
+    ],
+    [
+     0,
+     90.0
+    ]
+   ],
+   "holes": [
+    {
+     "type": "poly",
+     "pts": [
+      [
+       94.5,
+       58
+      ],
+      [
+       165.5,
+       58
+      ],
+      [
+       165.5,
+       82.0
+      ],
+      [
+       94.5,
+       82.0
+      ]
+     ],
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "LCD window (JHD162A datasheet; check on the part)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      92.5,
+      54.5
+     ],
+     "d": 3.2,
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "LCD screw, 75 x 31 (JHD162A datasheet; check)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      92.5,
+      85.5
+     ],
+     "d": 3.2,
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "LCD screw, 75 x 31 (JHD162A datasheet; check)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      167.5,
+      54.5
+     ],
+     "d": 3.2,
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "LCD screw, 75 x 31 (JHD162A datasheet; check)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      167.5,
+      85.5
+     ],
+     "d": 3.2,
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "LCD screw, 75 x 31 (JHD162A datasheet; check)"
+    },
+    {
+     "type": "circle",
+     "c": [
+      60.0,
+      47.0
+     ],
+     "d": 7.5,
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "knob bushing M7 (10 k pot; check the bushing)"
+    },
+    {
+     "type": "poly",
+     "pts": [
+      [
+       10.4,
+       40.5
+      ],
+      [
+       29.6,
+       40.5
+      ],
+      [
+       29.6,
+       53.5
+      ],
+      [
+       10.4,
+       53.5
+      ]
+     ],
+     "layer": "HOLD_DO_NOT_CUT",
+     "note": "KCD1-101 rocker cut-out (datasheet; check)"
+    }
+   ],
+   "engrave": [
+    {
+     "text": "ENR206 WIND TUNNEL",
+     "pos": [
+      6,
+      80
+     ],
+     "h": 4,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "SPEED",
+     "pos": [
+      53.0,
+      30
+     ],
+     "h": 3.5,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "POWER",
+     "pos": [
+      12.0,
+      30
+     ],
+     "h": 3.5,
+     "layer": "ENGRAVE"
+    },
+    {
+     "text": "M23",
+     "pos": [
+      3,
+      3
+     ],
+     "h": 3.5,
+     "layer": "LABEL_DO_NOT_CUT"
+    }
+   ],
+   "status": "HOLD",
+   "notes": "Cut-outs follow the JHD162A (75 x 31 screw pattern), the 10 k pot (M7 bushing) and KCD1-101 datasheets; check them on the delivered parts with calipers, then release. The engraved face faces the operator.",
+   "appearance": "Acrylic (Clear)",
+   "group": "Electronics",
+   "simple_dims": []
+  },
+  "P03": {
+   "id": "P03",
+   "name": "Load-cell pedestal (fixed end)",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -21.5,
+      -15.0,
+      0
+     ],
+     "d": [
+      43.0,
+      30.0,
+      5.0
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -11.5,
+      -12.5,
+      0
+     ],
+     "d": [
+      23.0,
+      25.0,
+      54.3
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -11.5,
+      -12.5,
+      54.3
+     ],
+     "d": [
+      4.75,
+      25.0,
+      12.7
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      6.75,
+      -12.5,
+      54.3
+     ],
+     "d": [
+      4.75,
+      25.0,
+      12.7
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      -16.5,
+      -10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 5.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      -16.5,
+      10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 5.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      16.5,
+      -10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 5.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      16.5,
+      10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 5.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      -8.0,
+      60.65
+     ],
+     "d": 5.5,
+     "mode": "cut",
+     "note": "cell fixed-end screw slot end"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      8.0,
+      60.65
+     ],
+     "d": 5.5,
+     "mode": "cut",
+     "note": "cell fixed-end screw slot end"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -12.5,
+      -8.0,
+      57.9
+     ],
+     "d": [
+      25.0,
+      16.0,
+      5.5
+     ],
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "UNIVERSAL version (cell holes not measured): a \u00d85.5 slot along each cheek takes the cell's screws (M3 / M4 / M5 with a washer) anywhere 4.5-20.5 mm from the cell end (use M4 + a standard \u00d89 washer: a bigger washer / M5 head comes within 0.35 mm of the P13 post top); push the cell in until its end is flush with the outer end of the cradle; U gap 13.5 mm (cell 12.7 + 0.4 a side) - shim with tape if loose, sand if tight, a drop of CA / hot glue if needed. Holds the fixed end of the 1 kg cell (only its end block, the flexure zone stays free). Cell end block in a U between two cheeks, 2 x M4 x 12 screws through the -X cheek into the cell (through either cheek slot, with washers). 4 x M3 x 12 + nut to base M02. Top of the column = cell underside, Z 57.30.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "flange down",
+    "layer": 0.2,
+    "walls": 4,
+    "infill": "60 %",
+    "supports": "none",
+    "fit": "UNIVERSAL: cell in a 13.5 mm U (tape-shim if loose); screws + washers through the \u00d85.5 cheek slots"
+   }
+  },
+  "P13": {
+   "id": "P13",
+   "name": "Overload-stop frame",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -21.5,
+      -15.0,
+      0
+     ],
+     "d": [
+      43.0,
+      30.0,
+      4.0
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -21.5,
+      -6.0,
+      0
+     ],
+     "d": [
+      7.0,
+      12.0,
+      55.3
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      14.5,
+      -6.0,
+      0
+     ],
+     "d": [
+      7.0,
+      12.0,
+      55.3
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      -10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 4.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      10.0
+     ],
+     "z0": 0,
+     "d": 3.4,
+     "h": 4.0,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      0,
+      50.3
+     ],
+     "d": 4.2,
+     "mode": "cut",
+     "note": "M3 x 6 heat-set insert, pressed from outside"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Fixed frame around the sting clamp P08 at the free end of the cell. Each post has an M3 heat-set insert along X and an M3 x 12 socket-head stop screw (head outside, ~2 mm of thread to spare); set each screw tip 0.1 mm from the P08 cheek with a strip of 80 gsm paper and lock it with a drop of nail varnish / threadlocker. First setting before S2 / S3 go in; afterwards re-set with a 2.5 mm hex key through the \u00d86 hole in saddle S2 or S3 (tape it shut again). Before every run the paper must slide freely on both sides. 2 x M3 x 12 + nut to base M02.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "plate down",
+    "layer": 0.2,
+    "walls": 4,
+    "infill": "60 %",
+    "supports": "none",
+    "fit": "M3 heat-set inserts pressed with an iron"
+   }
+  },
+  "P04": {
+   "id": "P04",
+   "name": "Model A - cube 12 mm",
+   "kind": "solid",
+   "material": "PLA",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -6,
+      -6,
+      0
+     ],
+     "d": [
+      12,
+      12,
+      12
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.2,
+     "h": 5,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Frontal area 144 mm2; socket \u00d82.2 x 5 for the \u00d82 sting.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "socket face down",
+    "layer": 0.12,
+    "walls": 3,
+    "infill": "20 %",
+    "supports": "none",
+    "fit": "slip fit on the \u00d82 rod"
+   }
+  },
+  "P05": {
+   "id": "P05",
+   "name": "Model B - sphere \u00d813.541",
+   "kind": "solid",
+   "material": "PLA",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "sphere",
+     "c": [
+      0,
+      0,
+      6.7705
+     ],
+     "d": 13.541,
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.2,
+     "h": 5,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Same frontal area as Model A (144 mm2).",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "socket down, tree support",
+    "layer": 0.12,
+    "walls": 3,
+    "infill": "20 %",
+    "supports": "tree",
+    "fit": "slip fit on the \u00d82 rod"
+   }
+  },
+  "P06": {
+   "id": "P06",
+   "name": "Probe port collar",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -10,
+      -10,
+      0
+     ],
+     "d": [
+      20,
+      20,
+      5
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 6.4,
+     "h": 5,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued over a lid port; seal the probe with Blu-Tack or a grommet.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Test section",
+   "print": {
+    "orientation": "flat",
+    "layer": 0.2,
+    "walls": 3,
+    "infill": "30 %",
+    "supports": "none",
+    "fit": "\u00d86.4 bore - check the probe"
+   }
+  },
+  "P12": {
+   "id": "P12",
+   "name": "Anemometer port plug",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 18,
+     "h": 2,
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": -3,
+     "d": 11.8,
+     "h": 3,
+     "mode": "join"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Seals the \u00d812 lid port during drag runs; flush with the lid inside.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Test section",
+   "print": {
+    "orientation": "cap down",
+    "layer": 0.16,
+    "walls": 3,
+    "infill": "30 %",
+    "supports": "none",
+    "fit": "\u00d811.8 in a \u00d812 hole"
+   }
+  },
+  "P07": {
+   "id": "P07",
+   "name": "Lid screw block",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      16,
+      14,
+      20
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      8,
+      7
+     ],
+     "z0": 12,
+     "d": 4.2,
+     "h": 8,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued to the outside of the side walls, flush with the top; M3 x 6 heat-set insert; lid screw M3 x 8.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Test section",
+   "print": {
+    "orientation": "insert hole up",
+    "layer": 0.2,
+    "walls": 4,
+    "infill": "40 %",
+    "supports": "none",
+    "fit": "press the insert with an iron"
+   }
+  },
+  "P08": {
+   "id": "P08",
+   "name": "Sting clamp (cell free end)",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -11.5,
+      -12.5,
+      6.35
+     ],
+     "d": [
+      23.0,
+      25.0,
+      6.0
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -11.5,
+      -12.5,
+      -14.35
+     ],
+     "d": [
+      4.75,
+      25.0,
+      20.7
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      6.75,
+      -12.5,
+      -14.35
+     ],
+     "d": [
+      4.75,
+      25.0,
+      20.7
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 7.35,
+     "d": 2.05,
+     "h": 5.0,
+     "mode": "cut"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -12.5,
+      -10.75,
+      -2.75
+     ],
+     "d": [
+      6.25,
+      21.5,
+      5.5
+     ],
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "UNIVERSAL version (cell holes not measured): a \u00d85.5 slot along each cheek takes the cell's screws (M3 / M4 / M5 with a washer) anywhere 4.5-20.5 mm from the cell end (use M4 + a standard \u00d89 washer: a bigger washer / M5 head comes within 0.35 mm of the P13 post top); push the cell in until its end is flush with the outer end of the cradle; U gap 13.5 mm (cell 12.7 + 0.4 a side) - shim with tape if loose, sand if tight, a drop of CA / hot glue if needed. Inverted U over the free-end block of the cell, flush with the cell free end, so the sting sits right above the cell axis at X 319.66, Y 0. 2 x M4 x 12 through the -X cheek. The cheeks reach 8 mm below the cell: the two P13 stop screws act there (0.1 mm gap, +/-X). Sting glued into the \u00d82.05 socket (CA).",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "bridge down (U opening up)",
+    "layer": 0.12,
+    "walls": 4,
+    "infill": "100 %",
+    "supports": "none",
+    "fit": "\u00d82.05 socket: \u00d82 sting + CA glue; UNIVERSAL: \u00d85.5 slot in the -X cheek (screws from -X, M4 + standard washer), cell free end flush with the clamp end"
+   }
+  },
+  "P15": {
+   "id": "P15",
+   "name": "Calibration pulley \u00d824",
+   "kind": "solid",
+   "material": "PLA",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 24.0,
+     "h": 1.5,
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 1.5,
+     "d": 20.0,
+     "h": 2.0,
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 3.5,
+     "d": 24.0,
+     "h": 1.5,
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.3,
+     "h": 5.0,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Spins on a 20 mm piece of the \u00d82 rod held in P14. Groove \u00d820: the thread leaves it horizontally at the model height (Z 120).",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "flat",
+    "layer": 0.12,
+    "walls": 3,
+    "infill": "100 %",
+    "supports": "none",
+    "fit": "\u00d82.3 bore spins freely on the \u00d82 rod"
+   }
+  },
+  "P14": {
+   "id": "P14",
+   "name": "Calibration pulley bracket",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -46.0,
+      -6.0,
+      0
+     ],
+     "d": [
+      92.0,
+      12.0,
+      4.0
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -34.8,
+      -6.0,
+      -3.0
+     ],
+     "d": [
+      2.0,
+      12.0,
+      3.0
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      32.8,
+      -6.0,
+      -3.0
+     ],
+     "d": [
+      2.0,
+      12.0,
+      3.0
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -6.25,
+      -4.0,
+      -49.0
+     ],
+     "d": [
+      3.0,
+      8.0,
+      49.0
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      3.25,
+      -4.0,
+      -49.0
+     ],
+     "d": [
+      3.0,
+      8.0,
+      49.0
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      0.0,
+      -45.0
+     ],
+     "d": 2.0,
+     "mode": "cut",
+     "note": "\u00d82 axle, press fit"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Calibration only, lid off: sits across the test-section side walls at X 355 with its lips inside the walls; the pulley top is at the model height, so a thread tied to the model pulls it straight downstream (+X) and the hanging mass drops inside the test section. Stored on the base.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Force balance",
+   "print": {
+    "orientation": "bridge down",
+    "layer": 0.2,
+    "walls": 3,
+    "infill": "40 %",
+    "supports": "none",
+    "fit": "\u00d82 press fit for the axle"
+   }
+  },
+  "P09": {
+   "id": "P09",
+   "name": "MPU6050 mount plate",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      26,
+      22,
+      4
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Glued to the fan saddle S5. No screw holes (4 Nov 2026, user): the GY-521 is hot-glued flat onto the plate, pins free.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Base and supports",
+   "print": {
+    "orientation": "flat",
+    "layer": 0.2,
+    "walls": 3,
+    "infill": "30 %",
+    "supports": "none",
+    "fit": "hot-glue the GY-521 on; CA / hot glue to S5"
+   }
+  },
+  "P10": {
+   "id": "P10",
+   "name": "BMP280 tap pod (sealed)",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      34.0,
+      12.0,
+      28.0
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      3.0,
+      0,
+      3.0
+     ],
+     "d": [
+      28.0,
+      9.0,
+      22.0
+     ],
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      17.0,
+      4.5
+     ],
+     "z0": 25.0,
+     "d": 4.0,
+     "h": 3.0,
+     "mode": "cut"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "R3.2 airspeed pair: a closed box glued (bead of hot glue or CA all round the rim, AIRTIGHT) to the outside of the settling-chamber +Y wall over the \u00d82 static tap at X 57, Z 120: pod X 32-66 (centred at mid-height), i.e. its upstream end 32 mm from the inlet face and its downstream end 7 mm short of the J1 flange, so it clears that flange and its +Y mid-side bolt. The GY-BMP280 U5 (0x76) sits inside on foam tape, chip away from the tap. Its 4 wires leave through the \u00d84 top hole: seal it with hot glue / Blu-Tack. The pod then holds the settling-chamber static pressure (~ambient - 5 Pa: fine for air density).",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Settling chamber",
+   "print": {
+    "orientation": "open side down",
+    "layer": 0.2,
+    "walls": 4,
+    "infill": "100 %",
+    "supports": "none",
+    "fit": "airtight: 4 walls, 100 % infill, glue bead all round"
+   }
+  },
+  "P11": {
+   "id": "P11",
+   "name": "Control panel bracket",
+   "kind": "solid",
+   "material": "PETG",
+   "process": "FDM print",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      15,
+      10,
+      3
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      0,
+      7,
+      0
+     ],
+     "d": [
+      15,
+      3,
+      20
+     ],
+     "mode": "join"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "L-bracket gluing the control panel to base segment B.",
+   "appearance": "Plastic - Matte (Blue)",
+   "group": "Electronics",
+   "print": {
+    "orientation": "L on its side",
+    "layer": 0.2,
+    "walls": 3,
+    "infill": "30 %",
+    "supports": "none",
+    "fit": "CA glue"
+   }
+  },
+  "M24": {
+   "id": "M24",
+   "name": "Sting rod \u00d82 x 48",
+   "kind": "solid",
+   "material": "2 mm steel / brass rod (owned)",
+   "process": "Cut from rod stock",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.0,
+     "h": 48.0,
+     "mode": "new"
+    }
+   ],
+   "status": "REVIEW",
+   "notes": "Straight, deburred; 5 mm in the P08 clamp and 5 mm in the model; passes the \u00d88 floor hole with 3 mm all round.",
+   "appearance": "Steel - Satin",
+   "group": "Force balance",
+   "print": null
+  },
+  "R01": {
+   "id": "R01",
+   "name": "Arctic P12 Pro fan (envelope)",
+   "kind": "solid",
+   "material": "Purchased",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -60,
+      -60,
+      0
+     ],
+     "d": [
+      120,
+      120,
+      25
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 117.0,
+     "h": 25,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 42,
+     "h": 25,
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      -52.5,
+      -52.5
+     ],
+     "z0": 0,
+     "d": 4.3,
+     "h": 25,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      -52.5,
+      52.5
+     ],
+     "z0": 0,
+     "d": 4.3,
+     "h": 25,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      52.5,
+      -52.5
+     ],
+     "z0": 0,
+     "d": 4.3,
+     "h": 25,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      52.5,
+      52.5
+     ],
+     "z0": 0,
+     "d": 4.3,
+     "h": 25,
+     "mode": "cut"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -56,
+      -2,
+      22
+     ],
+     "d": [
+      112,
+      4,
+      3
+     ],
+     "mode": "join"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -2,
+      -56,
+      22
+     ],
+     "d": [
+      4,
+      112,
+      3
+     ],
+     "mode": "join"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "120 x 120 x 25; \u00d8117 bore; holes 105 pitch; 12 V 0.33 A; 600-3000 rpm; checked against the tunnel (fan check, 3 loss cases).",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Fan stack",
+   "print": null
+  },
+  "R20": {
+   "id": "R20",
+   "name": "Mesh screen 150 x 150",
+   "kind": "solid",
+   "material": "120 GSM fibreglass net, 18 x 16 mesh, ~0.3 mm strand",
+   "process": "Hand cut",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -75.0,
+      -75.0,
+      0
+     ],
+     "d": [
+      150.0,
+      150.0,
+      0.3
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Inlet screen (X 0) and turbulence screen at the end of the settling chamber (thesis 3.3 / 5.4); clamped dry in the flange joints (no gasket), pulled taut. Open area 0.64 (>= 0.57 required).",
+   "appearance": "Plastic - Matte (Gray)",
+   "group": "Settling chamber",
+   "print": null
+  },
+  "R03": {
+   "id": "R03",
+   "name": "Load cell 1 kg bar 80 x 12.7 x 12.7 (owned)",
+   "kind": "solid",
+   "material": "Owned",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      12.7,
+      80.0,
+      12.7
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      6.35,
+      35.0
+     ],
+     "z0": 0,
+     "d": 6.5,
+     "h": 12.7,
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      6.35,
+      45.0
+     ],
+     "z0": 0,
+     "d": 6.5,
+     "h": 12.7,
+     "mode": "cut"
+    },
+    {
+     "op": "box",
+     "p0": [
+      5.05,
+      35.0,
+      0
+     ],
+     "d": [
+      2.6,
+      10.0,
+      12.7
+     ],
+     "mode": "cut"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      75.0,
+      6.35
+     ],
+     "d": 4.0,
+     "mode": "cut",
+     "note": "tapped hole (indicative)"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      60.0,
+      6.35
+     ],
+     "d": 4.0,
+     "mode": "cut",
+     "note": "tapped hole (indicative)"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      5.0,
+      6.35
+     ],
+     "d": 4.0,
+     "mode": "cut",
+     "note": "tapped hole (indicative)"
+    },
+    {
+     "op": "cyl",
+     "axis": "x",
+     "c": [
+      20.0,
+      6.35
+     ],
+     "d": 4.0,
+     "mode": "cut",
+     "note": "tapped hole (indicative)"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned 1 kg bar cell, red E+, black E-, green A+ (S+), white A- (S-). Lies along Y on its side: tapped holes along X, so drag (+X) bends it in its sensing direction; gravity acts across it. Free end (Y 12.5) under the sting, fixed end (Y -67.5) on P03. Hole data not measured - not needed: P03 / P08 are UNIVERSAL (cheek slots).",
+   "appearance": "Steel - Satin",
+   "group": "Force balance",
+   "print": null
+  },
+  "R17": {
+   "id": "R17",
+   "name": "NTC probe ambient",
+   "kind": "solid",
+   "material": "HaiWang MF58 10k B3950 glass NTC, leads in a \u00d82 sleeve",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.0,
+     "h": 33.0,
+     "mode": "new"
+    },
+    {
+     "op": "sphere",
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "d": 3.0,
+     "mode": "join"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Bead 22 mm below the lid, upstream of the model.",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Test section",
+   "print": null
+  },
+  "R18": {
+   "id": "R18",
+   "name": "NTC probe heated (HOLD)",
+   "kind": "solid",
+   "material": "HaiWang MF58 10k B3950 glass NTC, leads in a \u00d82 sleeve",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 2.0,
+     "h": 33.0,
+     "mode": "new"
+    },
+    {
+     "op": "sphere",
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "d": 3.0,
+     "mode": "join"
+    }
+   ],
+   "status": "HOLD",
+   "notes": "Bead 22 mm below the lid, upstream of the model.",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Test section",
+   "print": null
+  },
+  "R22": {
+   "id": "R22",
+   "name": "Rubber foot \u00d815 x 6",
+   "kind": "solid",
+   "material": "Adhesive rubber bumper",
+   "process": "Purchased",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 15,
+     "h": 6,
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Rubber - Soft",
+   "group": "Base and supports",
+   "print": null
+  },
+  "R06": {
+   "id": "R06",
+   "name": "Breadboard 830-pt (owned)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      165,
+      55,
+      9.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned 830-point breadboard; 165 x 55 x 9.5 envelope.",
+   "appearance": "Plastic - Matte (White)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R05": {
+   "id": "R05",
+   "name": "ESP32 DevKit V1 30-pin (owned)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      51.5,
+      28.3,
+      13.0
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned ESP32 DevKit V1, 30-pin, micro-USB; standard board envelope.",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R16": {
+   "id": "R16",
+   "name": "Logic level converter BSS138 4-ch",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      15,
+      13,
+      4
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "4-channel bidirectional converter, 10 k pull-ups both sides.",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R04": {
+   "id": "R04",
+   "name": "HX711 module (owned)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      34,
+      4,
+      21
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned green HX711 module, 4-pin header VCC / SCK / DT / GND, cell pads at the other end. Foam-taped to the inside of the +Y balance-box wall (sealed, draught-free); its 4 wires leave through the M28 cable hole (30 cm M-F jumpers).",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Force balance",
+   "print": null
+  },
+  "R13": {
+   "id": "R13",
+   "name": "INA219 module (CJMCU-219)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      25.5,
+      22.3,
+      4
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "CJMCU-219 module (0.1 ohm shunt).",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R12": {
+   "id": "R12",
+   "name": "LM2596 buck module",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      43,
+      21,
+      14
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "LM2596 module 43 x 21 (two bought: 5V_AUX, and the optional SG90 supply).",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R24": {
+   "id": "R24",
+   "name": "Perfboard 70 x 50 (12 V side)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      70,
+      50,
+      1.6
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "5 x 7 cm perfboard: 12 V parts (F1, D1, C1, fan header) off the breadboard.",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R11": {
+   "id": "R11",
+   "name": "PCB fuse holder 5x20 with lid (1 A)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      27,
+      9.5,
+      14
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "PCB 5 x 20 mm fuse holder with lid, soldered on the perfboard; 1 A fuse (2 spares bought).",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R10": {
+   "id": "R10",
+   "name": "DC jack screw-terminal adapter",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      13,
+      30,
+      13
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Screw-terminal barrel-jack adapter, 5.5 x 2.1.",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R14": {
+   "id": "R14",
+   "name": "BMP280 module",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      15,
+      3,
+      11.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "GY-BMP280, 6 pins (VCC GND SCL SDA CSB SDO), one of the 2-pack. U5: CSB->VCC, SDO->GND (0x76), in the P10 pod (settling-chamber static). U10: CSB->VCC, SDO->VCC (0x77), in the balance box (test-section static through the \u00d88 sting hole). Their difference gives the airspeed (R3.2).",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Settling chamber",
+   "print": null
+  },
+  "R15": {
+   "id": "R15",
+   "name": "MPU6050 GY-521 (owned)",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      3,
+      21,
+      16
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned GY-521 MPU6050.",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Base and supports",
+   "print": null
+  },
+  "R07": {
+   "id": "R07",
+   "name": "LCD 1602 + I2C backpack (owned) envelope",
+   "kind": "solid",
+   "material": "Purchased / owned module",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      80,
+      25,
+      36
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "Owned JHD162A 16x2 + black 'MH' PCF8574 backpack (0x27 / 0x3F, pull-ups on the backpack); standard 80 x 36 module; 25 mm rear clearance.",
+   "appearance": "Plastic - Matte (Green)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R08": {
+   "id": "R08",
+   "name": "10k knob potentiometer",
+   "kind": "solid",
+   "material": "Purchased",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 0,
+     "d": 17,
+     "h": 10,
+     "mode": "new"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 10,
+     "d": 6,
+     "h": 23,
+     "mode": "join"
+    },
+    {
+     "op": "cyl",
+     "c": [
+      0,
+      0
+     ],
+     "z0": 18,
+     "d": 20,
+     "h": 15,
+     "mode": "join"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "R09": {
+   "id": "R09",
+   "name": "KCD1-101 rocker switch",
+   "kind": "solid",
+   "material": "Purchased",
+   "process": "REFERENCE - DO NOT FABRICATE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      -9.5,
+      -6.5,
+      -18
+     ],
+     "d": [
+      19,
+      13,
+      18
+     ],
+     "mode": "new"
+    },
+    {
+     "op": "box",
+     "p0": [
+      -10.5,
+      -7.5,
+      3
+     ],
+     "d": [
+      21,
+      15,
+      2
+     ],
+     "mode": "join"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_Q1": {
+   "id": "B_Q1",
+   "name": "Q1 2N2222 TO-92",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      4.6,
+      3.6,
+      4.6
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R1": {
+   "id": "B_R1",
+   "name": "R1 Resistor 1k",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R2": {
+   "id": "B_R2",
+   "name": "R2 Resistor 10k",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R3": {
+   "id": "B_R3",
+   "name": "R3 Resistor 10k (tach)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R6": {
+   "id": "B_R6",
+   "name": "R6 Resistor 10k (NTC)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_C3": {
+   "id": "B_C3",
+   "name": "C3 100 nF (knob)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      5,
+      2.5,
+      5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_C4": {
+   "id": "B_C4",
+   "name": "C4 100 nF (NTC)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      5,
+      2.5,
+      5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R9": {
+   "id": "B_R9",
+   "name": "R9 Resistor 10k (heater ADC, HOLD)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_C5": {
+   "id": "B_C5",
+   "name": "C5 100 nF (heater ADC, HOLD)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      5,
+      2.5,
+      5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_C1": {
+   "id": "B_C1",
+   "name": "C1 100 uF 25 V Rubycon (perfboard)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.3,
+      6.3,
+      11
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_J2": {
+   "id": "B_J2",
+   "name": "J2 Fan header 1x4 (perfboard)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      10.2,
+      2.5,
+      8.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R7": {
+   "id": "B_R7",
+   "name": "R7 Resistor 4.7k (heater, perfboard, HOLD)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_R8": {
+   "id": "B_R8",
+   "name": "R8 Resistor 47k (heater ADC, perfboard, HOLD)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      6.5,
+      2.5,
+      2.5
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Yellow)",
+   "group": "Electronics",
+   "print": null
+  },
+  "B_D1": {
+   "id": "B_D1",
+   "name": "D1 Schottky 1N5822 reverse-polarity (perfboard)",
+   "kind": "solid",
+   "material": "Purchased component",
+   "process": "REFERENCE",
+   "features": [
+    {
+     "op": "box",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "d": [
+      9.5,
+      5.3,
+      5.3
+     ],
+     "mode": "new"
+    }
+   ],
+   "status": "REFERENCE",
+   "notes": "",
+   "appearance": "Plastic - Matte (Black)",
+   "group": "Electronics",
+   "print": null
+  }
+ },
+ "instances": [
+  {
+   "part": "M05",
+   "name": "M05 settling inlet",
+   "group": "Settling chamber",
+   "origin": [
+    0.0,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M05",
+   "name": "M05 settling outlet",
+   "group": "Settling chamber",
+   "origin": [
+    73.0,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M05",
+   "name": "M05 contraction inlet",
+   "group": "Contraction",
+   "origin": [
+    76.0,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M12",
+   "name": "M12 contraction outlet",
+   "group": "Contraction",
+   "origin": [
+    243.66,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M12",
+   "name": "M12 test inlet",
+   "group": "Test section",
+   "origin": [
+    246.66,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M12",
+   "name": "M12 test outlet",
+   "group": "Test section",
+   "origin": [
+    389.65999999999997,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M12",
+   "name": "M12 diffuser inlet",
+   "group": "Diffuser",
+   "origin": [
+    392.65999999999997,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M18",
+   "name": "M18 diffuser exit",
+   "group": "Diffuser",
+   "origin": [
+    561.37,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M06",
+   "name": "M06 Inlet retainer",
+   "group": "Settling chamber",
+   "origin": [
+    -3.0,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M25",
+   "name": "M25 Fan plate",
+   "group": "Fan stack",
+   "origin": [
+    564.37,
+    0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M07",
+   "name": "M07 Settling top",
+   "group": "Settling chamber",
+   "origin": [
+    3.0,
+    -73.0,
+    190.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M07",
+   "name": "M07 Settling bottom",
+   "group": "Settling chamber",
+   "origin": [
+    3.0,
+    73.0,
+    50.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "part": "M08",
+   "name": "M08 Settling side +Y",
+   "group": "Settling chamber",
+   "origin": [
+    3.0,
+    73.0,
+    50.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M08",
+   "name": "M08 Settling side -Y",
+   "group": "Settling chamber",
+   "origin": [
+    3.0,
+    -73.0,
+    190.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M09",
+   "name": "M09 Corner stop -B",
+   "group": "Settling chamber",
+   "origin": [
+    38.0,
+    -70.0,
+    50.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M09",
+   "name": "M09 Corner stop -T",
+   "group": "Settling chamber",
+   "origin": [
+    41.0,
+    -70.0,
+    190.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M09",
+   "name": "M09 Corner stop +B",
+   "group": "Settling chamber",
+   "origin": [
+    41.0,
+    70.0,
+    50.0
+   ],
+   "u": [
+    0,
+    -1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M09",
+   "name": "M09 Corner stop +T",
+   "group": "Settling chamber",
+   "origin": [
+    38.0,
+    70.0,
+    190.0
+   ],
+   "u": [
+    0,
+    -1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "R19",
+   "name": "R19 Straw pack",
+   "group": "Settling chamber",
+   "origin": [
+    0.0,
+    0.0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M10",
+   "name": "M10 top",
+   "group": "Contraction",
+   "origin": [
+    79.0,
+    0,
+    190.0
+   ],
+   "u": [
+    0.9781470733323513,
+    0,
+    -0.2079141720310476
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M10",
+   "name": "M10 bottom",
+   "group": "Contraction",
+   "origin": [
+    79.0,
+    0,
+    50.0
+   ],
+   "u": [
+    0.9781470733323513,
+    0,
+    0.2079141720310476
+   ],
+   "v": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "part": "M11",
+   "name": "M11 side +Y",
+   "group": "Contraction",
+   "origin": [
+    79.0,
+    70.0,
+    120.0
+   ],
+   "u": [
+    0.9781470733323513,
+    -0.2079141720310476,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M11",
+   "name": "M11 side -Y",
+   "group": "Contraction",
+   "origin": [
+    79.0,
+    -70.0,
+    120.0
+   ],
+   "u": [
+    0.9781470733323513,
+    0.2079141720310476,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M16",
+   "name": "M16 top",
+   "group": "Diffuser",
+   "origin": [
+    395.65999999999997,
+    0,
+    155.0
+   ],
+   "u": [
+    0.9961961314822801,
+    0,
+    0.08713935746687373
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M16",
+   "name": "M16 bottom",
+   "group": "Diffuser",
+   "origin": [
+    395.65999999999997,
+    0,
+    85.0
+   ],
+   "u": [
+    0.9961961314822801,
+    0,
+    -0.08713935746687373
+   ],
+   "v": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "part": "M17",
+   "name": "M17 side +Y",
+   "group": "Diffuser",
+   "origin": [
+    395.65999999999997,
+    35.0,
+    120.0
+   ],
+   "u": [
+    0.9961961314822801,
+    0.08713935746687373,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M17",
+   "name": "M17 side -Y",
+   "group": "Diffuser",
+   "origin": [
+    395.65999999999997,
+    -35.0,
+    120.0
+   ],
+   "u": [
+    0.9961961314822801,
+    -0.08713935746687373,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M13",
+   "name": "M13 Test floor",
+   "group": "Test section",
+   "origin": [
+    249.66,
+    -38.0,
+    82.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M14",
+   "name": "M14 Test side +Y (window)",
+   "group": "Test section",
+   "origin": [
+    249.66,
+    38.0,
+    85.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M14",
+   "name": "M14 Test side -Y",
+   "group": "Test section",
+   "origin": [
+    249.66,
+    -38.0,
+    155.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M15",
+   "name": "M15 Test lid",
+   "group": "Test section",
+   "origin": [
+    250.16,
+    -52.0,
+    155.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M19",
+   "name": "M19 Saddle S1",
+   "group": "Base and supports",
+   "origin": [
+    36.5,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M20",
+   "name": "M20 Saddle S2",
+   "group": "Base and supports",
+   "origin": [
+    283.15999999999997,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M20",
+   "name": "M20 Saddle S3",
+   "group": "Base and supports",
+   "origin": [
+    353.15999999999997,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M21",
+   "name": "M21 Saddle S4",
+   "group": "Base and supports",
+   "origin": [
+    477.015,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M22",
+   "name": "M22 Saddle S5",
+   "group": "Base and supports",
+   "origin": [
+    578.37,
+    0,
+    0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M01",
+   "name": "M01 Base segment A",
+   "group": "Base and supports",
+   "origin": [
+    -20.0,
+    -110.0,
+    0.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M02",
+   "name": "M02 Base segment B",
+   "group": "Base and supports",
+   "origin": [
+    200.0,
+    -110.0,
+    0.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M03",
+   "name": "M03 Base segment C",
+   "group": "Base and supports",
+   "origin": [
+    520.0,
+    -110.0,
+    0.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M04",
+   "name": "M04 Splice X200",
+   "group": "Base and supports",
+   "origin": [
+    175.0,
+    -90.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M04",
+   "name": "M04 Splice X520",
+   "group": "Base and supports",
+   "origin": [
+    495.0,
+    -90.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M28",
+   "name": "M28 Balance box side +Y",
+   "group": "Force balance",
+   "origin": [
+    286.15999999999997,
+    38.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M28",
+   "name": "M28 Balance box side -Y (moved)",
+   "group": "Force balance",
+   "origin": [
+    286.15999999999997,
+    -85.0,
+    82.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "M29",
+   "name": "M29 Balance box cover",
+   "group": "Force balance",
+   "origin": [
+    283.15999999999997,
+    -85.0,
+    82.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M30",
+   "name": "M30 Box end plate S2 side",
+   "group": "Force balance",
+   "origin": [
+    283.15999999999997,
+    -85.0,
+    3.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M30",
+   "name": "M30 Box end plate S3 side",
+   "group": "Force balance",
+   "origin": [
+    353.15999999999997,
+    -85.0,
+    3.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "M23",
+   "name": "M23 Control panel",
+   "group": "Electronics",
+   "origin": [
+    460.0,
+    127.0,
+    3.0
+   ],
+   "u": [
+    -1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "P03",
+   "name": "P03 Cell pedestal (fixed end)",
+   "group": "Force balance",
+   "origin": [
+    319.65999999999997,
+    -55.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P13",
+   "name": "P13 Overload-stop frame",
+   "group": "Force balance",
+   "origin": [
+    319.65999999999997,
+    0.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P04",
+   "name": "P04 Model A cube (installed)",
+   "group": "Force balance",
+   "origin": [
+    319.65999999999997,
+    0.0,
+    114.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P05",
+   "name": "P05 Model B sphere (stored)",
+   "group": "Force balance",
+   "origin": [
+    371.65999999999997,
+    -75.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P06",
+   "name": "P06 Collar ambient NTC",
+   "group": "Test section",
+   "origin": [
+    274.65999999999997,
+    -18.0,
+    158.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P06",
+   "name": "P06 Collar heated probe",
+   "group": "Test section",
+   "origin": [
+    289.65999999999997,
+    18.0,
+    158.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P12",
+   "name": "P12 Anemometer port plug",
+   "group": "Test section",
+   "origin": [
+    319.65999999999997,
+    0.0,
+    158.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P07",
+   "name": "P07 Lid block +Y X251",
+   "group": "Test section",
+   "origin": [
+    251.66,
+    38.0,
+    135.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P07",
+   "name": "P07 Lid block -Y X251",
+   "group": "Test section",
+   "origin": [
+    251.66,
+    -52.0,
+    135.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P07",
+   "name": "P07 Lid block +Y X371",
+   "group": "Test section",
+   "origin": [
+    371.65999999999997,
+    38.0,
+    135.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P07",
+   "name": "P07 Lid block -Y X371",
+   "group": "Test section",
+   "origin": [
+    371.65999999999997,
+    -52.0,
+    135.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P08",
+   "name": "P08 Sting clamp",
+   "group": "Force balance",
+   "origin": [
+    319.65999999999997,
+    0.0,
+    63.65
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P14",
+   "name": "P14 Calibration pulley bracket (stored)",
+   "group": "Force balance",
+   "origin": [
+    424.65999999999997,
+    -95.0,
+    7.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "part": "P15",
+   "name": "P15 Calibration pulley (stored)",
+   "group": "Force balance",
+   "origin": [
+    394.65999999999997,
+    -75.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P09",
+   "name": "P09 MPU mount",
+   "group": "Base and supports",
+   "origin": [
+    581.37,
+    -13.0,
+    25.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "P10",
+   "name": "P10 BMP280 tap pod",
+   "group": "Settling chamber",
+   "origin": [
+    32.0,
+    73.0,
+    106.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P11",
+   "name": "P11 Panel bracket X285",
+   "group": "Electronics",
+   "origin": [
+    285.0,
+    117.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "P11",
+   "name": "P11 Panel bracket X440",
+   "group": "Electronics",
+   "origin": [
+    440.0,
+    117.0,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "M24",
+   "name": "M24 Sting",
+   "group": "Force balance",
+   "origin": [
+    319.65999999999997,
+    0.0,
+    71.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R01",
+   "name": "R01 Fan P12 Pro",
+   "group": "Fan stack",
+   "origin": [
+    567.37,
+    0.0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "R20",
+   "name": "R20 Inlet screen",
+   "group": "Settling chamber",
+   "origin": [
+    -0.1,
+    0.0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "R20",
+   "name": "R20 Turbulence screen",
+   "group": "Settling chamber",
+   "origin": [
+    75.9,
+    0.0,
+    120.0
+   ],
+   "u": [
+    0,
+    1,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "part": "R03",
+   "name": "R03 Load cell",
+   "group": "Force balance",
+   "origin": [
+    313.30999999999995,
+    -67.5,
+    57.3
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R17",
+   "name": "R17 NTC probe",
+   "group": "Test section",
+   "origin": [
+    274.65999999999997,
+    -18.0,
+    133.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R18",
+   "name": "R18 NTC probe",
+   "group": "Test section",
+   "origin": [
+    289.65999999999997,
+    18.0,
+    133.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 01",
+   "group": "Base and supports",
+   "origin": [
+    38.0,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 02",
+   "group": "Base and supports",
+   "origin": [
+    38.0,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 03",
+   "group": "Base and supports",
+   "origin": [
+    284.65999999999997,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 04",
+   "group": "Base and supports",
+   "origin": [
+    284.65999999999997,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 05",
+   "group": "Base and supports",
+   "origin": [
+    319.65999999999997,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 06",
+   "group": "Base and supports",
+   "origin": [
+    319.65999999999997,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 07",
+   "group": "Base and supports",
+   "origin": [
+    354.65999999999997,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 08",
+   "group": "Base and supports",
+   "origin": [
+    354.65999999999997,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 09",
+   "group": "Base and supports",
+   "origin": [
+    478.515,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 10",
+   "group": "Base and supports",
+   "origin": [
+    478.515,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 11",
+   "group": "Base and supports",
+   "origin": [
+    579.87,
+    100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R22",
+   "name": "R22 Foot 12",
+   "group": "Base and supports",
+   "origin": [
+    579.87,
+    -100.0,
+    -6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R06",
+   "name": "R06 Breadboard 830-pt",
+   "group": "Electronics",
+   "origin": [
+    290,
+    60,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R05",
+   "name": "R05 ESP32 DevKit V1 30-pin",
+   "group": "Electronics",
+   "origin": [
+    300,
+    73,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R16",
+   "name": "R16 Logic level converter BSS138 4-ch",
+   "group": "Electronics",
+   "origin": [
+    360,
+    65,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R04",
+   "name": "R04 HX711 module",
+   "group": "Force balance",
+   "origin": [
+    300.0,
+    31.0,
+    12.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R13",
+   "name": "R13 INA219 module",
+   "group": "Electronics",
+   "origin": [
+    462,
+    100,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R12",
+   "name": "R12 LM2596 buck module",
+   "group": "Electronics",
+   "origin": [
+    520,
+    98,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R24",
+   "name": "R24 Perfboard 70 x 50",
+   "group": "Electronics",
+   "origin": [
+    568,
+    76,
+    11.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R11",
+   "name": "R11 PCB fuse holder 5x20 with lid",
+   "group": "Electronics",
+   "origin": [
+    602.2,
+    115.3,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R10",
+   "name": "R10 DC jack screw-terminal adapter",
+   "group": "Electronics",
+   "origin": [
+    657,
+    80,
+    3.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R14",
+   "name": "R14 BMP280 module",
+   "group": "Settling chamber",
+   "origin": [
+    41.5,
+    78.0,
+    114.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R15",
+   "name": "R15 MPU6050 GY-521",
+   "group": "Base and supports",
+   "origin": [
+    585.37,
+    -10.5,
+    28
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R07",
+   "name": "R07 LCD 1602 + I2C backpack",
+   "group": "Electronics",
+   "origin": [
+    290.0,
+    102,
+    55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R12",
+   "name": "R12 LM2596 buck #2 (U9, optional SG90 supply 5.0 V)",
+   "group": "Electronics",
+   "origin": [
+    500,
+    44,
+    6.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R14",
+   "name": "R14 BMP280 #2 (U10, 0x77) in the balance box",
+   "group": "Force balance",
+   "origin": [
+    336.0,
+    32.0,
+    52.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "R08",
+   "name": "R08 Speed knob",
+   "group": "Electronics",
+   "origin": [
+    400.0,
+    117.0,
+    50.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "R09",
+   "name": "R09 Power switch",
+   "group": "Electronics",
+   "origin": [
+    440.0,
+    127.0,
+    50.0
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "part": "B_Q1",
+   "name": "Q1 2N2222 TO-92",
+   "group": "Electronics",
+   "origin": [
+    382,
+    92,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R1",
+   "name": "R1 Resistor 1k",
+   "group": "Electronics",
+   "origin": [
+    390,
+    92,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R2",
+   "name": "R2 Resistor 10k",
+   "group": "Electronics",
+   "origin": [
+    390,
+    98,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R3",
+   "name": "R3 Resistor 10k",
+   "group": "Electronics",
+   "origin": [
+    400,
+    92,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R6",
+   "name": "R6 Resistor 10k",
+   "group": "Electronics",
+   "origin": [
+    400,
+    98,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_C3",
+   "name": "C3 100 nF",
+   "group": "Electronics",
+   "origin": [
+    410,
+    92,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_C4",
+   "name": "C4 100 nF",
+   "group": "Electronics",
+   "origin": [
+    410,
+    98,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R9",
+   "name": "R9 Resistor 10k",
+   "group": "Electronics",
+   "origin": [
+    420,
+    98,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_C5",
+   "name": "C5 100 nF",
+   "group": "Electronics",
+   "origin": [
+    430,
+    98,
+    12.5
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_C1",
+   "name": "C1 100 uF 25 V Rubycon",
+   "group": "Electronics",
+   "origin": [
+    578,
+    86,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_J2",
+   "name": "J2 Fan header 1x4",
+   "group": "Electronics",
+   "origin": [
+    593,
+    86,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R7",
+   "name": "R7 Resistor 4.7k",
+   "group": "Electronics",
+   "origin": [
+    613,
+    86,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_R8",
+   "name": "R8 Resistor 47k",
+   "group": "Electronics",
+   "origin": [
+    613,
+    96,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "part": "B_D1",
+   "name": "D1 Schottky 1N5822 reverse-polarity",
+   "group": "Electronics",
+   "origin": [
+    607.1,
+    107.2,
+    12.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "qty": {
+  "M05": 3,
+  "M12": 4,
+  "M18": 1,
+  "M06": 1,
+  "M25": 1,
+  "M07": 2,
+  "M08": 2,
+  "M09": 4,
+  "R19": 1,
+  "M10": 2,
+  "M11": 2,
+  "M16": 2,
+  "M17": 2,
+  "M13": 1,
+  "M14": 2,
+  "M15": 1,
+  "M19": 1,
+  "M20": 2,
+  "M21": 1,
+  "M22": 1,
+  "M01": 1,
+  "M02": 1,
+  "M03": 1,
+  "M04": 2,
+  "M28": 2,
+  "M29": 1,
+  "M30": 2,
+  "M23": 1,
+  "P03": 1,
+  "P13": 1,
+  "P04": 1,
+  "P05": 1,
+  "P06": 2,
+  "P12": 1,
+  "P07": 4,
+  "P08": 1,
+  "P14": 1,
+  "P15": 1,
+  "P09": 1,
+  "P10": 1,
+  "P11": 2,
+  "M24": 1,
+  "R01": 1,
+  "R20": 2,
+  "R03": 1,
+  "R17": 1,
+  "R18": 1,
+  "R22": 12,
+  "R06": 1,
+  "R05": 1,
+  "R16": 1,
+  "R04": 1,
+  "R13": 1,
+  "R12": 2,
+  "R24": 1,
+  "R11": 1,
+  "R10": 1,
+  "R14": 2,
+  "R15": 1,
+  "R07": 1,
+  "R08": 1,
+  "R09": 1,
+  "B_Q1": 1,
+  "B_R1": 1,
+  "B_R2": 1,
+  "B_R3": 1,
+  "B_R6": 1,
+  "B_C3": 1,
+  "B_C4": 1,
+  "B_R9": 1,
+  "B_C5": 1,
+  "B_C1": 1,
+  "B_J2": 1,
+  "B_R7": 1,
+  "B_R8": 1,
+  "B_D1": 1
+ },
+ "cables": [
+  [
+   "Load cell -> HX711",
+   [
+    [
+     319.65999999999997,
+     -69.5,
+     63.65
+    ],
+    [
+     301.65999999999997,
+     -73.5,
+     30
+    ],
+    [
+     294.65999999999997,
+     -40,
+     8
+    ],
+    [
+     294.65999999999997,
+     20,
+     8
+    ],
+    [
+     299,
+     29.0,
+     22
+    ]
+   ]
+  ],
+  [
+   "HX711 -> breadboard",
+   [
+    [
+     336,
+     29.0,
+     26
+    ],
+    [
+     339.15999999999997,
+     31.0,
+     42.5
+    ],
+    [
+     341.15999999999997,
+     44.0,
+     42.5
+    ],
+    [
+     353.15999999999997,
+     56,
+     24
+    ],
+    [
+     370,
+     66,
+     14
+    ]
+   ]
+  ],
+  [
+   "NTC probes -> breadboard",
+   [
+    [
+     274.65999999999997,
+     -18.0,
+     170
+    ],
+    [
+     274.65999999999997,
+     30,
+     172
+    ],
+    [
+     279.65999999999997,
+     58,
+     150
+    ],
+    [
+     286.65999999999997,
+     62,
+     60
+    ],
+    [
+     330,
+     70,
+     16
+    ]
+   ]
+  ],
+  [
+   "BMP280 -> breadboard",
+   [
+    [
+     49.0,
+     77.5,
+     136.0
+    ],
+    [
+     52.0,
+     94,
+     90
+    ],
+    [
+     62.0,
+     100,
+     45
+    ],
+    [
+     90,
+     104,
+     20
+    ],
+    [
+     160,
+     104,
+     11
+    ],
+    [
+     260,
+     100,
+     10
+    ],
+    [
+     300,
+     96,
+     15
+    ]
+   ]
+  ],
+  [
+   "BMP280 #2 (balance box) -> breadboard",
+   [
+    [
+     343,
+     33.0,
+     64
+    ],
+    [
+     339.15999999999997,
+     31.0,
+     42.5
+    ],
+    [
+     341.15999999999997,
+     44.0,
+     42.5
+    ],
+    [
+     353.15999999999997,
+     58,
+     24
+    ],
+    [
+     372,
+     66,
+     14
+    ]
+   ]
+  ],
+  [
+   "Fan -> perfboard J2",
+   [
+    [
+     567.37,
+     60,
+     120
+    ],
+    [
+     600.37,
+     76,
+     100
+    ],
+    [
+     598,
+     88,
+     30
+    ],
+    [
+     596,
+     88,
+     15
+    ]
+   ]
+  ],
+  [
+   "MPU6050 -> breadboard",
+   [
+    [
+     585.87,
+     12,
+     40
+    ],
+    [
+     600,
+     50,
+     12
+    ],
+    [
+     540,
+     66,
+     9
+    ],
+    [
+     480,
+     66,
+     9
+    ],
+    [
+     455,
+     66,
+     14
+    ]
+   ]
+  ],
+  [
+   "12 V: jack -> perfboard F1 / D1 -> switch",
+   [
+    [
+     657,
+     95,
+     9
+    ],
+    [
+     650,
+     112,
+     12
+    ],
+    [
+     628,
+     118,
+     16
+    ],
+    [
+     600,
+     124,
+     16
+    ],
+    [
+     520,
+     124,
+     15
+    ],
+    [
+     440.0,
+     118,
+     45
+    ]
+   ]
+  ],
+  [
+   "12 V switched -> INA219 / LM2596",
+   [
+    [
+     440.0,
+     112,
+     40
+    ],
+    [
+     470,
+     112,
+     9
+    ],
+    [
+     500,
+     106,
+     9
+    ],
+    [
+     520,
+     106,
+     9
+    ]
+   ]
+  ],
+  [
+   "5 V / I2C -> LCD",
+   [
+    [
+     350,
+     100,
+     14
+    ],
+    [
+     345,
+     106,
+     40
+    ],
+    [
+     330,
+     106,
+     56
+    ]
+   ]
+  ]
+ ],
+ "summary": {
+  "contraction": {
+   "axial": 164.66,
+   "slant": 168.3386931159916,
+   "w0": 146.0,
+   "w1": 76.0,
+   "half_angle_deg": 12.000145339095761
+  },
+  "diffuser": {
+   "axial": 165.71000000000004,
+   "slant": 166.34274593441103,
+   "w0": 76.0,
+   "w1": 104.99,
+   "half_angle_deg": 4.9990576071510375
+  },
+  "saddles": {
+   "S1": {
+    "x": [
+     38.0
+    ],
+    "tab": 60.0
+   },
+   "S23": {
+    "x": [
+     284.65999999999997,
+     354.65999999999997
+    ],
+    "tab": 30.0
+   },
+   "S4": {
+    "x": [
+     478.515
+    ],
+    "tab": 38.0
+   },
+   "S5": {
+    "x": [
+     579.87
+    ],
+    "tab": 45.0
+   }
+  },
+  "stations": {
+   "set_in": 0.0,
+   "J1": 76.0,
+   "J2": 246.66,
+   "J3": 392.65999999999997,
+   "J4": 564.37,
+   "fan_in": 567.37,
+   "fan_out": 592.37,
+   "ts_w0": 249.66,
+   "ts_w1": 389.65999999999997,
+   "model": 319.65999999999997,
+   "con_w0": 79.0,
+   "con_w1": 243.66,
+   "dif_w0": 395.65999999999997,
+   "dif_w1": 561.37
+  },
+  "sizes": {
+   "A": 70.0,
+   "H": 140.0,
+   "B": 98.99,
+   "L_SET": 70.0,
+   "L_CON": 164.66,
+   "L_TS": 140.0,
+   "L_DIF": 165.71,
+   "L_HC": 38.0,
+   "ZC": 120.0,
+   "T": 3.0
+  },
+  "probes": {
+   "ntc_ambient": [
+    274.65999999999997,
+    -18.0
+   ],
+   "ntc_heated": [
+    289.65999999999997,
+    18.0
+   ]
+  },
+  "base": {
+   "x": [
+    -20.0,
+    670.0
+   ],
+   "y": [
+    -110.0,
+    130.0
+   ],
+   "joints": [
+    200.0,
+    520.0
+   ]
+  },
+  "balance_box": {
+   "x": [
+    286.15999999999997,
+    353.15999999999997
+   ],
+   "y": [
+    -82.0,
+    35.0
+   ],
+   "z": [
+    3.0,
+    82.0
+   ],
+   "note": "inside faces; -Y wall moved out from Y -35 to Y -82 in R3.1"
+  },
+  "cell": {
+   "capacity_kg": 1.0,
+   "capacity_label": null,
+   "rated_mV_per_V": null,
+   "L": 80.0,
+   "W": 12.7,
+   "H": 12.7,
+   "wires": "red E+, black E-, green A+ (S+), white A- (S-)",
+   "e_free": 5.0,
+   "s_free": 15.0,
+   "thread_free": "M4",
+   "e_fixed": 5.0,
+   "s_fixed": 15.0,
+   "thread_fixed": "M4",
+   "measured": false,
+   "universal": true,
+   "x_axis": 319.65999999999997,
+   "z_axis": 63.65,
+   "y_free_end": 12.5,
+   "y_fixed_end": -67.5,
+   "y_fixed_holes": -55.0,
+   "z_bottom": 57.3,
+   "stop_gap_mm": 0.1,
+   "z_stop": 53.3,
+   "sting": [
+    71.0,
+    119.0
+   ],
+   "sting_exposed_in_flow_mm": 29.0,
+   "sting_alone_exposed_mm": 34.0,
+   "p08_top_to_floor_mm": 6.0,
+   "pulley_x": 354.65999999999997,
+   "p03_y0": -55.0
+  },
+  "sting_hole_d": 8.0,
+  "fan_bore": 117.0,
+  "fan_plate_bolt_square": 132.0,
+  "fan_plate_outer": 147.0,
+  "feet": [
+   [
+    38.0,
+    100.0
+   ],
+   [
+    38.0,
+    -100.0
+   ],
+   [
+    284.65999999999997,
+    100.0
+   ],
+   [
+    284.65999999999997,
+    -100.0
+   ],
+   [
+    319.65999999999997,
+    100.0
+   ],
+   [
+    319.65999999999997,
+    -100.0
+   ],
+   [
+    354.65999999999997,
+    100.0
+   ],
+   [
+    354.65999999999997,
+    -100.0
+   ],
+   [
+    478.515,
+    100.0
+   ],
+   [
+    478.515,
+    -100.0
+   ],
+   [
+    579.87,
+    100.0
+   ],
+   [
+    579.87,
+    -100.0
+   ]
+  ],
+  "panel": {
+   "x": [
+    280.0,
+    460.0
+   ],
+   "lcd": 330.0,
+   "knob": 400.0,
+   "switch": 440.0
+  },
+  "overall_mm": {
+   "x": [
+    -20.0,
+    670.0
+   ],
+   "y": [
+    -110.0,
+    150.0
+   ],
+   "z": [
+    -6.0,
+    208.0
+   ]
+  }
+ }
+}

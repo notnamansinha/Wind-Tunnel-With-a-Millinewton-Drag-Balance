@@ -1,0 +1,339 @@
+{
+ "test_section": {
+  "a_max_for_delta2_mm": 73.32,
+  "side_mm": 70,
+  "area_m2": 0.0049,
+  "rule": "largest side with A_fan / A_ts >= 2 on the \u00d8117 fan bore (eq. 20-21), rounded down to 5 mm",
+  "length_mm": 140,
+  "length_rule": "L = 2 x side (thesis 4.1: 400 mm for a 200 mm section)",
+  "min_width_for_model_mm": 15.0,
+  "model_width_ratio": 0.171,
+  "check_model_le_0.8": true
+ },
+ "contraction": {
+  "CR": 4.0,
+  "Ai_m2": 0.0196,
+  "h_tot_mm": 140.0,
+  "h1_mm": 35.0,
+  "alpha_deg": 12.0,
+  "L_mm": 164.66,
+  "all_CR": {
+   "4": 140.0,
+   "5": 156.5,
+   "6": 171.5
+  }
+ },
+ "settling": {
+  "side_mm": 140.0,
+  "L_mm": 70.0
+ },
+ "honeycomb": {
+  "cell": "paper straw OD 6.0 / ID 5.4 mm (wall 0.3 assumed), bought 6 x 200 mm",
+  "D_h_mm": 5.4,
+  "L_over_D": 7.0,
+  "L_mm": 37.8,
+  "L_cut_mm": 38,
+  "fills": "the whole 140 x 140 settling-chamber section (no frame inside the duct)",
+  "cells_square_packing": 529,
+  "cells_per_side": 23,
+  "pack_width_mm": 138.0,
+  "sigma_solidity": 0.145,
+  "beta_porosity": 0.855,
+  "beta_basis": "whole settling-chamber section (thesis Appendix B)",
+  "bore_fraction": 0.618,
+  "check_beta_ge_0.8": true,
+  "max_wall_for_beta_0.8_mm": 0.42,
+  "wall_table": [
+   {
+    "wall_mm": 0.25,
+    "ID_mm": 5.5,
+    "beta": 0.878,
+    "L_cut_for_LD7_mm": 39
+   },
+   {
+    "wall_mm": 0.3,
+    "ID_mm": 5.4,
+    "beta": 0.855,
+    "L_cut_for_LD7_mm": 38
+   },
+   {
+    "wall_mm": 0.35,
+    "ID_mm": 5.3,
+    "beta": 0.832,
+    "L_cut_for_LD7_mm": 38
+   },
+   {
+    "wall_mm": 0.4,
+    "ID_mm": 5.2,
+    "beta": 0.81,
+    "L_cut_for_LD7_mm": 37
+   },
+   {
+    "wall_mm": 0.45,
+    "ID_mm": 5.1,
+    "beta": 0.788,
+    "L_cut_for_LD7_mm": 36
+   },
+   {
+    "wall_mm": 0.5,
+    "ID_mm": 5.0,
+    "beta": 0.767,
+    "L_cut_for_LD7_mm": 35
+   }
+  ],
+  "accept_wall_max_mm": 0.5,
+  "beta_at_accept_wall": 0.767,
+  "bore_fraction_at_accept_wall": 0.53,
+  "L_over_D_at_accept_wall": 7.6,
+  "accept_rule": "6 mm straws are kept up to a 0.5 mm wall (team decision R3.1): porosity 0.767 there, below the thesis 0.8 by 4 %; L/D 7.6 stays inside 7-10; the fan check's high-loss case uses this wall.",
+  "fallback_if_walls_thicker": [
+   {
+    "OD_mm": 8.0,
+    "wall_mm": 0.5,
+    "ID_mm": 7.0,
+    "per_row": 17,
+    "cells": 289,
+    "L_cut_mm": 49,
+    "beta": 0.826
+   }
+  ],
+  "straw_length_bought_mm": 200.0,
+  "pieces_per_straw": 5,
+  "straws_needed": 106,
+  "position": "start of the settling chamber, fine screen at its end (thesis 5.4); held by 4 corner stops"
+ },
+ "screen": {
+  "material": "120 GSM fibreglass net (bought), 18 x 16 mesh per inch",
+  "strand_mm": {
+   "low": 0.25,
+   "nominal": 0.3,
+   "high": 0.36
+  },
+  "open_area": 0.639,
+  "open_area_by_case": {
+   "low": 0.693,
+   "nominal": 0.639,
+   "high": 0.576
+  },
+  "required_min": 0.57,
+  "check_open_ge_min": true,
+  "strand_at_limit_mm": 0.366,
+  "gsm_check": "120 g/m2 over 1339 m of strand per m2 -> 0.090 g/m of strand -> \u00d80.25 mm solid-equivalent at 1.9 g/cm3; a coated yarn of ~0.3 mm (listing) is consistent"
+ },
+ "diffuser": {
+  "AR": 2.0,
+  "theta_e_deg": 5.0,
+  "L_by_theta_mm": {
+   "5.0": 165.71,
+   "6.0": 137.93,
+   "7.0": 118.07
+  },
+  "L_mm": 165.71,
+  "h_out_mm": 98.99,
+  "equivalent_cone_half_angle_deg": 5.64,
+  "why_5deg": "lowest separation risk inside the thesis range; still compact"
+ },
+ "fan_section": {
+  "delta": 2.0,
+  "A_fan_m2": 0.0098,
+  "D_fan_mm": 111.7,
+  "chosen_fan": "Arctic P12 Pro, 120 mm frame, \u00d8117 bore, \u00d842 hub",
+  "delta_on_bore": 2.194,
+  "delta_on_frame": 2.308,
+  "delta_on_blade_annulus_info": 1.911,
+  "check_delta_2_to_3_on_bore": true,
+  "note": "the fan sits on its own plate (M25, \u00d8117 opening) bolted to the diffuser exit flange (thesis 4.6)"
+ },
+ "flow": {
+  "v3_mps": 5.0,
+  "v1_mps": 1.25,
+  "v2_mps": 1.25,
+  "v4_mps": 2.5,
+  "Q_m3s": 0.0245,
+  "Q_cfm": 51.9,
+  "delta95_max_mm": 3.26,
+  "delta95_at_model_mm": 2.31,
+  "Re_test_Dh": 23026.0,
+  "Re_model": 3947.0,
+  "thesis_check": {
+   "thesis_reported_cm": 0.055,
+   "same_code_value_cm": 0.0551,
+   "consistent_SI_mm": 5.51
+  }
+ },
+ "fan_check": {
+  "fan": "Arctic P12 Pro ACFAN00305A, 120 x 120 x 25, \u00d8117 bore, 12 V 0.33 A, 600-3000 rpm (PWM 5-100 %)",
+  "fan_curve_source": "vector P/Q curve in Arctic spec sheet p.2 (6.86 mmH2O at 0 cfm ... 0 at 77.8 cfm), re-digitised independently",
+  "Q_needed_m3s": 0.0245,
+  "Q_needed_cfm": 51.9,
+  "system_loss_at_need_Pa": 9.34,
+  "system_loss_range_Pa": [
+   7.91,
+   19.1
+  ],
+  "fan_pressure_at_need_Pa": 30.62,
+  "pressure_ratio_at_need": 3.28,
+  "operating_point_100pct": {
+   "Q_cfm": 65.1,
+   "Q_fan_cfm": 66.4,
+   "p_Pa": 14.69,
+   "v_test_mps": 6.27
+  },
+  "rpm_for_design_speed": 2410.0,
+  "pwm_for_design_speed_pct": 76.6,
+  "v_test_at_600rpm_mps": 1.16,
+  "speed_margin_pct": 25.4,
+  "loss_breakdown_at_need_Pa": {
+   "inlet edge": 0.469,
+   "inlet mesh": 0.936,
+   "straw honeycomb": 2.54,
+   "corner stops": 0.03,
+   "turbulence screen": 0.936,
+   "contraction": 0.29,
+   "test-section walls": 0.743,
+   "model + sting": 0.682,
+   "diffuser": 1.171,
+   "fan plate": 0.261,
+   "exhaust finger guard": 1.281
+  },
+  "velocities_at_need": {
+   "v1": 1.25,
+   "v3": 5.0,
+   "v_cell": 1.462,
+   "v_fan_annulus": 2.668,
+   "Re_cell": 519.391,
+   "Re_test": 23026.316,
+   "A_plate_overlap_mm2": 9228.924
+  },
+  "cases": {
+   "low": {
+    "loss_at_need_Pa": 7.91,
+    "loss_breakdown_Pa": {
+     "inlet edge": 0.281,
+     "inlet mesh": 0.616,
+     "straw honeycomb": 2.54,
+     "corner stops": 0.03,
+     "turbulence screen": 0.616,
+     "contraction": 0.29,
+     "test-section walls": 0.743,
+     "model + sting": 0.682,
+     "diffuser": 1.04,
+     "fan plate": 0.25,
+     "exhaust finger guard": 0.821
+    },
+    "leakage": 0.0,
+    "fan_inlet_penalty": 0.0,
+    "fan_pressure_at_need_Pa": 30.62,
+    "v_test_100pct_mps": 6.56,
+    "Q_test_100pct_cfm": 68.1,
+    "Q_fan_100pct_cfm": 68.1,
+    "p_fan_100pct_Pa": 12.7,
+    "speed_margin_pct": 31.1,
+    "v_test_if_fan_10pct_slow_mps": 5.88,
+    "rpm_for_5mps": 2307.0,
+    "pwm_for_5mps_pct": 72.6,
+    "v_test_at_600rpm_mps": 1.21,
+    "velocities": {
+     "v1": 1.25,
+     "v3": 5.0,
+     "v_cell": 1.462,
+     "v_fan_annulus": 2.616,
+     "Re_cell": 519.391,
+     "Re_test": 23026.316,
+     "A_plate_overlap_mm2": 9228.924
+    }
+   },
+   "nominal": {
+    "loss_at_need_Pa": 9.34,
+    "loss_breakdown_Pa": {
+     "inlet edge": 0.469,
+     "inlet mesh": 0.936,
+     "straw honeycomb": 2.54,
+     "corner stops": 0.03,
+     "turbulence screen": 0.936,
+     "contraction": 0.29,
+     "test-section walls": 0.743,
+     "model + sting": 0.682,
+     "diffuser": 1.171,
+     "fan plate": 0.261,
+     "exhaust finger guard": 1.281
+    },
+    "leakage": 0.02,
+    "fan_inlet_penalty": 0.05,
+    "fan_pressure_at_need_Pa": 28.38,
+    "v_test_100pct_mps": 6.27,
+    "Q_test_100pct_cfm": 65.1,
+    "Q_fan_100pct_cfm": 66.4,
+    "p_fan_100pct_Pa": 14.69,
+    "speed_margin_pct": 25.4,
+    "v_test_if_fan_10pct_slow_mps": 5.62,
+    "rpm_for_5mps": 2410.0,
+    "pwm_for_5mps_pct": 76.6,
+    "v_test_at_600rpm_mps": 1.16,
+    "velocities": {
+     "v1": 1.25,
+     "v3": 5.0,
+     "v_cell": 1.462,
+     "v_fan_annulus": 2.668,
+     "Re_cell": 519.391,
+     "Re_test": 23026.316,
+     "A_plate_overlap_mm2": 9228.924
+    }
+   },
+   "high": {
+    "loss_at_need_Pa": 19.1,
+    "loss_breakdown_Pa": {
+     "inlet edge": 0.469,
+     "inlet mesh": 1.654,
+     "straw honeycomb": 8.461,
+     "corner stops": 0.03,
+     "turbulence screen": 1.654,
+     "contraction": 0.72,
+     "test-section walls": 1.037,
+     "model + sting": 0.682,
+     "diffuser": 1.857,
+     "fan plate": 0.276,
+     "exhaust finger guard": 2.263
+    },
+    "leakage": 0.05,
+    "fan_inlet_penalty": 0.15,
+    "fan_pressure_at_need_Pa": 24.33,
+    "v_test_100pct_mps": 5.32,
+    "Q_test_100pct_cfm": 55.2,
+    "Q_fan_100pct_cfm": 58.0,
+    "p_fan_100pct_Pa": 25.08,
+    "speed_margin_pct": 6.4,
+    "v_test_if_fan_10pct_slow_mps": 4.76,
+    "rpm_for_5mps": 2828.0,
+    "pwm_for_5mps_pct": 93.2,
+    "v_test_at_600rpm_mps": 0.91,
+    "velocities": {
+     "v1": 1.25,
+     "v3": 5.0,
+     "v_cell": 2.358,
+     "v_fan_annulus": 2.747,
+     "Re_cell": 775.819,
+     "Re_test": 23026.316,
+     "A_plate_overlap_mm2": 9228.924
+    }
+   }
+  },
+  "sensitivity_if_losses_are_higher": {
+   "losses_x1.5": {
+    "Q_cfm": 61.1,
+    "v_test_mps": 5.88
+   },
+   "losses_x2": {
+    "Q_cfm": 57.9,
+    "v_test_mps": 5.58
+   },
+   "losses_x3": {
+    "Q_cfm": 52.1,
+    "v_test_mps": 5.02
+   }
+  },
+  "worst_case_high_losses_fan_10pct_slow_mps": 4.76,
+  "acceptance_test": "assemble the air path (straws, both screens, fan plate; R3.2 has no fan guard - its loss stays in the model as margin); at 100 % PWM read rpm (tach) and v_dp from the BMP280 pair (no anemometer); PASS if v >= 5.25 m/s",
+  "verdict": "PREDICTED PASS (model, all three loss cases): full speed gives 6.27 m/s (best estimate; range 5.32-6.56), +25 % speed margin; 5 m/s needs ~2410 rpm (~77 % PWM). Confirm with the acceptance test."
+ }
+}
