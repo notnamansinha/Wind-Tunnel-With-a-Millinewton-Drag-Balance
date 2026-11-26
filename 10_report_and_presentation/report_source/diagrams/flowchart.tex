@@ -1,0 +1,56 @@
+% Firmware flowchart: NEW_ENR206_WindTunnel.ino (setup + loop), as flashed 17 Nov 2026
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\definecolor{cB}{HTML}{2A78D6}
+\definecolor{cO}{HTML}{EB6834}
+\definecolor{cA}{HTML}{1BAF7A}
+\definecolor{ink2}{HTML}{52514E}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]}, node distance=4.5mm and 9mm,
+  term/.style={draw, thick, rounded corners=7pt, fill=cO!12, align=center, minimum height=7mm, text width=40mm},
+  proc/.style={draw, thick, fill=cB!7, align=center, minimum height=7mm, text width=46mm},
+  dec/.style={draw, thick, diamond, aspect=2.6, fill=cA!10, align=center, inner sep=0.5pt, text width=27mm},
+  side/.style={draw, thick, fill=cB!7, align=center, minimum height=7mm, text width=44mm},
+  ar/.style={->, thick},
+  yn/.style={font=\scriptsize\bfseries, text=ink2}
+]
+\node[term] (start) {Power on: USB plugged in};
+\node[proc, below=of start] (setup) {setup(): serial 115200 baud; I$^2$C bus 1 (GPIO 21/22) and bus 2 (GPIO 16/17); find BMP180 \#1, \#2, MPU6050, LCD; load $K$ from flash; tach interrupt on GPIO27};
+\node[proc, below=of setup] (cmd) {Read serial commands\\(tare, cal, pzero, view, \dots)};
+\node[proc, below=of cmd] (hx) {Read HX711 when DOUT is low;\\reject invalid 24-bit words};
+\node[dec, below=of hx] (tq) {Tare pending and no tach pulse for 3 s?};
+\node[side, right=of tq] (tare) {Tare: mean of 10 samples becomes the zero};
+\node[dec, below=of tq] (sec) {1 s since the last rpm window?};
+\node[side, right=of sec] (rpm) {rpm = 60 $f$ / 2 from edge timing;\\vibration RMS};
+\node[dec, below=of sec] (csv) {100 ms since the last CSV line?};
+\node[side, right=of csv, text width=46mm] (sens) {Read both BMP180s, $\rho = p/(RT)$;\\learn $\Delta p$ zero if the fan stopped 8 s;\\NTC temperature; print 19-column CSV};
+\node[dec, below=of csv] (lost) {HX711 or LCD lost (supply off)?};
+\node[side, right=of lost] (stop) {Safe stop: cancel fan duty, show warning};
+\node[proc, below=of lost] (lcd) {Every 0.5 s update the LCD (resync every 30 s); every 2 s look for missing I$^2$C devices};
+
+\draw[ar] (start) -- (setup);
+\draw[ar] (setup) -- (cmd);
+\draw[ar] (cmd) -- (hx);
+\draw[ar] (hx) -- (tq);
+\draw[ar] (tq) -- node[yn, above]{yes} (tare);
+\draw[ar] (tq) -- node[yn, pos=0.3, left]{no} (sec);
+\draw[ar] (tare) |- ($(tq.south)!0.5!(sec.north)$);
+\draw[ar] (sec) -- node[yn, above]{yes} (rpm);
+\draw[ar] (sec) -- node[yn, pos=0.3, left]{no} (csv);
+\draw[ar] (rpm) |- ($(sec.south)!0.5!(csv.north)$);
+\draw[ar] (csv) -- node[yn, above]{yes} (sens);
+\draw[ar] (csv) -- node[yn, pos=0.3, left]{no} (lost);
+\draw[ar] (sens) |- ($(csv.south)!0.5!(lost.north)$);
+\draw[ar] (lost) -- node[yn, above]{yes} (stop);
+\draw[ar] (lost) -- node[yn, pos=0.3, left]{no} (lcd);
+\draw[ar] (stop) |- ($(lost.south)!0.5!(lcd.north)$);
+\draw[ar] (lcd.west) -- ++(-0.9,0) |- node[pos=0.25, left, yn]{loop() repeats} (cmd.west);
+\end{tikzpicture}
+\end{document}

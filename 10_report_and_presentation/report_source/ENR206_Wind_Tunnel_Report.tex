@@ -1,0 +1,767 @@
+% ENR206 Sensors, Instruments and Experimentation - project report
+% Desktop suction wind tunnel with sensor-based drag and airspeed measurement
+%
+% Build:   pdflatex ENR206_Wind_Tunnel_Report.tex   (run twice for the cross-references)
+% Figures: report/figures/*.pdf  <- analysis/make_figures.py  (from the raw bench logs)
+%          report/diagrams/*.pdf <- report/diagrams/*.tex     (pdflatex each)
+% Photos:  drop JPG files with the names listed in photos/README.txt and rebuild;
+%          until a file exists, a labelled empty box is printed in its place.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper, margin=22mm, top=20mm, bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{beramono}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs, tabularx, array, multirow}
+\usepackage[table]{xcolor}
+\usepackage{caption, subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol, group-minimum-digits=4, uncertainty-mode=separate, mode=text}
+\usepackage{sansmath}
+\usepackage{xltabular}
+
+% ------------------------------------------------------------------ fill these in
+\newcommand{\fillin}[1]{\colorbox{yellow!45}{\strut #1}}
+\newcommand{\StudentA}{Naman Kumar Sinha}
+% ------------------------------------------------------------------
+
+\definecolor{cB}{HTML}{2A78D6}
+\definecolor{cO}{HTML}{EB6834}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{codebg}{HTML}{F6F6F4}
+
+% photo slot: uses photos/<file> when it exists, otherwise prints a labelled box
+\newcommand{\photo}[4][]{%
+  \IfFileExists{photos/#2}{\includegraphics[width=#3, height=#4, keepaspectratio]{photos/#2}}{%
+    \fbox{\parbox[c][#4][c]{\dimexpr#3-2\fboxsep-2\fboxrule}{\centering\color{ink2}\footnotesize
+      \textbf{PHOTO}\\[1mm] #1\\[1mm] {\scriptsize\texttt{\detokenize{photos/#2}}}}}}}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep, leftmargin=*, topsep=2pt}
+\captionsetup{font=small, labelfont=bf, margin=4mm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize ENR206 Sensors, Instruments and Experimentation}
+\fancyhead[R]{\footnotesize Desktop suction wind tunnel}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\lstdefinestyle{ide}{
+  basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{black!25},
+  numbers=left, numberstyle=\tiny\color{ink2}, numbersep=6pt, xleftmargin=14pt, framexleftmargin=14pt,
+  keywordstyle=\color{cB}\bfseries, commentstyle=\color{black!55}\itshape, stringstyle=\color{cO},
+  breaklines=true, showstringspaces=false, columns=fullflexible, keepspaces=true, tabsize=2}
+\lstset{style=ide}
+
+\begin{document}
+\sansmath
+
+% ================================================================== TITLE PAGE
+\begin{titlepage}
+\centering
+\begin{flushleft}
+{\large \StudentA\par}
+\end{flushleft}
+\vspace{6mm}
+{\LARGE\bfseries Desktop Suction Wind Tunnel with\\[2mm] Sensor-Based Drag and Airspeed Measurement\par}
+\vspace{3mm}
+{\large ENR206 Sensors, Instruments and Experimentation\par}
+{\normalsize Ahmedabad University \quad|\quad November 2026\par}
+\vspace{6mm}
+\vspace{4mm}
+\includegraphics[width=0.85\textwidth]{renders/cad_overall.png}\par\vspace{1mm}
+{\small The complete tunnel (CAD model): 690 mm long, 240 mm wide, 214 mm high. Air enters at the screen on the left.\par}
+\end{titlepage}
+
+% ================================================================== SUMMARY
+\section*{Summary}
+We designed, built and tested a small open-circuit wind tunnel that sits on a desk and measures the drag on a 12~mm model.
+A 120~mm PC fan at the downstream end pulls room air through an insect-net screen, a plastic-straw honeycomb, a second screen,
+a 4:1 contraction, a $70\times70$~mm clear test section and a $5^\circ$ diffuser. Every size comes from the design method of
+Baydono and Sleiman (KTH, 2024) \cite{kth}, scaled down to the fan we could buy.
+
+The tunnel is also a sensor system. A 1~kg bar load cell with an HX711 24-bit converter weighs the drag. Two BMP180
+pressure sensors, an NTC thermistor and the fan's own tachometer give pressure, air density, temperature and fan speed, and
+an MPU6050 reports vibration. An ESP32 reads everything at 10~Hz, shows it on a 16$\times$2 LCD and sends a CSV line to a
+laptop.
+
+Main results, all computed from the raw bench logs of 15--17 November 2026:
+\begin{itemize}
+  \item Test-section speed at full fan (3037~rpm): \textbf{\SI{6.1 \pm 0.4}{\metre\per\second}}. The design target was
+        \SI{5}{\metre\per\second}; our own fan-and-loss model had predicted \SI{6.35}{\metre\per\second} at this fan speed.
+  \item Drag of the 12~mm cube on its sting: \textbf{\SI{3.96 \pm 0.30}{\milli\newton}} over 11 fan on/off steps.
+        This is about 0.4~g of force, measured with a single-reading noise of \SI{0.4}{\milli\newton} while the fan runs.
+  \item Drag rises with the square of fan speed to within 3.5~\%, and the cube's drag coefficient stays between 1.02 and
+        1.07 for Reynolds numbers from 3000 to 4600. Both agree with textbook behaviour of a sharp-edged bluff body.
+  \item The sphere-to-cube drag ratio is 0.39 against a textbook 0.38. This check does not depend on the force calibration.
+\end{itemize}
+The pressure-pair airspeed did not work as planned because the balance box leaks to the room, and the force scale rests on a
+single 1~g calibration mass. Both limits are discussed in Section~\ref{sec:limits}.
+
+\tableofcontents
+\newpage
+
+% ================================================================== 1 INTRODUCTION
+\section{Introduction}
+\label{sec:intro}
+A wind tunnel holds a model still and moves air past it, so the forces on the model can be measured. Large research
+tunnels are expensive and need a lot of space. For teaching, a tunnel that fits on a desk and runs from a lab power supply
+is far more useful, as long as the air in the test section is steady and its speed is known.
+
+Our starting point was the bachelor thesis \emph{Portable wind tunnel design} by Baydono and Sleiman \cite{kth}. It collects
+design rules from Barlow, Rae and Pope \cite{barlow} and Mehta and Bradshaw \cite{mehta} and turns them into a step-by-step
+method: choose the test section first, then size the settling chamber, contraction, honeycomb, diffuser and fan around it.
+Their example tunnel has a $200\times200$~mm test section and a design speed of \SI{5}{\metre\per\second}. They did not build
+it or measure anything.
+
+\textbf{Aim.} Build a tunnel of the same type, small enough for a desk, and fit it with sensors so that it can measure
+(a) the airspeed in the test section and (b) the drag force on small models, then check the measurements against physics
+we already know.
+
+\textbf{Objectives.}
+\begin{enumerate}
+  \item Apply the thesis method to a buyable 120~mm fan and reach at least \SI{5}{\metre\per\second} in the test section.
+  \item Build a force balance that resolves the drag of a 12~mm cube (a few millinewtons).
+  \item Measure airspeed without an anemometer, using only the sensors on the tunnel.
+  \item Log every sensor at 10~Hz and reduce the data into drag, drag coefficient and Reynolds number.
+\end{enumerate}
+
+% ================================================================== 2 PARTS
+\section{List of parts, equipment and apparatus used}
+\label{sec:parts}
+Table~\ref{tab:parts} lists what is in the tunnel as built on 17 November 2026. A few parts in the original design were
+left out during the build (speed knob, INA219 current sensor, PWM transistor, servo, fuse and power switch). They are not
+listed. The electronics bought for the project cost about Rs~2,660; the ESP32, LCD, HX711, MPU6050 and load cell were already
+owned.
+
+{\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{43mm} c X@{}}
+\caption{Parts, equipment and apparatus (as built).}\label{tab:parts}\\
+\toprule
+\textbf{Item} & \textbf{Qty} & \textbf{Specification and role} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Item} & \textbf{Qty} & \textbf{Specification and role} \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textit{Sensors and electronics}}\\
+ESP32 DevKit V1 (ESP32-WROOM-32) & 1 & 30-pin board, dual-core 240~MHz, 12-bit ADC, two I$^2$C buses; reads all sensors, drives the LCD, sends CSV over USB \\
+1~kg bar load cell & 1 & $80\times12.7\times12.7$~mm aluminium bar with a full strain-gauge bridge; senses drag \\
+HX711 module & 1 & 24-bit ADC for bridge sensors, gain 128, 10 samples/s; reads the load cell \\
+BMP180 (GY-68 board) & 2 & barometric pressure and temperature, 300--1100~hPa, I$^2$C address 0x77; settling chamber and balance box \\
+MF58 NTC thermistor & 1 & 10~k$\Omega$ at 25~$^\circ$C, B = 3950~K, glass bead; air temperature \\
+MPU6050 (GY-521 board) & 1 & 3-axis accelerometer and gyroscope; fan vibration \\
+Arctic P12 Pro fan & 1 & 120~mm, 12~V, 0.33~A, up to 3000~rpm, 4-wire with tach output; drives the air \\
+16$\times$2 LCD with PCF8574 backpack & 1 & I$^2$C (0x27), 5~V; live display of rpm, force, speed, temperature \\
+BSS138 level converter & 1 & 4 channels, 3.3~V $\leftrightarrow$ 5~V; LCD bus and HX711 lines \\
+LM2596 buck module & 1 & 12~V in, set to 5.0~V out; powers LCD, HX711 and the converter's 5~V side \\
+Resistors, capacitor & 2+1 & 10~k$\Omega$ 1~\% (NTC divider, tach pull-up), 100~nF ceramic (NTC filter) \\
+Breadboards, wires & 2 & 830-point boards, jumper wires, 22~AWG silicone wire for 12~V \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Structure and models}}\\
+Laser-cut sheet & 45 pcs & 3~mm cast acrylic; ducts, flanges, base and balance box; test section walls clear \\
+3D-printed parts (PLA) & 15 & load-cell pedestal and sting clamp, overload stops, pressure pods, lid blocks, calibration pulley \\
+Test models (PLA) & 2 & 12~mm cube and \O13.54~mm sphere, both 144~mm$^2$ frontal area \\
+Paper straws & 529 & \O6~mm, cut to 38~mm; the honeycomb \\
+Fibreglass net & 2 & 18$\times$16 mesh per inch, open area about 0.64; inlet and turbulence screens \\
+Steel rod (sting) & 1 & \O2~mm, holds the model on the load cell through a \O8~mm floor hole \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Equipment and software}}\\
+Lab DC power supply & 1 & 12.0~V with a 1~A current limit; its output button is the on/off switch \\
+Laptop & 1 & powers the ESP32 over USB, runs the Python logger \\
+Laser cutter, 3D printer & -- & university laser cutter; Anycubic Kobra 2 Neo for PLA parts \\
+Digital multimeter & 1 & set the LM2596 to 5.0~V, check wiring \\
+Software & -- & Fusion 360 (CAD), PlatformIO / Arduino IDE (firmware), Python 3 with NumPy and Matplotlib (analysis) \\
+\bottomrule
+\end{xltabular}}
+
+% ================================================================== 3 DESIGN BACKGROUND
+\section{Introduction to the design and the theory used}
+\label{sec:design}
+
+\subsection{Sizing the tunnel with the thesis method}
+The thesis designs the test section first and everything else around it. We had to start from the other end, because the
+fan was the one part we could not make. Equations (20) and (21) of the thesis ask for a fan area two to three times the
+test-section area. With the fan's \O117~mm opening this allows a test section of at most 73~mm, so we chose 70~mm and kept
+the thesis ratio of length to side (2:1), giving a 140~mm long test section. From there we followed the thesis order.
+Table~\ref{tab:rules} compares each rule with what we built.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Thesis design rules \cite{kth} and the values used in our tunnel (all lengths in mm).}
+\label{tab:rules}
+\begin{tabularx}{\textwidth}{@{}l X l l c@{}}
+\toprule
+\textbf{Part} & \textbf{Rule (thesis eq.)} & \textbf{Thesis example} & \textbf{Our tunnel} & \textbf{OK} \\
+\midrule
+Test section & square; model width $\le 0.8\times$ section width & 200 $\times$ 200, L 400 & 70 $\times$ 70, L 140; model 12 (0.17) & yes \\
+Contraction & area ratio 4--6; walls at $12^\circ$ (eq.~1--3) & ratio 4, L 470 & 140 $\to$ 70 mm, ratio 4, L 164.7 & yes \\
+Settling chamber & length = half the inlet side (eq.~31) & 200 & 140 $\times$ 140, L 70 & yes \\
+Honeycomb & cell L/D 7--10, porosity about 0.8 (eq.~4, 16) & L/D 7, 0.81 & 529 straws, L/D 7.0, porosity 0.855 & yes \\
+Screen & at the end of the settling chamber & -- & fibreglass net, open area 0.64 & yes \\
+Diffuser & area ratio $<$ 2.5, angle $5$--$7^\circ$ (eq.~18--19) & AR 2, $7^\circ$ & AR 2.0, $5^\circ$, L 165.7, exit 99 & yes \\
+Fan & fan area / test area 2--3 (eq.~20--21) & 2 & \O117 opening: 2.19 & yes \\
+Design speed & test-section speed & 5 m/s & 5 m/s target; 6.1 m/s measured & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the contraction, the thesis gives the length from the inlet side $h_{tot}$, the outlet side $h$ and the wall angle $\alpha$:
+\begin{equation}
+  L_c = \frac{h_{tot}-h}{2\tan\alpha} = \frac{140-70}{2\tan 12^\circ} = 164.7~\text{mm}.
+\end{equation}
+The diffuser length follows from its half-angle $\theta$ and area ratio AR:
+\begin{equation}
+  L_d = \frac{D_1\left(\sqrt{AR}-1\right)}{2\tan\theta} = \frac{70\,(\sqrt{2}-1)}{2\tan 5^\circ} = 165.7~\text{mm},
+\end{equation}
+and the exit side is $70\sqrt{2}=99$~mm. We took the smallest angle in the allowed range ($5^\circ$) because the flow is least
+likely to separate from the walls there, and the tunnel is still only 690~mm long.
+
+The honeycomb is the part the thesis authors found hardest to design. We followed their supervisor's hint and used drinking
+straws: 529 plastic straws (\O6~mm outside, about 5.4~mm inside) packed $23\times23$ fill the $140\times140$~mm duct. Cut to
+38~mm they give $L/D = 7.0$, and the open area is 85.5~\% of the duct.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{renders/cad_labelled.png}
+\caption{The tunnel with its main sections and overall size. Air enters at the screen on the left and leaves through the fan
+on the right. All dimensions in millimetres (mm).}
+\label{fig:cad}
+\end{figure}
+
+\subsection{Air speed along the tunnel}
+The thesis uses the continuity equation, $v_1A_1 = v_2A_2$, to find the speed in every section. Figure~\ref{fig:profile}
+draws this along the tunnel axis for the 5~m/s design point and for the 6.1~m/s we measured. The air moves slowly
+through the honeycomb (1.25~m/s at the design point), which keeps the straw losses small, speeds up four times in the
+contraction and slows to half the test speed before it reaches the fan.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_axis_profile.pdf}
+\caption{Top: side profile of the air path (all dimensions in mm; flanges not drawn). Bottom: mean air speed from the
+continuity equation at the design point and at the measured full-fan speed.}
+\label{fig:profile}
+\end{figure}
+
+\subsection{Will the fan reach the speed?}
+The thesis stops at the fan size. We added one more check: the fan must supply the pressure that the tunnel loses at the
+wanted flow. We added up the loss of every part (inlet, screens, straws, contraction, walls, model, diffuser, fan plate) using
+loss coefficients from Barlow, Rae and Pope \cite{barlow} and Idelchik \cite{idelchik}, with a low, a best and a high
+estimate. The fan curve comes from the Arctic data sheet \cite{arctic}. Where the two curves cross is the operating point
+(Figure~\ref{fig:fan}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_fan_operating_point.pdf}
+\caption{Fan pressure against tunnel loss, both drawn against the test-section speed. The black dot is the predicted operating
+point at the measured fan speed (3036~rpm). The green band is the measured speed, \SI{6.1 \pm 0.4}{m/s}.}
+\label{fig:fan}
+\end{figure}
+
+The best estimate predicts \SI{6.35}{m/s} at full fan, with \SI{5.4}{m/s} to \SI{6.6}{m/s} between the high and low loss
+cases. The measured \SI{6.1}{m/s} lies inside that range, 4~\% below the best estimate. So the loss model was a little
+optimistic, but it was good enough to choose the fan.
+
+\subsection{Boundary layer}
+The thesis checks that the boundary layer on the test-section walls stays thin, using the laminar flat-plate result
+\begin{equation}
+  \delta_{95} = \frac{5x}{\sqrt{Re_x}}, \qquad Re_x = \frac{v\,x}{\nu}.
+\end{equation}
+At \SI{6.1}{m/s} and $\nu = \SI{1.58e-5}{m^2/s}$ (air at 27~$^\circ$C), $Re_x$ reaches only 54{,}000 at the end of the test
+section, so the layer stays laminar. It is \SI{2.1}{mm} thick at the cube and \SI{3.0}{mm} at the exit
+(Figure~\ref{fig:bl}). The cube's lowest face is 29~mm above the floor, so the model sits in undisturbed air.
+
+While repeating this calculation we noticed that the thesis reports a maximum thickness of 0.055~cm for its own
+400~mm test section at \SI{5}{m/s}. The same formula in SI units gives 5.5~mm, ten times more. The conclusion of the thesis
+does not change (5.5~mm is still small next to a 200~mm section), but it shows why we recomputed every number ourselves instead of copying them.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{figures/fig_boundary_layer.pdf}
+  \caption{Laminar boundary layer on the test-section floor.}
+  \label{fig:bl}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{renders/cad_honeycomb.png}
+  \caption{The straw honeycomb: $23\times23$ straws, 38~mm long, in the 140~mm duct.}
+  \label{fig:straws}
+\end{subfigure}
+\caption{Flow conditioning and the boundary layer.}
+\end{figure}
+
+% ================================================================== 4 WORKING
+\section{Working of the project}
+\label{sec:working}
+
+\subsection{Air path and force balance}
+The tunnel is a \emph{suction} tunnel: the fan sits behind the test section and pulls air through it. The air reaching the model
+has not passed through the fan, so it carries none of the fan's swirl. The screens and straws remove most of the eddies left in
+the room air, and the 4:1 contraction reduces the remaining unevenness further.
+
+The model sits on a \O2~mm steel sting that passes through a \O8~mm hole in the test-section floor. Below the floor, inside a
+closed box, the sting is clamped to the free end of the 1~kg bar load cell, which lies on its side so that it bends along the
+flow (Figure~\ref{fig:balance}). The drag pushes the model downstream, the bar bends very slightly, and the strain gauges on
+the bar change the bridge output by a few microvolts. Two stops 0.1~mm away protect the cell if someone knocks the model.
+The box keeps the airflow away from the cell and the sting.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.52\textwidth}\centering
+  \includegraphics[width=\textwidth]{renders/cad_force_balance.png}
+  \caption{Load cell between its pedestal and the sting clamp (CAD, before gluing).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\textwidth}\centering
+  \photo[Close-up: cube on the sting inside the clear test section]{test_section_cube.jpg}{\textwidth}{62mm}
+  \caption{The 12~mm cube on its \O2~mm sting in the test section; the lab supply is behind.}
+\end{subfigure}
+\caption{The force balance.}
+\label{fig:balance}
+\end{figure}
+
+\subsection{Block diagram}
+Figure~\ref{fig:block} shows each measured quantity, the sensor that sees it, the conditioning circuit, and where the
+result goes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{diagrams/block_diagram.pdf}
+\caption{Block diagram of the measurement system as built.}
+\label{fig:block}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Drag.} The load-cell bridge is excited by the HX711 and its output is amplified 128 times and converted
+        to a 24-bit number ten times per second. The HX711 runs from 5~V, so its two logic lines pass through the level
+        converter to the 3.3~V ESP32.
+  \item \textbf{Pressure.} BMP180 \#1 sits in a sealed pod over a \O2~mm hole in the settling chamber and gives the
+        static pressure and temperature there, from which the ESP32 computes air density $\rho = p/(R\,T)$.
+        BMP180 \#2 sits in a second pod on the balance box. The idea was that the pressure drop across the contraction,
+        $\Delta p = p_1-p_2$, gives the airspeed through $v=\sqrt{2\Delta p/(\rho K)}$. Both sensors have the fixed address
+        0x77, so each needs its own I$^2$C bus.
+  \item \textbf{Temperature.} The NTC and a 10~k$\Omega$ resistor form a divider on the 3.3~V rail. The ESP32 reads the
+        middle point with its ADC and converts the resistance to temperature with the beta equation.
+  \item \textbf{Fan speed.} The fan's tach wire is an open-collector output that pulls low twice per revolution. A 10~k$\Omega$
+        resistor pulls it up to 3.3~V and the ESP32 times the falling edges in an interrupt.
+  \item \textbf{Vibration.} The MPU6050 on the fan saddle is sampled at 100~Hz; the ESP32 reports the RMS over each second.
+  \item \textbf{Outputs.} The LCD shows rpm, force, airspeed and temperature. Every 0.1~s the ESP32 prints one CSV line
+        with 19 columns, which a Python logger on the laptop saves to a file.
+\end{itemize}
+
+\subsection{Circuit diagram}
+Figure~\ref{fig:circuit} is the circuit as built. Tinkercad has no ESP32, HX711 or BMP180, so we drew it with the
+CircuitikZ package from our own wire list. The circuit has three supply levels:
+\begin{itemize}
+  \item \textbf{12~V} from the lab supply goes straight to the fan and to the LM2596 buck converter. The supply's 1~A current
+        limit replaces the fuse of the original design.
+  \item \textbf{5~V} from the LM2596 feeds the LCD, the HX711 and the high side of the level converter. We first powered the
+        LCD from the ESP32's 3.3~V pin; the backlight overloaded the regulator and the board reset about 60 times.
+  \item \textbf{3.3~V} from the ESP32's own regulator (fed by USB) feeds both BMP180s, the MPU6050, the NTC divider and the
+        tach pull-up. All grounds are joined.
+\end{itemize}
+The fan's PWM wire is left open, so the fan always runs at full speed when its 12~V lead is plugged in. To stop it, we pull
+that lead out; for lower speeds we turn the supply voltage down. GPIO34 is tied to ground because the speed knob it was
+meant for was not fitted. A 100~\textmu F capacitor across the 12~V supply ($C_1$) is in the design but not yet fitted; without
+it the USB link dropped three times when the fan lead was plugged in.
+
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textwidth]{diagrams/circuit.pdf}
+\caption{Circuit diagram of the tunnel as built (17 November 2026). The level converter U3 is one 4-channel board: channels
+2 and 3 carry the HX711 lines, channels 1 and 4 the LCD's I$^2$C lines.}
+\label{fig:circuit}
+\end{sidewaysfigure}
+
+\subsection{Firmware and flowchart}
+The ESP32 firmware is written in C++ (Arduino framework) and flashed with PlatformIO. It has no blocking waits: every task
+runs when its timer is due, so the 10~Hz CSV output never stalls. Figure~\ref{fig:flow} shows the main loop. Three details
+mattered on the bench:
+\begin{itemize}
+  \item \textbf{Tare only when the air is still.} The firmware zeroes the load cell only after the tach has given no pulse
+        for 3~s. In an early version it tared at boot even if the fan was already spinning, which hid the drag.
+  \item \textbf{Reject bad HX711 words.} A loose wire made the HX711 return values such as $-8{,}388{,}608$. The firmware
+        checks that the data line is released after the 25th clock pulse and discards the word otherwise.
+  \item \textbf{Safe stop.} The LCD and HX711 run on the LM2596, so if either disappears the 12~V supply is off; the firmware
+        then cancels any fan command.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth, height=0.78\textheight, keepaspectratio]{diagrams/flowchart.pdf}
+\caption{Flowchart of the ESP32 firmware.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Code}
+The excerpts below are copied from the firmware (\texttt{NEW\_ENR206\_WindTunnel.ino}, 1,300 lines) and from our analysis
+script. The full code is in the project folder \texttt{05\_Firmware\_and\_Logger}.
+
+\begin{figure}[!htbp]
+\lstinputlisting[language=C++, title={\footnotesize\bfseries Pin map (GPIO25 is defined but not wired: the fan PWM input is left open)}]{code/fw_pins.ino}
+\lstinputlisting[language=C++, title={\footnotesize\bfseries Fan tach: interrupt and rpm from edge-to-edge timing}]{code/fw_tach.ino}
+\caption{Code excerpt 1: pins and fan speed.}
+\label{fig:code1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\lstinputlisting[language=C++, title={\footnotesize\bfseries HX711: read one 24-bit sample (bit-banged, channel A, gain 128)}]{code/fw_hx711.ino}
+\lstinputlisting[language=C++, title={\footnotesize\bfseries NTC temperature, air density and pressure-pair airspeed (every 100 ms)}]{code/fw_sensors.ino}
+\caption{Code excerpt 2: load cell, temperature, density and airspeed.}
+\label{fig:code2}
+\end{figure}
+
+\subsection{Calibration of the force balance}
+The HX711 gives counts, not newtons, so the balance needs a scale factor $K$ in counts per newton. We calibrated it in place.
+The 12~mm cube, which weighs 1.00~g by the slicer estimate, was hung on a thread that runs level over a small pulley
+and pulls the sting downstream with its weight, \SI{9.81}{mN}. Then the cube was put back on the sting, where its weight acts
+along the sting and adds no drag-direction force. Figure~\ref{fig:cal} shows the two readings, 30~s each:
+\begin{equation}
+  K = -\frac{6181-3298}{\SI{9.81e-3}{N}} = -2.94\times10^{5}~\text{counts/N}.
+\end{equation}
+The sign is negative because a downstream force lowers the count. One count is therefore \SI{3.4}{\micro\newton}. A single
+reading scatters by 60--80 counts (0.2--0.3~mN), so averaging is needed: a 20~s mean has about \SI{0.03}{mN} of random error.
+Fifteen corrupt words from a loose wire (values near $\pm10^5$ counts) were removed before averaging.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{figures/fig_calibration.pdf}
+  \caption{One-point calibration with the 1~g cube.}
+  \label{fig:cal}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{figures/fig_noise.pdf}
+  \caption{Scatter of single readings, fan off and fan on.}
+  \label{fig:noise}
+\end{subfigure}
+\caption{Load-cell scale and noise.}
+\end{figure}
+
+\subsection{Measurement method: steps at each fan switch}
+The load cell zero creeps by up to 0.7~mN over a few minutes, which is a large part of a 4~mN drag. Instead of trusting a
+zero taken at the start, we switch the fan on and off every one to two minutes and look only at the \emph{step} in the reading
+at each switch. For every switch the analysis script averages the 20~s before it and the 20~s that start 15~s after it (the
+fan needs about 10~s to spin up and the cell a few seconds to settle). A slow drift changes both windows by almost the same
+amount and cancels. Figure~\ref{fig:ts} shows a run with the cube on: 11 switches, 11 steps.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_drag_timeseries.pdf}
+\caption{Drag run with the cube, 17 November (log \texttt{D3R1}). Shaded: fan on. Triangles: the 11 switches used. The fan-off
+level wanders by about 0.7~mN over 13 minutes; the step method is not affected by this. The short spikes in rpm at
+switch-off come from contact bounce when the fan lead is pulled out.}
+\label{fig:ts}
+\end{figure}
+
+\subsection{Airspeed without an anemometer}
+We did not have an anemometer or Pitot tube, so the airspeed has to come from the tunnel's own sensors. We used two methods.
+
+\textbf{Two reference bodies.} The cube (Cd = 1.05 face-on \cite{hoerner}) and the sphere (Cd $\approx$ 0.40 at these
+Reynolds numbers \cite{white}) have the same frontal area $A = 144$~mm$^2$ and sit on the same sting. Measured at the same fan
+speed, their drags are
+\begin{equation}
+  F_{cube} = C_{D,c}\,q\,A + F_{sting}, \qquad F_{sphere} = C_{D,s}\,q\,A + F_{sting},
+\end{equation}
+where $q=\tfrac12\rho v^2$ is the dynamic pressure. Subtracting removes the unknown sting drag:
+\begin{equation}
+  q = \frac{F_{cube}-F_{sphere}}{(C_{D,c}-C_{D,s})\,A}
+    = \frac{(3.96-1.91)\times10^{-3}}{0.65\times144\times10^{-6}} = \SI{21.8}{Pa},
+  \qquad v = \sqrt{\frac{2q}{\rho}} = \SI{6.10}{m/s}
+\end{equation}
+with $\rho = \SI{1.172}{kg/m^3}$ from BMP180 \#1. The same two equations give the sting's share as \SI{0.65}{mN}, close to the
+\SI{0.60}{mN} we measured with the sting alone. The bodies act as two known standards, in the same way that a known mass
+calibrates a scale.
+
+\textbf{Fan speed.} By the fan laws the airspeed is proportional to the fan speed, so once $v$ is known at full speed,
+$v = (6.10/3037)\times\text{rpm} = 0.00201\times\text{rpm}$ gives it at any other supply voltage. The tach is read very
+precisely (3037~$\pm$~1~rpm over 15~minutes), so this is the working airspeed reference for lower speeds.
+
+% ================================================================== 5 APPLICATIONS
+\section{Applications of the project}
+\label{sec:apps}
+\begin{itemize}
+  \item \textbf{Teaching fluid mechanics.} Students can see that drag grows with the square of speed, compare a cube with a
+        sphere, and work out drag coefficients and Reynolds numbers from real data. The clear test section also allows smoke
+        or tuft visualisation, which is what the thesis built its tunnel for.
+  \item \textbf{Teaching sensors and instrumentation.} The tunnel has a strain-gauge bridge with a 24-bit ADC, barometric
+        sensors on two I$^2$C buses, a thermistor divider, a Hall-type tach output and an accelerometer. Each one shows a
+        different conditioning problem: level shifting, pull-ups, filtering, address conflicts, zero drift.
+  \item \textbf{Testing small shapes.} Any model up to about 15~mm across (5~\% blockage) can be printed and compared:
+        car or drone body sections, sensor housings, fins or textured spheres.
+  \item \textbf{Calibrating small airflow sensors.} With the rpm-based airspeed, a hot-wire probe, a small vane anemometer
+        or a low-range differential pressure sensor can be placed in the lid port and checked between 4 and 6~m/s.
+  \item \textbf{Lab practice in measurement method.} Zero drift, noise averaging, step bracketing and uncertainty
+        budgets all appear naturally in the data.
+\end{itemize}
+
+% ================================================================== 6 RESULTS
+\section{Results: the project was working as intended}
+\label{sec:results}
+The tunnel ran for several hours over three days (15--17 November 2026), and all sensors worked together through the final
+firmware. The fan ran steadily at 3037~rpm, the load cell resolved the drag of a 12~mm cube, and the logger recorded every
+run. The graphs below are drawn directly from those logs by our script \texttt{analysis/make\_figures.py}; each answers
+one question we set out to check.
+
+\subsection{Does the tunnel reach the design speed?}
+Yes. Figure~\ref{fig:methods} collects every estimate of the full-fan speed. The two drag-based methods from this report agree
+at 6.1--6.2~m/s, and the design predictions (6.19~m/s by 3-D CFD, 6.35~m/s by the loss model) lie close by. The pressure pair
+gave 6.8~m/s on 16 November, before we found that its second pod reads a leaky box (Section~\ref{sec:limits}). Every
+estimate is above the 5~m/s target of the thesis.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_airspeed_methods.pdf}
+\caption{Test-section speed at full fan from five independent routes. Bars show the stated uncertainty or the design range.}
+\label{fig:methods}
+\end{figure}
+
+\subsection{How large is the drag and how repeatable is it?}
+Figure~\ref{fig:bodies} shows every step measured at full fan. The cube on its sting gave \SI{3.96}{mN} with a standard
+deviation of \SI{0.30}{mN} over 11 steps (7.6~\%); the standard error of the mean is \SI{0.09}{mN}. The sphere gave
+\SI{1.91}{mN} (2 clean steps; the third fan-on period was too short and the fan never reached full speed). The bare sting gave
+0.22--1.09~mN over two runs, mean \SI{0.60}{mN}: its drag is small, so the step is close to the noise.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{figures/fig_body_comparison.pdf}
+  \caption{Drag at full fan; every dot is one fan switch.}
+  \label{fig:bodies}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\textwidth]{figures/fig_drag_vs_rpm2.pdf}
+  \caption{Cube drag against the square of fan speed.}
+  \label{fig:sweep}
+\end{subfigure}
+\caption{Drag results.}
+\end{figure}
+
+With the measured sting drag removed, the cube alone gives \SI{3.36}{mN} and the sphere \SI{1.31}{mN}. Their ratio is
+\textbf{0.39}. The textbook ratio, $0.40/1.05 = 0.38$, matches. Because both bodies have the same area and see the same air,
+this ratio does not depend on the load-cell scale or on the airspeed. It is the cleanest test of the balance we have.
+(Using the lowest and highest sting values instead of the mean gives 0.29--0.45.)
+
+\subsection{Does the drag follow \texorpdfstring{$F \propto v^2$}{F ~ v squared}?}
+For a bluff body the drag coefficient hardly changes with speed, so the drag should grow with $v^2$, and by the fan laws
+with the square of fan speed $N^2$. We lowered the supply voltage in steps with the cube fitted (log \texttt{D3R5}). The fan
+held three steady speeds, 1964, 2209 and 2246~rpm. Figure~\ref{fig:sweep} plots their drag together with the full-speed
+value against $N^2$. A straight line through the origin fits all four points within 3.5~\%
+(residuals $+0.6$, $-3.5$, $-2.6$ and $-1.3$~\%). This confirms two things at once: the force chain is linear, and the airspeed
+is proportional to fan speed, which justifies the rpm-based speed scale.
+
+\subsection{Drag coefficient against Reynolds number}
+The drag coefficient and Reynolds number are
+\begin{equation}
+  C_D = \frac{F}{\tfrac12\rho v^2 A}, \qquad Re = \frac{v\,d}{\nu},
+\end{equation}
+with $d = 12$~mm for the cube. Figure~\ref{fig:cd} shows the cube between $Re = 3000$ and 3430 (the speed sweep) and at
+4640 (full fan). The sweep points give $C_D = 1.02$, 1.03 and 1.07, all inside the textbook band of $1.05 \pm 0.05$
+\cite{hoerner}. A sharp-edged cube should behave this way, because the flow always separates at the front edges whatever the
+speed. The full-fan cube point equals 1.05 by construction (it set the airspeed), so it is drawn hollow. The sphere, with the
+measured sting drag removed, gives $C_D = 0.42$ at $Re = 5230$, inside the expected 0.38--0.43 for a smooth sphere below the
+drag crisis \cite{white}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_cd_vs_re.pdf}
+\caption{Drag coefficient against Reynolds number. The hollow square set the airspeed and is not independent evidence.}
+\label{fig:cd}
+\end{figure}
+
+\subsection{Is the tunnel steady?}
+We left the fan running for 15 minutes with only the sting fitted (Figure~\ref{fig:stab}). Over that time:
+\begin{itemize}
+  \item fan speed: $3037 \pm 1$~rpm;
+  \item load-cell drift: \SI{0.013}{mN} per minute, so about \SI{0.03}{mN} during one 2-minute fan cycle, under 1~\% of the cube drag;
+  \item air temperature: $27.03 \pm 0.05~^\circ$C (BMP180). The NTC read 1.5~$^\circ$C higher than the BMP180 in this run and
+        0.3--0.8~$^\circ$C higher in the others. It sits in the lid next to the warm electronics, so we use the BMP180 for the
+        density;
+  \item vibration: 7.3~mg on average; 5.8~mg with the fan off and 10.3~mg with it on, measured on the fan saddle.
+\end{itemize}
+Fan-on noise in a single load-cell reading is \SI{0.41}{mN} against \SI{0.20}{mN} with the fan off (Figure~\ref{fig:noise}).
+The extra noise is the fan's vibration reaching the cell through the base. A single reading still has a signal-to-noise
+ratio of about 10 for the cube, and averaging 20~s of readings makes the noise negligible.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_stability_15min.pdf}
+\caption{15 minutes with the fan on (log \texttt{D3\_unattended}): fan speed, change in load-cell reading, and air temperature
+from the two temperature sensors. Values are 10~s means.}
+\label{fig:stab}
+\end{figure}
+
+\subsection{Photographs of the working hardware}
+Figures~\ref{fig:photo_tunnel} and~\ref{fig:photo_elec} show the tunnel as built. The body is laser-cut red acrylic with a
+clear acrylic test section; the joints of the contraction and diffuser are sealed on the outside with aluminium tape, and
+masking tape seals the lid and the balance box.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{photos/test_section_overview_tuned.jpg}
+\caption{Test section with the 12~mm cube on its sting. Below it is the glued balance box with the HX711 on its wall; the
+breadboards with the ESP32 are on the right, the aluminium-taped contraction on the left.}
+\label{fig:photo_tunnel}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.36\textwidth}\centering
+  \includegraphics[width=\textwidth, height=72mm, keepaspectratio]{photos/esp32_lcd.jpg}
+  \caption{ESP32 on the breadboard and the 16$\times$2 LCD, next to the fan end of the diffuser.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.6\textwidth}\centering
+  \includegraphics[width=\textwidth, height=72mm, keepaspectratio]{photos/force_balance.jpg}
+  \caption{HX711 on the outside of the balance box with the load-cell wires coming through the wall, and the taped level
+  converter (labels added by us).}
+\end{subfigure}
+\caption{Electronics as built.}
+\label{fig:photo_elec}
+\end{figure}
+
+\subsection{Limits and what did not work}
+\label{sec:limits}
+\begin{itemize}
+  \item \textbf{Force scale.} The calibration used one mass, the 1.00~g cube, whose mass comes from the slicer, not a balance.
+        Our estimate of the as-printed cube is 1.25~g. If that is right, every force is 25~\% larger and the airspeed from the
+        reference bodies is 12~\% higher (6.8~m/s). Ratios (sphere/cube, $F/N^2$ shape, $C_D$ against $Re$) are not affected.
+        Weighing the cube on a 0.01~g scale removes this.
+  \item \textbf{Pressure pair.} After the tunnel was sealed, the pressure step at the fan switches was only
+        $8.6 \pm 3.6$~Pa (range 1.9--14.4~Pa), about 0.39 of the dynamic pressure and very scattered. BMP180 \#2 reads the pressure
+        inside the balance box, and the box leaks to the room through its cable hole, so its reading depends on how the cables lie.
+        The firmware now uses $K = 0.37$ instead of the design 1.05, but we treat this airspeed as a rough cross-check only.
+  \item \textbf{Reference values.} The two-body airspeed relies on textbook drag coefficients ($1.05 \pm 0.05$ and
+        $0.40 \pm 0.03$). Together with the step scatter this gives the $\pm0.4$~m/s quoted.
+  \item \textbf{Blockage.} The cube blocks 2.9~\% of the test section. We did not apply a blockage correction; it would lower
+        the measured $C_D$ by a few per cent.
+  \item \textbf{Electrical.} Plugging in the fan lead dropped the USB link three times. The planned 100~\textmu F capacitor across
+        12~V should fix this. The HX711 data jumper was intermittent until it was re-seated.
+  \item \textbf{Sting clearance.} After sealing, the sting touched the edge of its floor hole and the drag read $-11.4$~mN. Filing
+        the hole fixed it; the gap must be checked before every run.
+\end{itemize}
+
+% ================================================================== CONCLUSION
+\section{Conclusion}
+\label{sec:conclusion}
+We applied the KTH thesis method to a desk-sized tunnel built around a 120~mm PC fan, and the built tunnel met its target:
+\SI{6.1 \pm 0.4}{m/s} in the test section against the 5~m/s design speed, within 4~\% of our own pre-build prediction. The
+sensors turned it into a working measuring instrument. The load cell and HX711 resolved a 4~mN drag with 2~\% standard error
+using the step method, and drag scaled with speed squared within 3.5~\%. The cube's drag coefficient stayed at 1.02--1.07 over
+the speeds tested, and the sphere-to-cube ratio matched the textbook value. Without an anemometer, two reference bodies and
+the fan's tachometer gave a usable airspeed.
+
+Next steps: weigh the calibration cube and do a 3--5 point calibration; fit the 12~V capacitor; seal the balance-box cable hole
+so the pressure pair becomes a real second airspeed method; and wire the fan's PWM input so the speed can be set from the
+ESP32 instead of the supply voltage.
+
+% ================================================================== REFERENCES
+\begin{thebibliography}{9}\small
+\bibitem{kth} D.~Baydono and S.~Sleiman, \emph{Portable wind tunnel design: how to design a portable wind tunnel},
+  Degree project, KTH Royal Institute of Technology, Stockholm, 2024.
+\bibitem{barlow} J.~B.~Barlow, W.~H.~Rae and A.~Pope, \emph{Low-Speed Wind Tunnel Testing}, 3rd ed., Wiley, 1999.
+\bibitem{mehta} R.~D.~Mehta and P.~Bradshaw, ``Design rules for small low speed wind tunnels,''
+  \emph{The Aeronautical Journal}, vol.~83, no.~827, pp.~443--449, 1979.
+\bibitem{idelchik} I.~E.~Idelchik, \emph{Handbook of Hydraulic Resistance}, 3rd ed., Begell House, 1996.
+\bibitem{hoerner} S.~F.~Hoerner, \emph{Fluid-Dynamic Drag}, published by the author, 1965.
+\bibitem{white} F.~M.~White, \emph{Fluid Mechanics}, 7th ed., McGraw-Hill, 2011.
+\bibitem{arctic} ARCTIC GmbH, \emph{P12 Pro specification sheet}, 2024.
+\bibitem{ds} Bosch Sensortec, \emph{BMP180 data sheet} BST-BMP180-DS000; Avia Semiconductor, \emph{HX711 data sheet};
+  Espressif Systems, \emph{ESP32 Series data sheet}; InvenSense, \emph{MPU-6000/6050 product specification}.
+\end{thebibliography}
+
+% ================================================================== APPENDIX
+\clearpage
+\appendix
+\section{Appendix: component specifications}
+\label{app:components}
+
+Photographs of the parts as installed in our tunnel are in Figure~\ref{fig:balance} (cube, sting, test section),
+Figure~\ref{fig:photo_tunnel} (test section, balance box, HX711, breadboards) and Figure~\ref{fig:photo_elec} (ESP32, LCD,
+HX711, level converter). The specifications below come from the data sheets and, where stated, from our own measurements.
+\newcommand{\comprow}[3]{\item #3}
+\begin{itemize}[itemsep=4pt]\small
+\comprow{ESP32 DevKit V1}{comp_esp32.jpg}{\textbf{ESP32 DevKit V1} -- ESP32-WROOM-32, 2 cores at 240~MHz, 520~kB RAM, 4~MB flash,
+ 12-bit ADC (we use ADC1 ch~7 on GPIO35), 2 hardware I$^2$C buses, 3.3~V logic, powered by micro-USB.}
+\comprow{Load cell}{comp_loadcell.jpg}{\textbf{1~kg bar load cell} -- aluminium, $80\times12.7\times12.7$~mm, full bridge,
+ about 1.3~mV/V (from our calibration), wires: red E+, black E$-$, green A+, white A$-$.}
+\comprow{HX711}{comp_hx711.jpg}{\textbf{HX711 module} -- 24-bit $\Sigma\Delta$ ADC, channel A gain 128 ($\pm20$~mV full scale),
+ 10 samples/s, 2.6--5.5~V supply (we use 5~V), two-wire serial interface (DOUT, PD\_SCK).}
+\comprow{BMP180}{comp_bmp180.jpg}{\textbf{BMP180 (GY-68)} -- pressure 300--1100~hPa, resolution 1~Pa, relative accuracy
+ $\pm0.12$~hPa; temperature $\pm1$~$^\circ$C; I$^2$C at the fixed address 0x77; 3.3~V.}
+\comprow{MPU6050}{comp_mpu6050.jpg}{\textbf{MPU6050 (GY-521)} -- 3-axis accelerometer ($\pm2$~g used) and 3-axis gyroscope,
+ 16-bit, I$^2$C address 0x68, 3.3~V.}
+\comprow{NTC}{comp_ntc.jpg}{\textbf{MF58 NTC thermistor} -- 10~k$\Omega$ $\pm1$~\% at 25~$^\circ$C, B$_{25/50}$ = 3950~K, glass
+ bead. With a 10~k$\Omega$ top resistor on 3.3~V it gives 1.65~V at 25~$^\circ$C.}
+\comprow{Fan}{comp_fan.jpg}{\textbf{Arctic P12 Pro} -- 120~mm, 12~V, 0.33~A, 600--3000~rpm, max.\ 6.9~mmH$_2$O static
+ pressure, 77.8~cfm free air; pins: 1 GND, 2 +12~V, 3 tach (2 pulses/turn), 4 PWM (left open).}
+\comprow{LCD}{comp_lcd.jpg}{\textbf{16$\times$2 LCD (JHD162A) + PCF8574 backpack} -- HD44780 controller, 5~V, I$^2$C 0x27,
+ contrast set with the blue trimmer.}
+\comprow{Level converter}{comp_level.jpg}{\textbf{4-channel BSS138 level converter} -- bidirectional, 10~k$\Omega$ pull-ups on
+ each side, LV = 3.3~V, HV = 5~V.}
+\comprow{LM2596}{comp_lm2596.jpg}{\textbf{LM2596 buck module} -- 3--40~V in, 1.5--35~V out (set to 5.00~V with a meter),
+ up to 2~A, 150~kHz switching.}
+\end{itemize}
+
+\section{Appendix: pin diagrams}
+\label{app:pins}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{diagrams/pinout.pdf}
+\caption{ESP32 DevKit V1 (30-pin) seen from above, USB at the bottom. Coloured labels mark the pins used in the tunnel.}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Module pins and where they connect.}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Module} & \textbf{Pin} & \textbf{Connected to} \\
+\midrule
+HX711        & VCC, GND / DT, SCK          & 5~V rail, GND / U3 HV2 $\to$ LV2 $\to$ GPIO33, GPIO26 $\to$ LV3 $\to$ HV3 \\
+HX711        & E+, E$-$, A+, A$-$          & load cell red, black, green, white \\
+BMP180 \#1   & VCC, GND, SDA, SCL          & 3V3, GND, GPIO21, GPIO22 (bus 1) \\
+BMP180 \#2   & VCC, GND, SDA, SCL          & 3V3, GND, GPIO16, GPIO17 (bus 2) \\
+MPU6050      & VCC, GND, SDA, SCL          & 3V3, GND, GPIO21, GPIO22 (bus 1) \\
+LCD backpack & VCC, GND, SDA, SCL          & 5~V, GND, U3 HV1, HV4 (LV1, LV4 on bus 1) \\
+Level conv.\ U3 & LV, HV, GND              & 3V3, 5~V, GND \\
+NTC divider  & top R6, NTC, C4             & 3V3 -- R6 -- node -- NTC -- GND; node to GPIO35; C4 node to GND \\
+Fan          & 1, 2, 3, 4                  & GND, +12~V, tach to GPIO27 with 10~k$\Omega$ to 3V3, open \\
+LM2596       & IN+, IN$-$, OUT+, OUT$-$    & lab supply +12~V, GND, 5~V rail, GND \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Appendix: more design views and the analysis code}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{renders/cad_exploded.png}
+\caption{Exploded view of the laser-cut structure (M-numbers are the part IDs in the cutting files).}
+\end{figure}
+
+\begin{figure}[!htbp]
+\lstinputlisting[language=Python, title={\footnotesize\bfseries analysis/logdata.py: the step method used for every drag value}]{code/py_steps.py}
+\caption{Code excerpt 3: the step method in Python.}
+\end{figure}
+
+\textbf{Data files.} All raw logs are in \texttt{05\_Firmware\_and\_Logger/NEW\_BringUp\_Tests/logs/}. The runs used in this
+report are \texttt{D3R1} (cube, 11 steps), \texttt{D3R2} and \texttt{D3R4} (sting alone), \texttt{D3R3\_sphere\_v2} (sphere),
+\texttt{D3R5\_speed\_sweep\_cube\_v2} (speed sweep), \texttt{D3\_unattended\_fan\_on\_15min} (stability) and the two
+\texttt{wiggle\_CAL} files (calibration). Running \texttt{python analysis/make\_figures.py} rebuilds every graph and writes
+every number quoted here to \texttt{analysis/results\_computed.json}.
+
+\end{document}

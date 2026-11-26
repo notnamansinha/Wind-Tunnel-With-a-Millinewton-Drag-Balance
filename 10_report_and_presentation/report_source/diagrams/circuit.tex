@@ -1,0 +1,129 @@
+% As-built circuit, 17 Nov 2026 (source: 04_Electronics/NEW_wire_list.csv + PENDING_CHANGES rows 14-15)
+% Not fitted in the as-built tunnel: speed knob, INA219, servo, PWM driver Q1, fuse F1, diode D1, power switch.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage[RPvoltages]{circuitikz}
+\definecolor{cB}{HTML}{2A78D6}
+\definecolor{cO}{HTML}{EB6834}
+\definecolor{cA}{HTML}{1BAF7A}
+\definecolor{ink2}{HTML}{52514E}
+\begin{document}
+\sansmath
+\begin{circuitikz}[font=\footnotesize, line width=0.6pt]
+\ctikzset{bipoles/length=0.9cm}
+\tikzset{
+  mod/.style={draw, thick, rounded corners=1.5pt, fill=#1},
+  mod/.default=white,
+  pin/.style={font=\scriptsize},
+  note/.style={font=\scriptsize\itshape, text=ink2, align=left},
+}
+
+% ---------------------------------------------------------------- ESP32 (x 8.5 - 12.1)
+\draw[mod=cO!8] (8.5,0.4) rectangle (12.1,9.4);
+\node[font=\bfseries\small, align=center] at (10.3,6.0) {ESP32\\DevKit V1\\(U1)};
+\foreach \y/\t in {8.6/3V3, 8.0/GND, 7.0/GPIO35 (ADC), 5.0/GPIO27, 3.6/GPIO34, 2.6/GPIO33, 1.8/GPIO26}
+  \node[pin, anchor=west] at (8.55,\y) {\t};
+\foreach \y/\t in {8.0/GPIO21 SDA, 7.2/GPIO22 SCL, 5.0/GPIO16 SDA2, 4.2/GPIO17 SCL2}
+  \node[pin, anchor=east] at (12.05,\y) {\t};
+\node[pin] at (10.3,0.7) {micro-USB};
+\draw (8.5,8.6) -- (7.9,8.6) node[vcc]{3V3};
+\draw (8.5,8.0) -- (7.9,8.0) node[ground]{};
+
+% ---------------------------------------------------------------- ambient NTC on GPIO35
+\draw (8.5,7.0) -- (3.3,7.0);
+\draw (5.7,8.9) node[vcc]{3V3} to[R, l_={$R_6$ 10\,k$\Omega$}] (5.7,7.0) node[circ]{};
+\draw (5.7,7.0) to[thermistor ntc, l={NTC 10\,k$\Omega$}] (5.7,5.85) node[ground]{};
+\draw (3.3,7.0) to[C, l={$C_4$ 100\,nF}] (3.3,5.85) node[ground]{};
+
+% ---------------------------------------------------------------- fan
+\draw[mod] (-0.8,4.4) rectangle (1.9,6.6);
+\node[font=\footnotesize\bfseries] at (-0.2,6.2) {Fan};
+\node[align=center, font=\scriptsize] at (-0.2,5.45) {Arctic\\P12 Pro};
+\foreach \y/\t in {6.0/{2 +12V}, 5.5/{1 GND}, 5.0/{3 TACH}, 4.6/{4 PWM}}
+  \node[pin, anchor=east] at (1.88,\y) {\t};
+\draw (1.9,6.0) -- (2.5,6.0) node[vcc]{12 V};
+\draw (1.9,5.5) -- (2.3,5.5) node[ground]{};
+\draw (1.9,4.6) -- (2.2,4.6) node[ocirc]{} node[right, note]{open};
+
+% tach with pull-up on GPIO27
+\draw (1.9,5.0) -- (8.5,5.0);
+\draw (7.6,5.0) node[circ]{} to[R, l={$R_3$ 10\,k$\Omega$}] (7.6,6.15) node[vcc]{3V3};
+
+% GPIO34 tied to ground (knob not fitted)
+\draw (8.5,3.6) -- (7.9,3.6) node[ground]{};
+
+% ---------------------------------------------------------------- load cell, HX711, level shifter ch 2/3
+\draw[mod] (0,0.7) rectangle (1.6,3.0);
+\node[align=center, font=\scriptsize] at (0.8,1.25) {1 kg\\load cell};
+\draw[thin] (0.8,2.75) -- (1.15,2.35) -- (0.8,1.95) -- (0.45,2.35) -- cycle;
+\draw[mod=cB!8] (2.6,0.7) rectangle (3.9,3.0);
+\node[font=\scriptsize\bfseries] at (3.25,3.2) {HX711};
+\foreach \y/\t in {2.6/E+, 2.1/E$-$, 1.6/A+, 1.1/A$-$}  \node[pin, anchor=west] at (2.63,\y) {\t};
+\foreach \y/\t in {2.6/DT, 1.8/SCK}                    \node[pin, anchor=east] at (3.87,\y) {\t};
+\foreach \y/\c/\t in {2.6/red/red, 2.1/black/black, 1.6/cA!70!black/green, 1.1/ink2/white}
+  \draw[\c, thick] (1.6,\y) -- node[above=-1.5pt, font=\tiny]{\t} (2.6,\y);
+\draw (3.25,3.4) -- (3.25,3.45) node[vcc]{5 V};
+\draw (3.25,0.7) -- (3.25,0.45) node[ground]{};
+
+\draw[mod=cA!8] (5.0,1.3) rectangle (6.4,3.0);
+\node[font=\scriptsize\bfseries, align=center] at (5.7,3.25) {U3 level shifter};
+\node[font=\tiny, align=center] at (5.7,2.2) {BSS138\\ch 2, 3};
+\node[pin, anchor=west] at (5.02,2.6) {HV2}; \node[pin, anchor=west] at (5.02,1.8) {HV3};
+\node[pin, anchor=east] at (6.38,2.6) {LV2}; \node[pin, anchor=east] at (6.38,1.8) {LV3};
+\draw (3.9,2.6) -- (5.0,2.6);  \draw (3.9,1.8) -- (5.0,1.8);
+\draw (6.4,2.6) -- (8.5,2.6);  \draw (6.4,1.8) -- (8.5,1.8);
+\node[note, anchor=north] at (5.7,1.25) {HV = 5 V, LV = 3.3 V};
+
+% ---------------------------------------------------------------- main I2C bus (GPIO21 / 22)
+\draw (12.1,8.0) -- (17.4,8.0);
+\draw (12.1,7.2) -- (17.4,7.2);
+\node[pin, above] at (12.5,8.0) {SDA}; \node[pin, below] at (12.5,7.2) {SCL};
+\draw[mod=cB!8] (12.9,8.6) rectangle (14.9,9.9);
+\node[align=center, font=\scriptsize] at (13.9,9.25) {\textbf{BMP180 \#1}\\U5, 0x77, 3.3 V};
+\draw (13.4,8.6) -- (13.4,8.0) node[circ]{};
+\draw (14.4,8.6) -- (14.4,7.2) node[circ]{};
+\draw[mod=cB!8] (15.2,8.6) rectangle (17.2,9.9);
+\node[align=center, font=\scriptsize] at (16.2,9.25) {\textbf{MPU6050}\\U6, 0x68, 3.3 V};
+\draw (15.7,8.6) -- (15.7,8.0) node[circ]{};
+\draw (16.7,8.6) -- (16.7,7.2) node[circ]{};
+
+\draw[mod=cA!8] (17.4,6.8) rectangle (18.8,8.4);
+\node[font=\tiny, align=center] at (18.1,7.6) {U3\\ch 1, 4};
+\node[pin, anchor=west] at (17.42,8.0) {LV1}; \node[pin, anchor=west] at (17.42,7.2) {LV4};
+\node[pin, anchor=east] at (18.78,8.0) {HV1}; \node[pin, anchor=east] at (18.78,7.2) {HV4};
+\draw (18.8,8.0) -- (19.5,8.0);
+\draw (18.8,7.2) -- (19.5,7.2);
+\draw[mod=cO!8] (19.5,6.6) rectangle (21.5,8.6);
+\node[align=center, font=\scriptsize] at (20.5,7.6) {\textbf{16$\times$2 LCD}\\PCF8574\\0x27, 5 V};
+
+% ---------------------------------------------------------------- second I2C bus (GPIO16 / 17)
+\draw (12.1,5.0) -- (14.8,5.0);
+\draw (12.1,4.2) -- (14.8,4.2);
+\draw[mod=cB!8] (14.8,3.8) rectangle (16.8,5.4);
+\node[align=center, font=\scriptsize] at (15.8,4.6) {\textbf{BMP180 \#2}\\U10, 0x77\\own bus, 3.3 V};
+\node[note, anchor=north west] at (12.3,3.9) {a BMP180 is always 0x77,\\so \#2 needs its own bus};
+
+% ---------------------------------------------------------------- power
+\draw[mod] (13.1,0.3) rectangle (15.1,2.1);
+\node[align=center, font=\scriptsize] at (14.1,1.2) {\textbf{Lab supply}\\12.0 V\\1 A limit};
+\draw (15.1,1.7) -- (17.7,1.7);
+\draw (15.1,0.7) -- (15.45,0.7) node[ground]{};
+\draw (16.0,1.7) node[circ]{} -- (16.0,2.2) node[vcc]{12 V};
+\draw[ink2] (16.9,1.7) node[circ, ink2]{} to[eC, l_={\scriptsize $C_1$ 100\,$\mu$F}, color=ink2] (16.9,0.55) node[ground, ink2]{};
+\node[note, anchor=north] at (16.9,0.2) {advised,\\not fitted};
+\draw[mod] (17.7,0.3) rectangle (19.7,2.1);
+\node[align=center, font=\scriptsize] at (18.7,1.2) {\textbf{LM2596}\\buck\\12 V $\to$ 5.0 V};
+\draw (19.7,1.7) -- (20.4,1.7) node[vcc]{5 V};
+\draw (19.7,0.7) -- (20.05,0.7) node[ground]{};
+
+% ---------------------------------------------------------------- laptop
+\draw (10.3,0.4) -- (10.3,-0.4);
+\draw[mod] (8.8,-1.5) rectangle (11.8,-0.4);
+\node[align=center, font=\scriptsize] at (10.3,-0.95) {\textbf{Laptop}: USB 5 V power\\+ serial 115200 baud};
+\node[note, anchor=north west] at (0,-1.8) {All grounds are joined: lab supply $-$, LM2596 OUT$-$, ESP32 GND (laptop). The ESP32 3V3 pin feeds every 3.3 V module.\\
+Not fitted in the as-built tunnel: speed knob, INA219, PWM transistor, servo, fuse, power switch.};
+\end{circuitikz}
+\end{document}
