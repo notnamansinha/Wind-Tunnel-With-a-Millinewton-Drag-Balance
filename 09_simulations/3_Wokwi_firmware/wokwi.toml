@@ -1,6 +1,6 @@
 # Wokwi for VS Code / wokwi-cli configuration (the wokwi.com web editor does not need this file).
-# Hand-over package copy: firmware paths point into 05_Firmware_and_Logger/compiled_binaries.
-# 1) Build the firmware:  python ../../05_Firmware_and_Logger/compile_firmware.py (binaries already in compiled_binaries/)
+# GitHub copy: firmware paths point into 06_firmware/full_design_version_not_built/compiled_binaries.
+# 1) Build the firmware:  python ../../06_firmware/full_design_version_not_built/compile_firmware.py (binaries already in compiled_binaries/)
 #    (it uses --build-path, not --output-dir: the esp32 3.3.12 export hook fails on the apostrophe in this user path)
 # 2) Build the mock chips to WebAssembly (e.g. `wokwi-cli chip compile bmp280-mock.chip.c`) and put the .wasm files
 #    in chips/. They were NOT compiled to wasm in this repo; wokwi.com compiles them itself.
@@ -11,8 +11,8 @@
 #    (rpm follows the duty and reads 0 when stopped, so the dp zero can be learnt). NOT run here: no wokwi-cli on this PC.
 [wokwi]
 version = 1
-firmware = '../../05_Firmware_and_Logger/compiled_binaries/ENR206_WindTunnel.ino.merged.bin'
-elf = '../../05_Firmware_and_Logger/compiled_binaries/ENR206_WindTunnel.ino.elf'
+firmware = '../../06_firmware/full_design_version_not_built/compiled_binaries/ENR206_WindTunnel.ino.merged.bin'
+elf = '../../06_firmware/full_design_version_not_built/compiled_binaries/ENR206_WindTunnel.ino.elf'
 
 [[chip]]
 name = 'bmp280-mock'
