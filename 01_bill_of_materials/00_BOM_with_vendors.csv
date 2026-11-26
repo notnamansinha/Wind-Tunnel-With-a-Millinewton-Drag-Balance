@@ -48,3 +48,4 @@ section,item,qty,vendor,vendor_id_or_SKU,price_inr_31Oct2026,link,in_final_build
 1 Sheet stock,PLA filament,~150 g,University Tinkering Lab,,,,yes,printed parts
 2 Mechanical parts,"Plastic drinking straws, 6 mm x 200 mm",106 (pack of 200),local shop,,,,yes,"honeycomb, 529 cells of 38 mm"
 Equipment,"Bench DC power supply 12.0 V, 1 A limit",1,University lab,,,,yes,fan + LM2596
+Delivery,"Delivery charge, Robu.in order",1,Robu.in,,49,,n/a,Robu.in charges delivery below Rs 999; Amazon.in delivery was free. Total of all rows: about Rs 2660.
