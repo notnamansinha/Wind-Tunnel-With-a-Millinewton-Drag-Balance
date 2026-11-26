@@ -157,12 +157,14 @@ def prints():
     rows = []
     for r in csv.DictReader(open(ROOT / "03_3D_Printing/PRINT_SETTINGS.csv", encoding="utf-8")):
         pid = r["part"]
-        rows.append([pid, what[pid], "2" if pid == "P10" else r["qty"], plate[pid], r["layer_mm"] + " mm", r["infill"], note[pid]])
+        layer = "0.20 mm" if plate[pid] == "1" else "0.16 mm"          # as printed: one setting per plate
+        infill = "100 %" if pid in ("P08", "P10", "P15") else "20 %" if pid in ("P04", "P05") else "60 %"
+        rows.append([pid, what[pid], "2" if pid == "P10" else r["qty"], plate[pid], layer, infill, note[pid]])
     table_png("tbl_print_list", "3D-printed parts: 13 designs, all PLA",
               "Anycubic Kobra 2 Neo, 220 mm × 220 mm bed. 205 °C nozzle, 60 °C bed, 4 walls, 5 mm brim. "
               "Plate 1 at 0.20 mm layers without supports; plate 2 at 0.16 mm with tree supports for the sphere only.",
               ["Part", "What it is", "Qty", "Plate", "Layer", "Infill", "Note"], rows, [12, 56, 10, 12, 15, 14, 69],
-              foot="Set P08 and P15 to 100 % infill and P04 / P05 to 20 % in the slicer. PLA softens at about 55 °C.")
+              foot="As printed. In the slicer, set P08, both P10 pods and P15 to 100 % infill and P04 / P05 to 20 %; everything else stays at the plate's 60 %. PLA softens at about 55 °C.")
 
 
 def bom():
@@ -515,7 +517,8 @@ def improvements():
               ["Improvement", "What it fixes", "Expected gain", "Effort"], rows, [58, 46, 62, 34], bold_first=False)
 
 
-def wire_list():
+def wire_rows():
+    """Every wire of the finished tunnel: (section start indexes, rows of [wire, from, to, wire type])."""
     G, rows = [], []
 
     def sec(t):
@@ -567,6 +570,11 @@ def wire_list():
         ["NTC", "thermistor leads", "d56 and GND rail", "about 460 mm"],
         ["W45", "ESP32 GPIO35 / D35 (top f27)", "c56", "jumper"],
     ]
+    return G, rows
+
+
+def wire_list():
+    G, rows = wire_rows()
     table_png("tbl_wire_list", "Wire by wire: the finished tunnel",
               "Hole positions are those on our two boards. Our top board is turned round, so its columns count from right to left: the ESP32's "
               "VIN pin is in hole h37 and EN in h23. On the bottom board its 3V3 pin is in column 24 and D23 in column 38. If your boards sit "
@@ -574,6 +582,21 @@ def wire_list():
               ["Wire", "From", "To", "Wire type"], rows, [20, 70, 82, 30], group_rows=G,
               foot="Leave the ESP32's VIN pin unconnected: USB is its only supply. Keep 12 V off the breadboard. Leave every module's own "
                    "I²C pull-up resistors in place and add none.")
+
+
+def wire_list_csv(path):
+    """The same wire list as tbl_wire_list.png, as CSV (section, wire, from, to, wire type)."""
+    import csv
+    G, rows = wire_rows()
+    section = ""
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["section", "wire", "from", "to", "wire_type"])
+        for i, r in enumerate(rows):
+            if i in G:
+                section = r[0]
+                continue
+            w.writerow([section] + [x.replace(M, "-") for x in r])
 
 if __name__ == "__main__":
     for fn in (laser, prints, bom, pins, rules, troubleshoot, constraints, loss_chart, loss_cases, cfd_grid,

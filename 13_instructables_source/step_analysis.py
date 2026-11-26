@@ -2,8 +2,10 @@
 """Drag from a fan on/off run: the step method, for YOUR logger files.
 
 Usage
-    python step_analysis.py data/raw_20261117_115840.csv --cal -293800
-    python step_analysis.py data/raw_*.csv --cal -293800 --area 144 --v-per-rpm 0.00201
+    python step_analysis.py data/raw_20261117_115840.csv --cal -293800 --v-per-rpm 0.00201
+    python step_analysis.py 20261117_115840_final_D3R1_cube_5brackets.txt --cal -293800 --v-per-rpm 0.00201
+    Give it one run at a time: several files are pooled into one mean, so never mix calibration or check runs
+    with a drag run.
 
 What it does
   * Reads the CSV written by wind_tunnel_logger.py (columns pc_time_iso, pc_unix_s, then the 19 firmware columns;
@@ -150,13 +152,17 @@ def main():
         rows = load(path)
         S = analyse(rows, a.cal, before=a.window, settle=a.settle, after=a.window, on_rpm=a.on_rpm)
         print("\n%s: %d samples, %d usable steps" % (path, len(rows), len(S)))
+        if not rows:
+            print("  no readable rows: the file must be a logger CSV (pc_time_iso, pc_unix_s and the 19 firmware columns)"
+                  " or a bench log with '<seconds>|<firmware CSV>' lines")
         for k, s in enumerate(S, 1):
             print("  step %2d at %7.1f s  %-8s  drag %7.3f mN   fan %5.0f rpm" % (k, s["t"], s["kind"], s["F_mN"], s["rpm"]))
         allF += [s["F_mN"] for s in S]
         allrpm += [s["rpm"] for s in S]
         allrho += [r["rho"] for r in rows if not math.isnan(r["rho"])]
     if not allF:
-        sys.exit("\nno complete steps: each fan-on and fan-off period must last at least 40 s")
+        sys.exit("\nno complete steps: check that the file was readable (see above) and that each fan-on and fan-off"
+                 " period lasts at least 40 s")
     n = len(allF)
     m = st.fmean(allF)
     sd = st.stdev(allF) if n > 1 else 0.0

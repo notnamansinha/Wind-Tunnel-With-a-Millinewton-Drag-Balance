@@ -28,6 +28,12 @@ def fix(rows):
             r[i_for] = "U2, 12 V to 5.0 V (1 used, 1 spare)."
         elif item.startswith("M3/M4 screws"):
             r[i_for] = "Supplies lists the screws you need (and the ones you only need if you bolt instead of gluing)."
+    if not any(r[i_item].startswith("Delivery") for r in rows[1:]):     # so the prices add up to the order total
+        row = [""] * len(h)
+        row[h.index("section")], row[i_item], row[i_qty] = "Delivery", "Delivery charge, Robu.in order", "1"
+        row[h.index("vendor")], row[h.index("price_inr_31Oct2026")], row[i_used] = "Robu.in", "49", "n/a"
+        row[i_for] = "Robu.in charges delivery below Rs 999; Amazon.in delivery was free. Total of all rows: about Rs 2660."
+        rows.append(row)
     return rows
 
 

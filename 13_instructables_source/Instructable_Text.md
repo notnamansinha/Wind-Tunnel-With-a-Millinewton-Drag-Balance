@@ -1,4 +1,4 @@
-# Desktop Wind Tunnel With a Millinewton Drag Balance
+# Wind Tunnel With a Millinewton Drag Balance
 
 Alternative titles: Build a Desktop Suction Wind Tunnel That Measures Drag (ESP32 + Load Cell) | A 70 mm Desktop Wind Tunnel That Weighs 4 mN of Drag
 Category: Workshop > Science
@@ -6,6 +6,8 @@ Tags: wind tunnel, aerodynamics, drag, load cell, HX711, ESP32, BMP180, laser cu
 
 
 ## Intro
+
+**Every file is also on GitHub**, organised in folders that follow the build, including all the raw logs from our tests, the KiCad project and the simulation sources: [github.com/notnamansinha/Wind-Tunnel-With-a-Millinewton-Drag-Balance](https://github.com/notnamansinha/Wind-Tunnel-With-a-Millinewton-Drag-Balance).
 
 This is a small open-circuit wind tunnel that fits on a desk and measures the drag on a 12 mm model. It is 690 mm long, runs from a 12 V bench supply, and the force balance under the floor resolves a few tenths of a millinewton.
 
@@ -78,8 +80,8 @@ Prices are what the listings showed on 31 October 2026, GST included. The attach
 
 **Fasteners and consumables**
 
-- M3 × 6 brass heat-set inserts, 6 used: Robu.in SKU 261224, ₹91 for 25
-- Screws you always need: 4 × M4 × 12 with Ø9 mm washers (load cell), 2 × M3 × 12 socket-head screws and 2 heat-set inserts (overload stops), and the 4 screws that come with the fan.
+- M3 × 6 brass heat-set inserts: 2 for the overload stops, plus 4 only if you screw the lid blocks down (Step 16): Robu.in SKU 261224, ₹91 for 25
+- Screws you always need: 4 × M4 × 12 with Ø9 mm washers (load cell), 2 × M3 × 12 socket-head screws and 2 heat-set inserts (overload stops), and the 4 screws that come with the fan. Check the load cell's threaded holes before you buy: most 1 kg bar cells take M4 at both ends, but some take M5 at the cable end. If yours does, use M5 × 12 there; the free end, next to the overload stops, must take M4.
 - Only if you bolt instead of gluing: 32 × M3 × 12 with 64 washers and 32 nuts (flanges), 8 × M3 × 10 with nuts (base splices), 6 × M3 × 12 with washers and nuts (P03 and P13 to the base), 4 × M3 × 8 and 4 inserts (lid). We glued all of these instead (Steps 12, 16, 18 and 19).
 - Glue and tape as we used them: Fevibond (a rubber-based contact adhesive) to hold the acrylic panels, a hot-glue gun and Fevikwik (cyanoacrylate instant glue) to seal every joint from the outside, silver cloth duct tape over the seams, very thin double-sided tape for the screens, plus masking tape, double-sided foam tape, Blu-Tack, sewing thread, a strip of 80 g/m² office paper, nail varnish, and a little acetone for cleaning up CA. Solvent cement for acrylic is optional (Step 12).
 
@@ -116,7 +118,7 @@ This is a suction tunnel. The fan sits behind the test section and pulls the air
 Following the air from the inlet:
 
 1. The inlet screen, a square of fibreglass net, keeps dust and insects out and breaks up the largest eddies.
-2. The settling chamber is 140 mm × 140 mm inside and 70 mm long. It holds 529 plastic straws, each Ø6 mm and 38 mm long, that straighten the flow.
+2. The settling chamber is 140 mm × 140 mm inside and 70 mm long. It holds 529 short pieces of plastic straw, each Ø6 mm and 38 mm long, that straighten the flow.
 3. A second net, the turbulence screen, closes the settling chamber.
 4. The contraction narrows from 140 mm to 70 mm square over 164.7 mm. Its area ratio of 4 speeds the air up four times and evens out what unevenness is left.
 5. The test section is 70 mm × 70 mm inside and 140 mm long, with all four sides in clear acrylic and a lid that comes off. The model sits in the middle of it.
@@ -179,7 +181,7 @@ We also checked the boundary layer on the test-section walls with the laminar fl
 
 The 12 mm cube blocks 144 mm² of the 4900 mm² cross-section, 2.9 % (4.1 % including the exposed part of the sting), below the 5 % at which blockage corrections start to matter.
 
-Every dimension of the tunnel lives in one Python file, tunnel_spec.py, and the thesis equations in another, paper_design.py (both attached to this step, with the Fusion 360 model and the assembly as a STEP file). The CAD model, the laser DXFs, the STL files and the drawings were all generated from them, so they cannot disagree with each other.
+Every dimension of the tunnel lives in one Python file, tunnel_spec.py, and the thesis equations in another, paper_design.py (both attached to this step, with the Fusion 360 model and the assembly as a STEP file). The laser DXFs, the STL files and the simple drawings were generated from them, so those agree with each other. The Fusion 360 model and its STEP files are the earlier R3.1 model; for the parts, always use the DXFs and STLs.
 
 Images: tbl_design_rules.png, S02_02_honeycomb_cad.png, S01_03_airspeed_along_tunnel.png, S02_03_boundary_layer.png
 Attach: 06_CAD_Fusion360_and_STEP.zip
@@ -282,7 +284,7 @@ What it showed:
 - With the mock producing the predicted cube drag at 4.00 m/s, 5.00 m/s and 6.27 m/s, the firmware read 311.8, 475.0 and 749.8 counts against 307.3, 480.1 and 755.0 expected, with no protocol errors. Replaying that simulated log through our step analysis gave back 1.40 mN, 2.20 mN and 3.40 mN, so the whole chain from sensor to result worked before we had touched hardware.
 - Fault cases behaved as intended: an open NTC raised its flag, a missing MPU6050 was skipped, a stalled fan raised a tach fault, and the tare waited while the LCD and HX711 were missing.
 
-The sketch here is the pre-build version of our firmware, written for BMP280s and an INA219 current sensor; the firmware for the finished tunnel is the one in Step 24. The sketch and the three mock chips are attached for reading. To run them, Wokwi also needs the project's diagram.json and each chip's .chip.json file, which Instructables won't take, so email me for the complete project (Step 9). In Wokwi's Library Manager, add LiquidCrystal I2C, Adafruit BMP280 Library, Adafruit INA219, Adafruit MPU6050, Adafruit Unified Sensor and Adafruit BusIO.
+The sketch here is the pre-build version of our firmware, written for BMP280s and an INA219 current sensor; the firmware for the finished tunnel is the one in Step 24. The sketch and the three mock chips are attached for reading. To run them, Wokwi also needs the project's diagram.json and each chip's .chip.json file, which Instructables won't take; the complete project is in our GitHub repository (Step 9). In Wokwi's Library Manager, add LiquidCrystal I2C, Adafruit BMP280 Library, Adafruit INA219, Adafruit MPU6050, Adafruit Unified Sensor and Adafruit BusIO.
 
 We also swept the mock tach at 1200 rpm, 1800 rpm and 2400 rpm, and checked the pressure-pair and HX711 calculations on the PC against hand-worked values (all passed). The simulator has two limits. Wokwi's ADC model adds an offset of about 142 mV and a 4 % gain error, so a simulated 24 °C read as 18.2 °C; we checked the temperature maths separately, and on the real board the NTC read 0.3 °C to 1.5 °C above the BMP180. And Wokwi shows an undriven pin as high, so it could not show the fan running flat out while the ESP32 resets; the SPICE deck caught that instead. These runs used the earlier version of the firmware with a BMP280, a speed knob and a current sensor, so they are evidence for the timing and the data chain rather than for the final pin-out.
 
@@ -305,7 +307,7 @@ Instructables doesn't accept .zip files, so each file is attached to the step wh
 - **Step 28:** the step-method analysis script and our cube run to try it on.
 - **Step 29:** the scripts that drew every graph in this Instructable from our logs, and the report again. They are there to read: to run, they need our full log archive.
 
-Some of our files are in formats Instructables won't take: all 123 raw logs from our three days of testing, the KiCad project itself, the SPICE decks and their outputs, the Wokwi project file, one DXF per part for re-cuts, and a STEP file for each printed part. If you want any of them, email me (the address is in Step 32) and I'll send you the archive.
+Some of our files are in formats Instructables won't take: all 123 raw logs from our three days of testing, the KiCad project itself, the SPICE decks and their outputs, the Wokwi project file, one DXF per part for re-cuts, and a STEP file for each printed part. They are all in our GitHub repository, in folders that follow the build: [github.com/notnamansinha/Wind-Tunnel-With-a-Millinewton-Drag-Balance](https://github.com/notnamansinha/Wind-Tunnel-With-a-Millinewton-Drag-Balance). If anything is missing, email me (the address is in Step 32).
 
 In the DXFs, the CUT layer is cut through and the ENGRAVE layer is a light score (flow arrows and foot marks). The part numbers are not in the files: the sheet map in Step 10 shows which piece is which.
 
@@ -321,7 +323,7 @@ The structure is 45 pieces of 26 different parts, all cut from 3 mm sheet: 41 bo
 2. Cut the test coupon first. The saddle tabs are 12 mm × 3 mm and their slots in the base are 12.2 mm × 3.2 mm; the flange holes are Ø3.4 mm for M3 screws. Loose tabs are fine, because every joint is glued. If a tab won't go into its slot, ask for a smaller kerf offset, or file the slots after cutting. Check that an M3 screw passes through the Ø3.4 mm hole.
 3. Cut the eight body sheets (MDF_sheet_01_of_08 to MDF_sheet_08_of_08, sheets 1 to 8 on the sheet map) and the clear sheet (ACRYLIC_sheet_01_of_01, sheet 9), all attached here. We simply used the lab cutter's standard setting for 3 mm sheet; if your cutter has no preset, find the power and speed on the test coupon first. Send only the CUT and ENGRAVE layers.
 4. The part numbers are not engraved. As each piece comes off the bed, write its number on the protective paper (or on a strip of masking tape on the hidden face). The sheet maps in the images show where every part is. In our photos and video the pieces look brown because the acrylic is still covered in that paper.
-5. Sort the pieces into six bags: base (M01 to M04); settling chamber (2 × M05, M06, 2 × M07, 2 × M08, 4 × M09); contraction (M05, 2 × M10, 2 × M11, M12); test section (2 × M12, M13, 2 × M14, M15); diffuser and fan (M12, 2 × M16, 2 × M17, M18, M25); saddles and balance box (M19, 2 × M20, M21, M22, 2 × M28, M29, 2 × M30). There are no parts M23, M24, M26 or M27; those numbers belonged to parts we dropped.
+5. Sort the pieces into six bags: base (M01, M02, M03, 2 × M04); settling chamber (2 × M05, M06, 2 × M07, 2 × M08, 4 × M09); contraction (M05, 2 × M10, 2 × M11, M12); test section (2 × M12, M13, 2 × M14, M15); diffuser and fan (M12, 2 × M16, 2 × M17, M18, M25); saddles and balance box (M19, 2 × M20, M21, M22, 2 × M28, M29, 2 × M30). There are no laser parts M24 (that number is the steel sting, Step 20), M26 or M27, and M23 is a control panel we never cut.
 6. Measure the sheet thickness with calipers. The design assumes 3.0 mm. If yours is over 3.2 mm, file the saddle slots (3.2 mm wide) to fit; if it is under 3.0 mm, sand the P12 plug's stem flush with the inside of the lid later.
 
 A few parts look alike. M07 is 70 mm × 146 mm, while M08 is 70 mm × 140 mm and has a Ø2 mm hole and a flow arrow. The contraction panels M10 and M11, and the diffuser panels M16 and M17, differ by 6 mm in width, so measure them. M05 and M06 are identical 176 mm squares, so any one of them can be the M06.
@@ -341,8 +343,8 @@ There are 13 different printed parts, P03 to P15 (there is no P01 or P02), 19 pi
 - Plate 2 (P03, P08, P09, P04, P05, P15): 0.16 mm layers, 4 walls, 7 top and 6 bottom layers, 60 % infill, tree supports touching the build plate only (they are for the sphere).
 - Both plates: 205 °C nozzle, 60 °C bed, a 5 mm brim, and the part fan at 100 % from layer 3.
 - In the slicer, change P08, P15 and both P10 pods to 100 % infill (the pods have to be airtight) and the two models, P04 and P05, to 20 %.
-- Print the pressure pod P10 twice, one for each BMP180 (the plate file holds one, so duplicate it in the slicer). If you print P10 from its own STL, lay it open side down. You can leave out P11, the control-panel bracket; we never built the panel.
-- The attached PRINT_SETTINGS.csv is our per-part design list and differs in places (layer height, walls). The plate settings above are what we actually printed, and they worked.
+- Print the pressure pod P10 twice, one for each BMP180 (the plate file holds one, so duplicate it in the slicer). The single-part files are in the position each part sits in the tunnel, not the print position: if you print from them, lay each part as it lies on the plates (P08 and P14 bridge-down, P12 cap-down, P10 open side down). You can leave out P11, the control-panel bracket; we never built the panel.
+- The attached PRINT_SETTINGS.csv is our per-part design list and differs in places (layer height, walls and infill). The plate settings above are what we actually printed, and they worked.
 
 What the parts are: P03 is the pedestal that holds the fixed end of the load cell, P08 the clamp on its free end that holds the sting, and P13 the frame for the overload stops. P04 is the 12 mm cube and P05 the Ø13.54 mm sphere; both have a frontal area of 144 mm². P06 are collars for the lid ports, P07 the lid screw blocks, P09 the MPU6050 plate, P10 the sealed pressure pods and P12 the plug for the large lid port. P14 and P15 are the bracket and Ø24 mm pulley used for calibration.
 
@@ -427,7 +429,7 @@ Images: S10_01_contraction.png
 1. Peel back only about 5 mm of film where you will glue. Lay the clear floor M13 (140 mm × 76 mm, with the Ø8 mm sting hole in the middle, 70 mm from each end) flat, and stand the two M14 side walls (140 mm × 70 mm) on it, flush with its long edges. Glue them with Fevibond as in Step 12, holding each wall square with the set square, then run a thin bead of Fevikwik along the outside of each joint.
 2. Glue an M12 flange to each end, with the 70 mm × 70 mm opening flush with the inside faces.
 3. Don't glue the lid, M15 (139 mm × 104 mm). It has three ports: a Ø12 mm one above the model and two Ø6 mm ones upstream of it.
-4. The lid blocks are optional. If you use them, screw the four P07 blocks loosely to the lid with M3 × 8 screws, put the lid on, and glue the blocks to the outside of the side walls, flush with the tops of the walls. Glue them to the walls only, never to the lid. The lid then lifts straight up between the flanges, and its corner notches clear the flange bolts. Without screws, as on our tunnel: put the lid on, slide each block up under the lid's overhanging edge with a strip of paper between block and lid, and Fevikwik the block to the wall only.
+4. The lid blocks are optional. If you use them, screw the four P07 blocks loosely to the lid with M3 × 8 screws, put the lid on, and glue the blocks to the outside of the side walls, flush with the tops of the walls, one at each end of each wall, centred under the lid's four corner holes (9.5 mm from each end of the lid). Glue them to the walls only, never to the lid. The lid then lifts straight up between the flanges, and its corner notches clear the flange bolts. Without screws, as on our tunnel: put the lid on, slide each block up under the lid's overhanging edge with a strip of paper between block and lid, and Fevikwik the block to the wall only.
 5. Glue a P06 collar over each Ø6 mm port. A Ø6 mm drill shank through the collar and the lid keeps it centred while the glue sets.
 6. Extend the NTC's two leads to about 460 mm first: solder on thin wire (or the cut-off ends of two male-female jumpers) and slide heat-shrink over each joint. Then push the thermistor through the upstream collar until the bead is 22 mm below the lid, and seal around it with Blu-Tack. Tape the other Ø6 mm port shut.
 7. Push P12 into the Ø12 mm port so that it is flush with the inside of the lid.
@@ -524,21 +526,22 @@ Images: S15_01_box_dry_fit.png, S15_03_sting_model.png, S15_04_sting_cad.png, ph
 
 *Pictures (tap one to enlarge): 1 Pod no. 2 (orange) and the HX711 (green) on the outside of the box wall; 2 Melting a Ø2 mm sensor hole with the tip of a soldering iron; 3 Pod no. 1 on the settling chamber, over the Ø2 mm tap; 4 The MPU6050 plate on the fan saddle; 5 Our HX711 on the outside of the balance box; 6 Test section, balance box, HX711 and breadboards together.*
 
-Check each pressure sensor before you seal it into its pod, because once a pod is glued shut you can't get at the sensor again. Upload the firmware first (Step 24, points 1 to 4). Then connect just that sensor straight to the ESP32, without the level converter: VIN to 3V3, GND to GND, SDA to GPIO21 (D21) and SCL to GPIO22 (D22). Open the serial monitor, type `i2cscan` and look for 0x77 with "BMP180 (ok)". If it says BMP280, this firmware can't use that board.
+Each pressure sensor is checked before it goes into its pod (point 2 below), because once a pod is glued shut you can't get at the sensor again.
 
 **BMP180 no. 1, on the settling chamber**
 
 1. Thread four thin wires in through the Ø4 mm hole in the top of a P10 pod first, then solder them to the BMP180's VIN, GND, SCL and SDA pads. Dupont connector housings won't fit through the hole. Male-female jumpers work: cut off the male end, thread the bare end in and solder it, and plug a male-male jumper into the female end outside to reach the breadboard (pod no. 1 needs about 500 mm in all, pod no. 2 about 150 mm). Note which colour is which pin.
-2. Stick the board inside the pod with a piece of foam tape on its bare back. Leave the small vent hole on the sensor free.
-3. Glue the pod to the outside of the electronics-side settling-chamber wall, over the Ø2 mm tap. Its upstream end goes 32 mm and its downstream end 66 mm from the inlet face, centred on the height of the tap, which keeps it 7 mm clear of the J1 flange. Run an unbroken bead of hot glue all round the rim, because the pod has to be airtight.
-4. Seal the wire hole with hot glue, and tape over the tap on the far wall.
+2. Check the sensor now. Upload the firmware first (Step 24, points 1 to 4). Plug the four wires straight onto the ESP32, without the level converter: VIN to 3V3, GND to GND, SDA to GPIO21 (D21) and SCL to GPIO22 (D22). Open the serial monitor at 115 200 baud with the line ending set to Newline, type `i2cscan` and look for 0x77 with "BMP180 (ok)". If it says BMP280, this firmware can't use that board. Unplug the wires again.
+3. Stick the board inside the pod with a piece of foam tape on its bare back. Leave the small vent hole on the sensor free.
+4. Glue the pod to the outside of the electronics-side settling-chamber wall, over the Ø2 mm tap. Its upstream end goes 32 mm and its downstream end 66 mm from the inlet face, centred on the height of the tap, which keeps it 7 mm clear of the J1 flange. Run an unbroken bead of hot glue all round the rim, because the pod has to be airtight.
+5. Seal the wire hole with hot glue, and tape over the tap on the far wall.
 
 **BMP180 no. 2, on the balance box**
 
 1. The Ø2 mm hole in the back box wall (M28) sits 29 mm from the upstream end of the wall and 59 mm above the top of the base; make it before you glue the wall in (Step 20). We had no drill handy and melted ours with the tip of a soldering iron, which works fine in acrylic. Let it cool and trim the raised lip with a craft knife so that the hole is clean.
-2. Prepare the second pod and sensor the same way and glue it airtight over the hole, wire hole on top. Its ends sit about 4 mm and 38 mm from the upstream end of the wall, and it covers the height from 45 mm to 73 mm above the base. The box is open to the test section through the floor hole, so this pod sees the test section's static pressure.
+2. Prepare and check the second pod and sensor the same way (points 1 to 3 above) and glue it airtight over the hole, wire hole on top. Its ends sit about 4 mm and 38 mm from the upstream end of the wall, and it covers the height from 45 mm to 73 mm above the base. The box is open to the test section through the floor hole, so this pod sees the test section's static pressure.
 
-**HX711.** Stick it to the outside of the same box wall, near the cable hole (picture 1 shows where), with foam tape. Solder the load-cell wires to its pads: red to E+, black to E−, green to A+ and white to A−; B+ and B− stay unused. Tape the cable down and put a dab of hot glue over the four pads. A loose wire here gave us readings stuck at −8 388 608, which is the HX711's way of saying that its input is off the scale.
+**HX711.** Stick it to the outside of the same box wall, right beside the cable hole (photo 5 shows ours), with foam tape. Solder the load-cell wires to its pads: red to E+, black to E−, green to A+ and white to A−; B+ and B− stay unused. Tape the cable down and put a dab of hot glue over the four pads. A loose wire here gave us readings stuck at −8 388 608, which is the HX711's way of saying that its input is off the scale.
 
 **MPU6050.** Glue the P09 plate (26 mm × 22 mm × 4 mm) to the downstream face of the fan saddle S5, centred on the tunnel, with its lower edge 22 mm above the top of the base. Hot-glue the GY-521 board flat on it with the pins free. It picks up the fan's vibration through the saddle, so keep it off the fan frame itself.
 
@@ -607,7 +610,7 @@ Attach: 05_Electronics_KiCad_and_Wiring.zip
 
 Before you plug the ESP32 in, unplug the fan's +12 V lead or switch the supply off. The firmware zeroes the load cell only after the fan has been still for 3 s, so it is simplest to start with the fan stopped.
 
-1. Plug the ESP32 into the laptop. If no COM port appears, install the USB driver for the chip printed next to the board's USB socket (CP2102 or CH340). Find the port in Windows Device Manager under Ports (COM & LPT), or with `pio device list`.
+1. Plug the ESP32 into the laptop. If no COM port appears, install the USB driver for the chip printed next to the board's USB socket (CP2102 or CH340). Find the port in Windows Device Manager under Ports (COM & LPT), or, once PlatformIO is installed (point 3), with `pio device list`.
 2. Save the two attached files, NEW_ENR206_WindTunnel.ino and bmp180.h, together in a folder called NEW_ENR206_WindTunnel. The Arduino IDE insists that the folder and the sketch have the same name.
 3. With PlatformIO, which is what we used: install VS Code and its PlatformIO extension. Next to the sketch folder (not inside it), make a text file called platformio.ini with the lines below, open a PlatformIO terminal in the folder that holds it and run `pio run -t upload --upload-port COM3`, with your own port in place of COM3. The libraries download on their own.
 4. Or with the Arduino IDE 2: install "esp32 by Espressif" from the Boards Manager and select ESP32 Dev Module; install the libraries LiquidCrystal I2C (by Frank de Brabander) and Adafruit MPU6050 (click "Install all" for its helpers); open NEW_ENR206_WindTunnel.ino and upload it.
@@ -670,7 +673,7 @@ Check every sensor before you calibrate anything. The values below are what our 
 7. If the LCD shows only rectangles, turn the small blue contrast screw on the backpack.
 8. Unplug the fan for 10 s once so that the firmware can learn its zeros. The status_flags column then reads 0x0010 until you set the calibration in Step 26, and 0x0000 after that.
 
-The status flags add up, so 0x5010, for example, is 0x4000 + 0x1000 + 0x0010. 0x0008: no HX711 data. 0x0010: no calibration yet. 0x0020: BMP180 no. 1 missing. 0x2000: BMP180 no. 2 missing. 0x0080: MPU6050 missing. 0x0100: LCD missing. 0x0200: NTC open or shorted. 0x0400: duty set but no tach pulses. 0x1000: tare waiting (unplug the fan). 0x4000: no pressure zero yet (fan off for 10 s).
+The status flags add up, so 0x5010, for example, is 0x4000 + 0x1000 + 0x0010. 0x0002: duty set over serial (type `stop`). 0x0004: tare in progress. 0x0008: no HX711 data. 0x0010: no calibration yet. 0x0020: BMP180 no. 1 missing. 0x2000: BMP180 no. 2 missing. 0x0080: MPU6050 missing. 0x0100: LCD missing. 0x0200: NTC open or shorted. 0x0400: duty set but no tach pulses. 0x1000: tare waiting (unplug the fan). 0x4000: no pressure zero yet (fan off for 10 s).
 
 **If a check fails**
 
@@ -693,10 +696,10 @@ The HX711 reports raw counts, so the balance needs a scale factor *S* in counts 
 2. Set the calibration bracket P14 across the test-section walls with its lips inside the walls, about 35 mm downstream of the sting. The pulley P15 turns on a 20 mm piece of the Ø2 mm rod held in P14, and its top is level with the model.
 3. State 1: tie a sewing thread to the top of the sting, run it level downstream over the pulley, and hang a known mass *m* from the end. If your mass is the model itself, as ours was, take the model off the sting first. Log 30 s.
 4. State 2: take the mass off the thread. We pushed our cube back onto the sting, where its weight acts straight down and adds nothing in the drag direction. Log another 30 s.
-5. Write down the PC clock time at each change; the log's first column, pc_time_iso, holds that time on every line. Open the CSV in a spreadsheet (skip the lines starting with #, which are notes), select the hx_raw cells for the last 20 s of each state and use AVERAGE. hx_raw is the untared count, so a tare in between does no harm.
+5. Write down the PC clock time at each change; the log's first column, pc_time_iso, holds that time on every line. Open the CSV in a spreadsheet (skip the lines starting with #, which are notes), select the hx_raw cells of each 30 s state and use AVERAGE, leaving out any reading more than 1000 counts away from the rest (a loose wire can produce a few readings that far off). hx_raw is the untared count, so a tare in between does no harm.
 6. Work out *S* = (counts in state 1 − counts in state 2) / (*m* × 9.81 m/s²). Keep the sign you get and type `cal` followed by the number, in the logger window or the serial monitor. The firmware divides by *S*, so drag comes out positive whichever way round your cell is wired.
 
-Our averages were 3298.3 counts in state 1 and 6180.8 counts in state 2, with *m* = 1.00 g, so a force of 9.81 mN. That gives *S* = (3298.3 − 6180.8) / 0.009 81 N = −293 800 counts per newton, and we typed `cal -293800`. One count is then 3.4 µN. A single reading scatters by 60 to 80 counts (0.2 mN to 0.3 mN), so always average: over 20 s the random error drops to about 0.03 mN. From this number our cell's sensitivity works out at about 1.3 mV/V.
+Our averages were 3298.3 counts in state 1 and 6180.8 counts in state 2, with *m* = 1.00 g, so a force of 9.81 mN. Our two logs are 20261115_232626_wiggle_CAL_state1_cube_on_pulley.txt and 20261115_232737_wiggle_CAL_state2_cube_on_rod.txt in the 08_test_data_and_calibration folder on GitHub (Step 9). They come from our bring-up firmware, with one line "W,milliseconds,counts,flag" per reading, and we kept only the readings with flag 0. That gives *S* = (3298.3 − 6180.8) / 0.009 81 N = −293 800 counts per newton, and we typed `cal -293800`. One count is then 3.4 µN. A single reading scatters by 60 to 80 counts (0.2 mN to 0.3 mN), so always average: over 20 s the random error drops to about 0.03 mN. From this number our cell's sensitivity works out at about 1.3 mV/V.
 
 Two things we would do better next time:
 
@@ -747,7 +750,7 @@ The run itself:
 2. Follow a stopwatch: fan off at 0:00, plug it in firmly at 1:00, unplug it at 2:00, and so on, finishing with the fan off. Keep every on and off period at least 40 s long. Our runs lasted 7 min to 13 min.
 3. Stop the logger.
 
-To get the drag, run our script on that run's log file, using the name the logger printed when it started, for example `python step_analysis.py data/raw_20261117_115840.csv --cal -293800 --v-per-rpm 0.00201`, with your own file name and `cal` value. Give it one file at a time: a wildcard would lump your calibration and check runs in with the drag run. It finds every fan switch from the rpm column, so it works with the fan stopped by pulling its lead. For each switch it averages the 20 s before it and the 20 s that start 15 s after it (the fan needs about 10 s to spin up and the cell a few seconds to settle); the difference is the drag for that switch. It prints every step, then the mean, standard deviation and standard error, and the air speed, dynamic pressure and drag coefficient. That drag coefficient includes the sting, so for the cube expect about 1.27; take off the sting's 0.60 mN and it comes to about 1.08. On our cube run it gives (3.99 ± 0.29) mN over 11 switches, against 3.96 mN from our full analysis, which handles corrupt readings slightly differently. The attached 20261117_115840_final_D3R1_cube_5brackets.txt is that cube run, so you can try the script before your tunnel is finished: `python step_analysis.py 20261117_115840_final_D3R1_cube_5brackets.txt --cal -293800 --v-per-rpm 0.00201`. make_figures.py and logdata.py, attached to Step 29, drew every graph in this Instructable from our logs; they are there to read, because they need our full log archive to run (Step 9).
+To get the drag, run our script on that run's log file, using the name the logger printed when it started, for example `python step_analysis.py data/raw_20261117_115840.csv --cal -293800 --v-per-rpm 0.00201`, with your own file name and `cal` value. Give it one file at a time: a wildcard would lump your calibration and check runs in with the drag run. It finds every fan switch from the rpm column, so it works with the fan stopped by pulling its lead. For each switch it averages the 20 s before it and the 20 s that start 15 s after it (the fan needs about 10 s to spin up and the cell a few seconds to settle); the difference is the drag for that switch. It prints every step, then the mean, standard deviation and standard error, and the air speed, dynamic pressure and drag coefficient. That drag coefficient includes the sting, so for the cube expect about 1.27; take off the sting's 0.60 mN and it comes to about 1.08. On our cube run it gives (3.99 ± 0.29) mN over 11 switches, against 3.96 mN from our full analysis, which handles corrupt readings slightly differently. The attached 20261117_115840_final_D3R1_cube_5brackets.txt is that cube run, so you can try the script before your tunnel is finished. Save both files in the same folder, open a terminal there and run `python step_analysis.py 20261117_115840_final_D3R1_cube_5brackets.txt --cal -293800 --v-per-rpm 0.00201`. make_figures.py and logdata.py, attached to Step 29, drew every graph in this Instructable from our logs; they are there to read, because they need our full log archive to run (Step 9).
 
 A single reading scatters by 0.20 mN with the fan off and 0.41 mN with it on, because some of the fan's vibration reaches the cell through the base. Averaging over 20 s makes this negligible.
 

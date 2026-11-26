@@ -89,8 +89,8 @@ SUPPLIES = {
 </ul>
 <p><b>Fasteners and consumables</b></p>
 <ul>
-<li>M3 × 6 brass heat-set inserts, 6 used: Robu.in SKU 261224, ₹91 for 25</li>
-<li>Screws you always need: 4 × M4 × 12 with Ø9 mm washers (load cell), 2 × M3 × 12 socket-head screws and 2 heat-set inserts (overload stops), and the 4 screws that come with the fan.</li>
+<li>M3 × 6 brass heat-set inserts: 2 for the overload stops, plus 4 only if you screw the lid blocks down (Step 16): Robu.in SKU 261224, ₹91 for 25</li>
+<li>Screws you always need: 4 × M4 × 12 with Ø9 mm washers (load cell), 2 × M3 × 12 socket-head screws and 2 heat-set inserts (overload stops), and the 4 screws that come with the fan. Check the load cell's threaded holes before you buy: most 1 kg bar cells take M4 at both ends, but some take M5 at the cable end. If yours does, use M5 × 12 there; the free end, next to the overload stops, must take M4.</li>
 <li>Only if you bolt instead of gluing: 32 × M3 × 12 with 64 washers and 32 nuts (flanges), 8 × M3 × 10 with nuts (base splices), 6 × M3 × 12 with washers and nuts (P03 and P13 to the base), 4 × M3 × 8 and 4 inserts (lid). We glued all of these instead (Steps 12, 16, 18 and 19).</li>
 <li>Glue and tape as we used them: Fevibond (a rubber-based contact adhesive) to hold the acrylic panels, a hot-glue gun and Fevikwik (cyanoacrylate instant glue) to seal every joint from the outside, silver cloth duct tape over the seams, very thin double-sided tape for the screens, plus masking tape, double-sided foam tape, Blu-Tack, sewing thread, a strip of 80 g/m² office paper, nail varnish, and a little acetone for cleaning up CA. Solvent cement for acrylic is optional (Step 12).</li>
 </ul>
@@ -135,7 +135,7 @@ step("How It Works", """
 <p>Following the air from the inlet:</p>
 <ol>
 <li>The inlet screen, a square of fibreglass net, keeps dust and insects out and breaks up the largest eddies.</li>
-<li>The settling chamber is 140 mm × 140 mm inside and 70 mm long. It holds 529 plastic straws, each Ø6 mm and 38 mm long, that straighten the flow.</li>
+<li>The settling chamber is 140 mm × 140 mm inside and 70 mm long. It holds 529 short pieces of plastic straw, each Ø6 mm and 38 mm long, that straighten the flow.</li>
 <li>A second net, the turbulence screen, closes the settling chamber.</li>
 <li>The contraction narrows from 140 mm to 70 mm square over 164.7 mm. Its area ratio of 4 speeds the air up four times and evens out what unevenness is left.</li>
 <li>The test section is 70 mm × 70 mm inside and 140 mm long, with all four sides in clear acrylic and a lid that comes off. The model sits in the middle of it.</li>
@@ -192,7 +192,7 @@ step("Laser-Cut the Acrylic", """
 <li>Cut the test coupon first. The saddle tabs are 12 mm × 3 mm and their slots in the base are 12.2 mm × 3.2 mm; the flange holes are Ø3.4 mm for M3 screws. Loose tabs are fine, because every joint is glued. If a tab won't go into its slot, ask for a smaller kerf offset, or file the slots after cutting. Check that an M3 screw passes through the Ø3.4 mm hole.</li>
 <li>Cut the eight body sheets (MDF_sheet_01_of_08 to MDF_sheet_08_of_08, sheets 1 to 8 on the sheet map) and the clear sheet (ACRYLIC_sheet_01_of_01, sheet 9), all attached here. We simply used the lab cutter's standard setting for 3 mm sheet; if your cutter has no preset, find the power and speed on the test coupon first. Send only the CUT and ENGRAVE layers.</li>
 <li>The part numbers are not engraved. As each piece comes off the bed, write its number on the protective paper (or on a strip of masking tape on the hidden face). The sheet maps in the images show where every part is. In our photos and video the pieces look brown because the acrylic is still covered in that paper.</li>
-<li>Sort the pieces into six bags: base (M01 to M04); settling chamber (2 × M05, M06, 2 × M07, 2 × M08, 4 × M09); contraction (M05, 2 × M10, 2 × M11, M12); test section (2 × M12, M13, 2 × M14, M15); diffuser and fan (M12, 2 × M16, 2 × M17, M18, M25); saddles and balance box (M19, 2 × M20, M21, M22, 2 × M28, M29, 2 × M30). There are no parts M23, M24, M26 or M27; those numbers belonged to parts we dropped.</li>
+<li>Sort the pieces into six bags: base (M01, M02, M03, 2 × M04); settling chamber (2 × M05, M06, 2 × M07, 2 × M08, 4 × M09); contraction (M05, 2 × M10, 2 × M11, M12); test section (2 × M12, M13, 2 × M14, M15); diffuser and fan (M12, 2 × M16, 2 × M17, M18, M25); saddles and balance box (M19, 2 × M20, M21, M22, 2 × M28, M29, 2 × M30). There are no laser parts M24 (that number is the steel sting, Step 20), M26 or M27, and M23 is a control panel we never cut.</li>
 <li>Measure the sheet thickness with calipers. The design assumes 3.0 mm. If yours is over 3.2 mm, file the saddle slots (3.2 mm wide) to fit; if it is under 3.0 mm, sand the P12 plug's stem flush with the inside of the lid later.</li>
 </ol>
 <p>A few parts look alike. M07 is 70 mm × 146 mm, while M08 is 70 mm × 140 mm and has a Ø2 mm hole and a flow arrow. The contraction panels M10 and M11, and the diffuser panels M16 and M17, differ by 6 mm in width, so measure them. M05 and M06 are identical 176 mm squares, so any one of them can be the M06.</p>
@@ -212,8 +212,8 @@ step("3D-Print the Parts", """
 <li>Plate 2 (P03, P08, P09, P04, P05, P15): 0.16 mm layers, 4 walls, 7 top and 6 bottom layers, 60 % infill, tree supports touching the build plate only (they are for the sphere).</li>
 <li>Both plates: 205 °C nozzle, 60 °C bed, a 5 mm brim, and the part fan at 100 % from layer 3.</li>
 <li>In the slicer, change P08, P15 and both P10 pods to 100 % infill (the pods have to be airtight) and the two models, P04 and P05, to 20 %.</li>
-<li>Print the pressure pod P10 twice, one for each BMP180 (the plate file holds one, so duplicate it in the slicer). If you print P10 from its own STL, lay it open side down. You can leave out P11, the control-panel bracket; we never built the panel.</li>
-<li>The attached PRINT_SETTINGS.csv is our per-part design list and differs in places (layer height, walls). The plate settings above are what we actually printed, and they worked.</li>
+<li>Print the pressure pod P10 twice, one for each BMP180 (the plate file holds one, so duplicate it in the slicer). The single-part files are in the position each part sits in the tunnel, not the print position: if you print from them, lay each part as it lies on the plates (P08 and P14 bridge-down, P12 cap-down, P10 open side down). You can leave out P11, the control-panel bracket; we never built the panel.</li>
+<li>The attached PRINT_SETTINGS.csv is our per-part design list and differs in places (layer height, walls and infill). The plate settings above are what we actually printed, and they worked.</li>
 </ul>
 <p>What the parts are: P03 is the pedestal that holds the fixed end of the load cell, P08 the clamp on its free end that holds the sting, and P13 the frame for the overload stops. P04 is the 12 mm cube and P05 the Ø13.54 mm sphere; both have a frontal area of 144 mm². P06 are collars for the lid ports, P07 the lid screw blocks, P09 the MPU6050 plate, P10 the sealed pressure pods and P12 the plug for the large lid port. P14 and P15 are the bracket and Ø24 mm pulley used for calibration.</p>
 <p>After printing:</p>
@@ -298,7 +298,7 @@ step("Test Section and Lid", """
 <li>Peel back only about 5 mm of film where you will glue. Lay the clear floor M13 (140 mm × 76 mm, with the Ø8 mm sting hole in the middle, 70 mm from each end) flat, and stand the two M14 side walls (140 mm × 70 mm) on it, flush with its long edges. Glue them with Fevibond as in Step 12, holding each wall square with the set square, then run a thin bead of Fevikwik along the outside of each joint.</li>
 <li>Glue an M12 flange to each end, with the 70 mm × 70 mm opening flush with the inside faces.</li>
 <li>Don't glue the lid, M15 (139 mm × 104 mm). It has three ports: a Ø12 mm one above the model and two Ø6 mm ones upstream of it.</li>
-<li>The lid blocks are optional. If you use them, screw the four P07 blocks loosely to the lid with M3 × 8 screws, put the lid on, and glue the blocks to the outside of the side walls, flush with the tops of the walls. Glue them to the walls only, never to the lid. The lid then lifts straight up between the flanges, and its corner notches clear the flange bolts. Without screws, as on our tunnel: put the lid on, slide each block up under the lid's overhanging edge with a strip of paper between block and lid, and Fevikwik the block to the wall only.</li>
+<li>The lid blocks are optional. If you use them, screw the four P07 blocks loosely to the lid with M3 × 8 screws, put the lid on, and glue the blocks to the outside of the side walls, flush with the tops of the walls, one at each end of each wall, centred under the lid's four corner holes (9.5 mm from each end of the lid). Glue them to the walls only, never to the lid. The lid then lifts straight up between the flanges, and its corner notches clear the flange bolts. Without screws, as on our tunnel: put the lid on, slide each block up under the lid's overhanging edge with a strip of paper between block and lid, and Fevikwik the block to the wall only.</li>
 <li>Glue a P06 collar over each Ø6 mm port. A Ø6 mm drill shank through the collar and the lid keeps it centred while the glue sets.</li>
 <li>Extend the NTC's two leads to about 460 mm first: solder on thin wire (or the cut-off ends of two male-female jumpers) and slide heat-shrink over each joint. Then push the thermistor through the upstream collar until the bead is 22 mm below the lid, and seal around it with Blu-Tack. Tape the other Ø6 mm port shut.</li>
 <li>Push P12 into the Ø12 mm port so that it is flush with the inside of the lid.</li>
