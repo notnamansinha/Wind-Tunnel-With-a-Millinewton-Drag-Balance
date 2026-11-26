@@ -1,0 +1,77 @@
+# python -m unittest -v test_logger.py   (2026-11-03T18:18:35, Python 3.11.9, pyserial 3.5, matplotlib 3.8.0, numpy 1.26.4)
+test_airspeed_formula (test_logger.TestAirspeedPair.test_airspeed_formula) ... ok
+test_columns_extend_r31 (test_logger.TestAirspeedPair.test_columns_extend_r31) ... ok
+test_firmware_header_matches (test_logger.TestAirspeedPair.test_firmware_header_matches)
+CSV_HEADER in the .ino must equal FIRMWARE_COLUMNS. ... ok
+test_live_buffer_prefers_measured_airspeed (test_logger.TestAirspeedPair.test_live_buffer_prefers_measured_airspeed) ... ok
+test_parse_current_and_r31_lines (test_logger.TestAirspeedPair.test_parse_current_and_r31_lines) ... ok
+test_plot_airspeed_panel_source (test_logger.TestAirspeedPair.test_plot_airspeed_panel_source) ... <home>\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In <home>\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In <home>\AppData\Local\Programs\Python\Python311\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+ok
+test_read_rows_both_file_layouts (test_logger.TestAirspeedPair.test_read_rows_both_file_layouts) ... ok
+test_reduce_brackets_dp (test_logger.TestAirspeedPair.test_reduce_brackets_dp)
+off / on / off with a 3 Pa zero error in the firmware dp: the bracket removes it. ... ok
+test_console_summary_prints_six_decimals (test_logger.TestForceSixDecimals.test_console_summary_prints_six_decimals) ... ok
+test_fmt_force (test_logger.TestForceSixDecimals.test_fmt_force) ... ok
+test_number_but_no_cal_flag_is_not_calibrated (test_logger.TestForceSixDecimals.test_number_but_no_cal_flag_is_not_calibrated) ... ok
+test_parse_six_decimal_force_and_24bit_counts (test_logger.TestForceSixDecimals.test_parse_six_decimal_force_and_24bit_counts) ... ok
+test_counts_until_cal_then_newtons (test_logger.TestLiveBufferForce.test_counts_until_cal_then_newtons) ... ok
+test_esp32_reset_keeps_time_increasing (test_logger.TestLiveBufferForce.test_esp32_reset_keeps_time_increasing) ... ok
+test_window_limits_history (test_logger.TestLiveBufferForce.test_window_limits_history) ... ok
+test_bad_lines_rejected (test_logger.TestParsing.test_bad_lines_rejected) ... ok
+test_classify (test_logger.TestParsing.test_classify) ... ok
+test_output_path_name (test_logger.TestParsing.test_output_path_name) ... ok
+test_parse_calibrated_force (test_logger.TestParsing.test_parse_calibrated_force) ... ok
+test_parse_data_with_na (test_logger.TestParsing.test_parse_data_with_na) ... ok
+test_rho_consistent_with_p_and_T (test_logger.TestParsing.test_rho_consistent_with_p_and_T) ... ok
+test_wokwi_capture_parses (test_logger.TestRecordedWokwiOutput.test_wokwi_capture_parses) ... ok
+test_wokwi_capture_replays_to_png (test_logger.TestRecordedWokwiOutput.test_wokwi_capture_replays_to_png) ... NOTE: R3.1 firmware (no airspeed pair columns) - flash the current firmware for v_dp; everything else is logged normally
+NOTE: R3.1 firmware (no airspeed pair columns) - flash the current firmware for v_dp; everything else is logged normally
+NOTE: R3.1 firmware (no airspeed pair columns) - flash the current firmware for v_dp; everything else is logged normally
+ok
+test_block_se_unit (test_logger.TestReduceBracketed.test_block_se_unit) ... ok
+test_calibrated_force_in_newtons (test_logger.TestReduceBracketed.test_calibrated_force_in_newtons) ... ok
+test_cli_on_logger_csv_with_speed_cal (test_logger.TestReduceBracketed.test_cli_on_logger_csv_with_speed_cal) ... ok
+test_exact_for_asymmetric_off_segments_noise_free (test_logger.TestReduceBracketed.test_exact_for_asymmetric_off_segments_noise_free) ... ok
+test_fan_spin_down_rows_dropped (test_logger.TestReduceBracketed.test_fan_spin_down_rows_dropped) ... ok
+test_fixed_tach_needs_rule_off (test_logger.TestReduceBracketed.test_fixed_tach_needs_rule_off) ... ok
+test_ramp_between_off_and_plateau_is_ignored (test_logger.TestReduceBracketed.test_ramp_between_off_and_plateau_is_ignored) ... ok
+test_recovers_steps_with_linear_drift_and_noise (test_logger.TestReduceBracketed.test_recovers_steps_with_linear_drift_and_noise) ... ok
+test_reset_splits_runs (test_logger.TestReduceBracketed.test_reset_splits_runs) ... ok
+test_rpm_na_falls_back_to_settle_time (test_logger.TestReduceBracketed.test_rpm_na_falls_back_to_settle_time) ... ok
+test_se_matches_empirical_scatter_white_noise_only (test_logger.TestReduceBracketed.test_se_matches_empirical_scatter_white_noise_only) ... ok
+test_se_matches_empirical_scatter_with_random_walk_drift (test_logger.TestReduceBracketed.test_se_matches_empirical_scatter_with_random_walk_drift)
+Review item: 10 counts/min random-walk drift + 25 counts white noise. ... ok
+test_settling_time_discards_transient (test_logger.TestReduceBracketed.test_settling_time_discards_transient) ... ok
+test_unbracketed_and_ramps (test_logger.TestReduceBracketed.test_unbracketed_and_ramps) ... ok
+test_no_save_and_bad_options (test_logger.TestReplay.test_no_save_and_bad_options) ... ok
+test_plot_survives_all_na_and_no_data (test_logger.TestReplay.test_plot_survives_all_na_and_no_data) ... ok
+test_plot_switches_axis_to_newtons (test_logger.TestReplay.test_plot_switches_axis_to_newtons) ... ok
+test_replay_plot_out_png_headless (test_logger.TestReplay.test_replay_plot_out_png_headless) ... ok
+test_replay_port_feeds_session_and_drag_step_is_visible (test_logger.TestReplay.test_replay_port_feeds_session_and_drag_step_is_visible) ... ok
+test_replay_speed_waits_between_rows (test_logger.TestReplay.test_replay_speed_waits_between_rows) ... ok
+test_replay_without_plot_writes_csv (test_logger.TestReplay.test_replay_without_plot_writes_csv) ... ok
+test_nan_and_none_skipped (test_logger.TestRollingMean.test_nan_and_none_skipped) ... ok
+test_step_settles_after_window (test_logger.TestRollingMean.test_step_settles_after_window) ... ok
+test_trailing_window_at_10hz (test_logger.TestRollingMean.test_trailing_window_at_10hz) ... ok
+test_clean_exit_on_quit (test_logger.TestSaving.test_clean_exit_on_quit) ... ok
+test_no_save_writer_counts_only (test_logger.TestSaving.test_no_save_writer_counts_only) ... ok
+test_partial_line_reassembled (test_logger.TestSaving.test_partial_line_reassembled) ... ok
+test_serial_error_stops_session (test_logger.TestSaving.test_serial_error_stops_session) ... 
+    [se check] white 25 counts only, 150 brackets: empirical 2.55, mean se 2.80 (ratio 1.10) ... 
+    [se check] random walk 10 counts/min + white 25 counts, 200 brackets (15 s off / 20 s on): empirical rms error 3.84 counts, mean se 3.77 (ratio 0.98); block-only se_noise 2.77 (ratio 0.72) ... Serial error: device unplugged
+ok
+test_session_with_fake_serial (test_logger.TestSaving.test_session_with_fake_serial) ... ok
+test_unique_path_never_overwrites (test_logger.TestSaving.test_unique_path_never_overwrites) ... ok
+test_writer_format (test_logger.TestSaving.test_writer_format) ... ok
+test_bad_files_rejected (test_logger.TestSpeedCal.test_bad_files_rejected) ... ok
+test_buffer_and_summary_use_speed (test_logger.TestSpeedCal.test_buffer_and_summary_use_speed) ... ok
+test_clamp_below_first_row_but_zero_at_zero_rpm (test_logger.TestSpeedCal.test_clamp_below_first_row_but_zero_at_zero_rpm) ... ok
+test_example_file_interpolation_and_clamp (test_logger.TestSpeedCal.test_example_file_interpolation_and_clamp) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 38.490s
+
+OK

@@ -1,0 +1,10 @@
+# EXAMPLE ONLY - PREDICTED by the R3.1 design model (nominal case), NOT A MEASUREMENT. Replace with your own calibration (R3.2: v_dp from the BMP280 pair, off / on / off brackets, B6) before reporting airspeeds.
+rpm,v_mps
+0,0
+625,1.215
+726,1.426
+1232,2.488
+1737,3.561
+2242,4.641
+2747,5.725
+3000,6.269
