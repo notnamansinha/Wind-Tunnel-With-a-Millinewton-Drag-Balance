@@ -11,7 +11,7 @@ Writing and unit conventions used throughout (SI / ISO 80000):
 - quantity symbols in italics (v, q, ρ, F, C_D), descriptive subscripts upright; g is the gram, never "g-force"
 """
 
-TITLE = "Desktop Wind Tunnel With a Millinewton Drag Balance"
+TITLE = "Wind Tunnel With a Millinewton Drag Balance"
 ALT_TITLES = [
     "Build a Desktop Suction Wind Tunnel That Measures Drag (ESP32 + Load Cell)",
     "A 70 mm Desktop Wind Tunnel That Weighs 4 mN of Drag",
