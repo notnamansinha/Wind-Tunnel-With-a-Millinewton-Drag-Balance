@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "author": "Aryan",
+  "description": { "": "Local authenticated bridge for the Fusion CAD Codex plugin." },
+  "version": "0.1.0",
+  "runOnStartup": true,
+  "supportedOS": "windows",
+  "editEnabled": true
+}

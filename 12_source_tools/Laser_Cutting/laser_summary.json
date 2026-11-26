@@ -1,0 +1,23 @@
+{
+ "Acrylic_3mm": {
+  "parts": 26,
+  "pieces": 45,
+  "sheets": 9,
+  "area_m2": 0.554,
+  "cut_m": 26.84
+ },
+ "MDF_3mm": {
+  "parts": 23,
+  "pieces": 41,
+  "sheets": 8,
+  "area_m2": 0.51,
+  "cut_m": 24.94
+ },
+ "MDF_3mm/acrylic_windows": {
+  "parts": 3,
+  "pieces": 4,
+  "sheets": 1,
+  "area_m2": 0.044,
+  "cut_m": 1.9
+ }
+}

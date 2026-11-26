@@ -1,0 +1,39 @@
+M01 15.2 s
+M02 16.4 s
+M03 16.6 s
+M04 20.2 s
+M05 17.4 s
+M06 15.7 s
+M07 14.0 s
+M08 12.9 s
+M09 14.6 s
+M10 19.5 s
+M11 15.9 s
+M12 18.0 s
+M13 17.0 s
+M14 14.6 s
+M15 15.9 s
+M16 17.7 s
+M17 17.9 s
+M18 17.1 s
+M19 19.0 s
+M20 17.3 s
+M21 19.4 s
+M22 18.9 s
+M25 18.9 s
+M28 17.9 s
+M29 18.3 s
+M30 19.0 s
+M23 14.6 s
+renders 488 s
+Traceback (most recent call last):
+  File "<home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\manual\make_laser_parts_guide.py", line 1469, in <module>
+    "- M29 narrow tongue: drawing sheet 35 dimension says 67 mm (spec simple_dims label), the outline / DXF is 66.4 mm (x 3.3 to 69.7). Guide uses 66.4 mm.",
+^^^^^^^^^
+  File "<home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\manual\make_laser_parts_guide.py", line 1310, in build_pdf
+    c.drawString(15 * mm, 12 * mm + 22 * mm - 12, "NOT LASER CUT")
+            ^^^^^^^^^^^
+  File "<home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\manual\make_laser_parts_guide.py", line 946, in p_glance
+    rr = [q - lo for q in rr]
+^^^^^^^^^^^^^
+AssertionError: glance page overflow

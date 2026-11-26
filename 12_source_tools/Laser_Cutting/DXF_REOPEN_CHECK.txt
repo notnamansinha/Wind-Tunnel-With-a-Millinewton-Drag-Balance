@@ -1,0 +1,77 @@
+M01   OK     Acrylic_3mm                    cut= 5 size 220.00 x 240.00 mm  M01_Base_segment_A.dxf
+M02   OK     Acrylic_3mm                    cut=17 size 320.00 x 240.00 mm  M02_Base_segment_B.dxf
+M03   OK     Acrylic_3mm                    cut= 5 size 150.00 x 240.00 mm  M03_Base_segment_C.dxf
+M04   OK     Acrylic_3mm                    cut= 5 size 50.00 x 180.00 mm  M04_Base_splice_plate.dxf
+M05   OK     Acrylic_3mm                    cut=10 size 176.00 x 176.00 mm  M05_Flange_140_settling__contraction.dxf
+M06   OK     Acrylic_3mm                    cut=10 size 176.00 x 176.00 mm  M06_Inlet_retainer_frame.dxf
+M07   OK     Acrylic_3mm                    cut= 1 size 70.00 x 146.00 mm  M07_Settling_chamber_top__bottom.dxf
+M08   OK     Acrylic_3mm                    cut= 2 size 70.00 x 140.00 mm  M08_Settling_chamber_side.dxf
+M09   OK     Acrylic_3mm                    cut= 1 size 12.00 x 12.00 mm  M09_Straw_corner_stop.dxf
+M10   OK     Acrylic_3mm                    cut= 1 size 168.34 x 146.00 mm  M10_Contraction_top__bottom.dxf
+M11   OK     Acrylic_3mm                    cut= 1 size 168.34 x 140.00 mm  M11_Contraction_side.dxf
+M12   OK     Acrylic_3mm                    cut= 6 size 106.00 x 106.00 mm  M12_Flange_70_test_section_joints.dxf
+M13   OK     Acrylic_3mm                    cut= 2 size 140.00 x 76.00 mm  M13_Test_section_floor.dxf
+M14   OK     Acrylic_3mm                    cut= 1 size 140.00 x 70.00 mm  M14_Test_section_side_wall.dxf
+M15   OK     Acrylic_3mm                    cut= 8 size 139.00 x 104.00 mm  M15_Test_section_removable_lid_window.dxf
+M16   OK     Acrylic_3mm                    cut= 1 size 166.34 x 104.99 mm  M16_Diffuser_top__bottom.dxf
+M17   OK     Acrylic_3mm                    cut= 1 size 166.34 x 98.99 mm  M17_Diffuser_side.dxf
+M18   OK     Acrylic_3mm                    cut=10 size 147.00 x 147.00 mm  M18_Flange_98_99_diffuser_exit.dxf
+M19   OK     Acrylic_3mm                    cut= 1 size 173.00 x 77.00 mm  M19_Saddle__settling_chamber.dxf
+M20   OK     Acrylic_3mm                    cut= 2 size 104.00 x 104.00 mm  M20_Saddle__test_section.dxf
+M21   OK     Acrylic_3mm                    cut= 1 size 118.50 x 98.75 mm  M21_Saddle__diffuser.dxf
+M22   OK     Acrylic_3mm                    cut= 1 size 144.00 x 85.00 mm  M22_Saddle__fan.dxf
+M25   OK     Acrylic_3mm                    cut=14 size 147.00 x 147.00 mm  M25_Fan_mounting_plate.dxf
+M28   OK     Acrylic_3mm                    cut= 2 size 67.00 x 79.00 mm  M28_Balance_box_side.dxf
+M29   OK     Acrylic_3mm                    cut= 1 size 73.00 x 46.70 mm  M29_Balance_box_cover__Y_extension.dxf
+M30   OK     Acrylic_3mm                    cut= 1 size 33.00 x 79.00 mm  M30_Balance_box_end_plate.dxf
+M13   OK     MDF_3mm\acrylic_windows        cut= 2 size 140.00 x 76.00 mm  M13_Test_section_floor.dxf
+M14   OK     MDF_3mm\acrylic_windows        cut= 1 size 140.00 x 70.00 mm  M14_Test_section_side_wall.dxf
+M15   OK     MDF_3mm\acrylic_windows        cut= 8 size 139.00 x 104.00 mm  M15_Test_section_removable_lid_window.dxf
+M01   OK     MDF_3mm                        cut= 5 size 220.00 x 240.00 mm  M01_Base_segment_A.dxf
+M02   OK     MDF_3mm                        cut=17 size 320.00 x 240.00 mm  M02_Base_segment_B.dxf
+M03   OK     MDF_3mm                        cut= 5 size 150.00 x 240.00 mm  M03_Base_segment_C.dxf
+M04   OK     MDF_3mm                        cut= 5 size 50.00 x 180.00 mm  M04_Base_splice_plate.dxf
+M05   OK     MDF_3mm                        cut=10 size 176.00 x 176.00 mm  M05_Flange_140_settling__contraction.dxf
+M06   OK     MDF_3mm                        cut=10 size 176.00 x 176.00 mm  M06_Inlet_retainer_frame.dxf
+M07   OK     MDF_3mm                        cut= 1 size 70.00 x 146.00 mm  M07_Settling_chamber_top__bottom.dxf
+M08   OK     MDF_3mm                        cut= 2 size 70.00 x 140.00 mm  M08_Settling_chamber_side.dxf
+M09   OK     MDF_3mm                        cut= 1 size 12.00 x 12.00 mm  M09_Straw_corner_stop.dxf
+M10   OK     MDF_3mm                        cut= 1 size 168.34 x 146.00 mm  M10_Contraction_top__bottom.dxf
+M11   OK     MDF_3mm                        cut= 1 size 168.34 x 140.00 mm  M11_Contraction_side.dxf
+M12   OK     MDF_3mm                        cut= 6 size 106.00 x 106.00 mm  M12_Flange_70_test_section_joints.dxf
+M16   OK     MDF_3mm                        cut= 1 size 166.34 x 104.99 mm  M16_Diffuser_top__bottom.dxf
+M17   OK     MDF_3mm                        cut= 1 size 166.34 x 98.99 mm  M17_Diffuser_side.dxf
+M18   OK     MDF_3mm                        cut=10 size 147.00 x 147.00 mm  M18_Flange_98_99_diffuser_exit.dxf
+M19   OK     MDF_3mm                        cut= 1 size 173.00 x 77.00 mm  M19_Saddle__settling_chamber.dxf
+M20   OK     MDF_3mm                        cut= 2 size 104.00 x 104.00 mm  M20_Saddle__test_section.dxf
+M21   OK     MDF_3mm                        cut= 1 size 118.50 x 98.75 mm  M21_Saddle__diffuser.dxf
+M22   OK     MDF_3mm                        cut= 1 size 144.00 x 85.00 mm  M22_Saddle__fan.dxf
+M25   OK     MDF_3mm                        cut=14 size 147.00 x 147.00 mm  M25_Fan_mounting_plate.dxf
+M28   OK     MDF_3mm                        cut= 2 size 67.00 x 79.00 mm  M28_Balance_box_side.dxf
+M29   OK     MDF_3mm                        cut= 1 size 73.00 x 46.70 mm  M29_Balance_box_cover__Y_extension.dxf
+M30   OK     MDF_3mm                        cut= 1 size 33.00 x 79.00 mm  M30_Balance_box_end_plate.dxf
+
+NESTS (re-opened): units mm, CUT outlines closed, nothing on a HOLD layer, every cut inside the 400 x 297 used area,
+outer outlines (cut contours not inside another contour) do not overlap, one label per outline; then every part's
+pieces summed over all nests of the set = its qty in CUTTING_LIST.csv
+OK     Acrylic_3mm                    NEST_A3_sheet_01.dxf      1 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_02.dxf      2 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_03.dxf      4 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_04.dxf      5 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_05.dxf      4 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_06.dxf      9 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_07.dxf      5 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_08.dxf      9 pieces  
+OK     Acrylic_3mm                    NEST_A3_sheet_09.dxf      6 pieces  
+OK     Acrylic_3mm                    pieces vs CUTTING_LIST   all 26 parts, 45 pieces nested
+OK     MDF_3mm                        NEST_A3_sheet_01.dxf      3 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_02.dxf      2 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_03.dxf      4 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_04.dxf      4 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_05.dxf      6 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_06.dxf      9 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_07.dxf      6 pieces  
+OK     MDF_3mm                        NEST_A3_sheet_08.dxf      7 pieces  
+OK     MDF_3mm                        pieces vs CUTTING_LIST   all 23 parts, 41 pieces nested
+OK     MDF_3mm/acrylic_windows        NEST_A3_sheet_01.dxf      4 pieces  
+OK     MDF_3mm/acrylic_windows        pieces vs CUTTING_LIST   all 3 parts, 4 pieces nested

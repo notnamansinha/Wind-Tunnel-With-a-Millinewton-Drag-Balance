@@ -1,0 +1,190 @@
+board,hole,connected_group,item,ref,pin,pin_label,net,status,wire,note
+BB,b6,,part leg (unused pin),U1,VIN,VIN,,OK,,Leave EMPTY - never connect 5V_AUX here
+BB,f6,ESP32 3V3,flat wire end (FJ1),,,,3V3,OK,W17,"other end: BB top 3V3 rail (col 24); Flat wire laid BEFORE the ESP32: row f to col 24, then up"
+BB,j6,ESP32 3V3,part leg,U1,3V3,3V3,3V3,OK,,
+BB,a7,ESP32 GND,wire end,,,,GND,OK,W18,other end: BB top GND rail (col 8)
+BB,b7,ESP32 GND,part leg,U1,GND,GND,GND,OK,,
+BB,j7,,part leg (unused pin),U1,GND,GND,GND,OK,,Second GND pin - not needed
+BB,b8,,part leg (unused pin),U1,D13,D13,,OK,,not used
+BB,j8,,part leg (unused pin),U1,D15,D15,,OK,,not used
+BB,TOP-GND@8,"Top rail GND (-), col 8",wire end,,,,GND,OK,W18,other end: BB a7 (ESP32 GND)
+BB,b9,,part leg (unused pin),U1,D12,D12,,OK,,not used
+BB,j9,,part leg (unused pin),U1,D2,D2,,OK,,not used
+BB,b10,,part leg (unused pin),U1,D14,D14,,OK,,not used
+BB,j10,,part leg (unused pin),U1,D4,D4,,OK,,not used
+BB,a11,ESP32 GPIO27,wire end,,,,FAN_TACH,OK,W29,other end: BB b50 (R3.2)
+BB,b11,ESP32 GPIO27,part leg,U1,D27,GPIO27,FAN_TACH,OK,,
+BB,j11,,part leg (unused pin),U1,RX2,RX2,,OK,,not used
+BB,a12,ESP32 GPIO26,wire end,,,,HX_SCK_3V3,OK,W58,other end: BB d41 (level converter LV4)
+BB,b12,ESP32 GPIO26,part leg,U1,D26,GPIO26,HX_SCK_3V3,OK,,
+BB,j12,,part leg (unused pin),U1,TX2,TX2,,OK,,not used
+BB,a13,ESP32 GPIO25,wire end,,,,ESP_PWM,OK,W24,other end: BB c43 (R1.1)
+BB,b13,ESP32 GPIO25,part leg,U1,D25,GPIO25,ESP_PWM,OK,,
+BB,j13,,part leg (unused pin),U1,D5,D5,,OK,,not used
+BB,a14,ESP32 GPIO33,wire end,,,,HX_DT_3V3,OK,W57,other end: BB d40 (level converter LV3)
+BB,b14,ESP32 GPIO33,part leg,U1,D33,GPIO33,HX_DT_3V3,OK,,
+BB,i14,ESP32 GPIO18,flat wire end (FJ4),,,,SERVO_3V3,OPTIONAL,W78,"other end: BB e27 (servo signal node); Optional flat wire laid BEFORE the ESP32: row i to col 27, then up"
+BB,j14,ESP32 GPIO18,part leg,U1,D18,GPIO18,SERVO_3V3,OPTIONAL,,
+BB,a15,ESP32 GPIO32,wire end,,,,NTC_HEAT,HOLD,W74,other end: BB c59 (C5.1 / R9.1)
+BB,b15,ESP32 GPIO32,part leg,U1,D32,GPIO32,NTC_HEAT,OK,,
+BB,j15,,part leg (unused pin),U1,D19,D19,,OK,,not used
+BB,a16,ESP32 GPIO35,wire end,,,,NTC_AMB,OK,W71,other end: BB c56 (C4.1 / R6.2)
+BB,b16,ESP32 GPIO35,part leg,U1,D35,GPIO35,NTC_AMB,OK,,
+BB,g16,ESP32 GPIO21,flat wire end (FJ2),,,,I2C_SDA_3V3,OK,W30,"other end: BB e25 (SDA bus); Flat wire laid BEFORE the ESP32: row g to col 25, then up"
+BB,j16,ESP32 GPIO21,part leg,U1,D21,GPIO21,I2C_SDA_3V3,OK,,
+BB,a17,ESP32 GPIO34,wire end,,,,POT_ADC,OK,W67,other end: BB b53 (C3.1)
+BB,b17,ESP32 GPIO34,part leg,U1,D34,GPIO34,POT_ADC,OK,,
+BB,j17,,part leg (unused pin),U1,RX0,RX0,,OK,,not used
+BB,b18,,part leg (unused pin),U1,VN,VN,,OK,,not used
+BB,j18,,part leg (unused pin),U1,TX0,TX0,,OK,,not used
+BB,b19,,part leg (unused pin),U1,VP,VP,,OK,,not used
+BB,h19,ESP32 GPIO22,flat wire end (FJ3),,,,I2C_SCL_3V3,OK,W31,"other end: BB e26 (SCL bus); Flat wire laid BEFORE the ESP32: row h to col 26, then up"
+BB,j19,ESP32 GPIO22,part leg,U1,D22,GPIO22,I2C_SCL_3V3,OK,,
+BB,b20,,part leg (unused pin),U1,EN,EN,,OK,,not used
+BB,j20,,part leg (unused pin),U1,D23,D23,,OK,,not used
+BB,TOP-3V3@24,"Top rail 3V3 (+), col 24",flat wire end (FJ1),,,,3V3,OK,W17,"other end: BB f6 (ESP32 3V3); Flat wire laid BEFORE the ESP32: row f to col 24, then up"
+BB,a25,SDA bus,wire end,,,,I2C_SDA_3V3,OK,W35,other end: U5.SDA (BMP280 #1)
+BB,b25,SDA bus,wire end,,,,I2C_SDA_3V3,OK,W41,other end: U7.SDA (INA219)
+BB,c25,SDA bus,wire end,,,,I2C_SDA_3V3,OPTIONAL,W45,other end: U6.SDA (MPU6050)
+BB,d25,SDA bus,wire end,,,,I2C_SDA_3V3,OK,W47,other end: BB d36 (level converter LV1)
+BB,e25,SDA bus,flat wire end (FJ2),,,,I2C_SDA_3V3,OK,W30,"other end: BB g16 (ESP32 GPIO21); Flat wire laid BEFORE the ESP32: row g to col 25, then up"
+BB,a26,SCL bus,wire end,,,,I2C_SCL_3V3,OK,W95,other end: BB a28 (SCL bus (via L2)); U-kit link; makes room for W34 (b28) and W91 (c28)
+BB,b26,SCL bus,wire end,,,,I2C_SCL_3V3,OK,W40,other end: U7.SCL (INA219)
+BB,c26,SCL bus,wire end,,,,I2C_SCL_3V3,OPTIONAL,W44,other end: U6.SCL (MPU6050)
+BB,d26,SCL bus,wire end,,,,I2C_SCL_3V3,OK,W48,other end: BB d37 (level converter LV2)
+BB,e26,SCL bus,flat wire end (FJ3),,,,I2C_SCL_3V3,OK,W31,"other end: BB h19 (ESP32 GPIO22); Flat wire laid BEFORE the ESP32: row h to col 26, then up"
+BB,TOP-3V3@26,"Top rail 3V3 (+), col 26",wire end,,,,3V3,OK,W32,other end: U5.VCC (BMP280 #1)
+BB,TOP-GND@26,"Top rail GND (-), col 26",wire end,,,,GND,OK,W33,other end: U5.GND (BMP280 #1)
+BB,d27,servo signal node,wire end,,,,SERVO_3V3,OPTIONAL,W86,other end: PB N24 (SERVO_SIG track)
+BB,e27,servo signal node,flat wire end (FJ4),,,,SERVO_3V3,OPTIONAL,W78,"other end: BB i14 (ESP32 GPIO18); Optional flat wire laid BEFORE the ESP32: row i to col 27, then up"
+BB,TOP-3V3@27,"Top rail 3V3 (+), col 27",wire end,,,,3V3,OK,W38,other end: U7.VCC (INA219)
+BB,TOP-GND@27,"Top rail GND (-), col 27",wire end,,,,GND,OK,W39,other end: U7.GND (INA219)
+BB,a28,SCL bus (via L2),wire end,,,,I2C_SCL_3V3,OK,W95,other end: BB a26 (SCL bus); U-kit link; makes room for W34 (b28) and W91 (c28)
+BB,b28,SCL bus (via L2),wire end,,,,I2C_SCL_3V3,OK,W34,other end: U5.SCL (BMP280 #1); R3.2: moved from a26 (a26 now holds link L2 = W95)
+BB,c28,SCL bus (via L2),wire end,,,,I2C_SCL_3V3,OK,W91,other end: U10.SCL (BMP280 #2); SCL bus on column 28 (link L2 = W95)
+BB,TOP-3V3@28,"Top rail 3V3 (+), col 28",wire end,,,,3V3,OPTIONAL,W42,other end: U6.VCC (MPU6050)
+BB,TOP-GND@28,"Top rail GND (-), col 28",wire end,,,,GND,OPTIONAL,W43,other end: U6.GND (MPU6050)
+BB,BOT-5V@29,"Bottom rail 5V (+), col 29",wire end,,,,5V_AUX,OK,W21,other end: BB bottom 5V rail (col 33)
+BB,BOT-GND@29,"Bottom rail GND (-), col 29",wire end,,,,GND,OK,W22,other end: BB bottom GND rail (col 33)
+BB,TOP-3V3@29,"Top rail 3V3 (+), col 29",wire end,,,,3V3,OK,W20,other end: BB top 3V3 rail (col 33)
+BB,TOP-GND@29,"Top rail GND (-), col 29",wire end,,,,GND,OK,W19,other end: BB top GND rail (col 33)
+BB,BOT-5V@33,"Bottom rail 5V (+), col 33",wire end,,,,5V_AUX,OK,W21,other end: BB bottom 5V rail (col 29)
+BB,BOT-GND@33,"Bottom rail GND (-), col 33",wire end,,,,GND,OK,W22,other end: BB bottom GND rail (col 29)
+BB,TOP-3V3@33,"Top rail 3V3 (+), col 33",wire end,,,,3V3,OK,W20,other end: BB top 3V3 rail (col 29)
+BB,TOP-GND@33,"Top rail GND (-), col 33",wire end,,,,GND,OK,W19,other end: BB top GND rail (col 29)
+BB,BOT-5V@34,"Bottom rail 5V (+), col 34",part leg,R10,1,1,5V_AUX,DNP,,
+BB,TOP-3V3@34,"Top rail 3V3 (+), col 34",wire end,,,,3V3,OK,W89,other end: U10.VCC (BMP280 #2); out through the M28 cable hole with the HX711 leads; Blu-Tack seal
+BB,TOP-GND@34,"Top rail GND (-), col 34",wire end,,,,GND,OK,W90,other end: U10.GND (BMP280 #2); out through the M28 cable hole with the HX711 leads
+BB,BOT-5V@35,"Bottom rail 5V (+), col 35",wire end,,,,5V_AUX,OK,W54,other end: DS1.VCC (LCD)
+BB,BOT-GND@35,"Bottom rail GND (-), col 35",wire end,,,,GND,OK,W53,other end: DS1.GND (LCD)
+BB,TOP-3V3@35,"Top rail 3V3 (+), col 35",part leg,R4,1,1,3V3,DNP,,
+BB,a36,level converter LV1,part leg,R4,2,2,I2C_SDA_3V3,DNP,,
+BB,c36,level converter LV1,wire end,,,,I2C_SDA_3V3,OK,W92,"other end: U10.SDA (BMP280 #2); SDA strip of U3 LV1, joined to column 25 by W47 (column 24 lies under FJ1)"
+BB,d36,level converter LV1,wire end,,,,I2C_SDA_3V3,OK,W47,other end: BB d25 (SDA bus)
+BB,e36,level converter LV1,part leg,U3,LV1,LV1,I2C_SDA_3V3,OK,,
+BB,g36,level converter HV1,part leg,U3,HV1,HV1,LCD_SDA_5V,OK,,level converter with 0.5 in between its pin rows: this leg goes in h36 instead
+BB,i36,level converter HV1,wire end,,,,LCD_SDA_5V,OK,W55,other end: DS1.SDA (LCD)
+BB,j36,level converter HV1,part leg,R10,2,2,LCD_SDA_5V,DNP,,
+BB,BOT-5V@36,"Bottom rail 5V (+), col 36",part leg,R11,1,1,5V_AUX,DNP,,
+BB,TOP-3V3@36,"Top rail 3V3 (+), col 36",part leg,R5,1,1,3V3,DNP,,
+BB,a37,level converter LV2,part leg,R5,2,2,I2C_SCL_3V3,DNP,,
+BB,d37,level converter LV2,wire end,,,,I2C_SCL_3V3,OK,W48,other end: BB d26 (SCL bus)
+BB,e37,level converter LV2,part leg,U3,LV2,LV2,I2C_SCL_3V3,OK,,
+BB,g37,level converter HV2,part leg,U3,HV2,HV2,LCD_SCL_5V,OK,,level converter with 0.5 in between its pin rows: this leg goes in h37 instead
+BB,i37,level converter HV2,wire end,,,,LCD_SCL_5V,OK,W56,other end: DS1.SCL (LCD)
+BB,j37,level converter HV2,part leg,R11,2,2,LCD_SCL_5V,DNP,,
+BB,d38,level converter LV,wire end,,,,3V3,OK,W49,other end: BB top 3V3 rail (col 38)
+BB,e38,level converter LV,part leg,U3,LV,LV,3V3,OK,,
+BB,g38,level converter HV,part leg,U3,HV,HV,5V_AUX,OK,,level converter with 0.5 in between its pin rows: this leg goes in h38 instead
+BB,j38,level converter HV,wire end,,,,5V_AUX,OK,W51,other end: BB bottom 5V rail (col 38)
+BB,BOT-5V@38,"Bottom rail 5V (+), col 38",wire end,,,,5V_AUX,OK,W51,other end: BB j38 (level converter HV)
+BB,TOP-3V3@38,"Top rail 3V3 (+), col 38",wire end,,,,3V3,OK,W49,other end: BB d38 (level converter LV)
+BB,d39,level converter GND,wire end,,,,GND,OK,W50,other end: BB top GND rail (col 39)
+BB,e39,level converter GND,part leg,U3,GND_LV,GND,GND,OK,,
+BB,g39,level converter GND,part leg,U3,GND_HV,GND,GND,OK,,level converter with 0.5 in between its pin rows: this leg goes in h39 instead
+BB,j39,level converter GND,wire end,,,,GND,OK,W52,other end: BB bottom GND rail (col 39)
+BB,BOT-GND@39,"Bottom rail GND (-), col 39",wire end,,,,GND,OK,W52,other end: BB j39 (level converter GND)
+BB,TOP-GND@39,"Top rail GND (-), col 39",wire end,,,,GND,OK,W50,other end: BB d39 (level converter GND)
+BB,d40,level converter LV3,wire end,,,,HX_DT_3V3,OK,W57,other end: BB a14 (ESP32 GPIO33)
+BB,e40,level converter LV3,part leg,U3,LV3,LV3,HX_DT_3V3,OK,,
+BB,g40,level converter HV3,part leg,U3,HV3,HV3,HX_DT_5V,OK,,level converter with 0.5 in between its pin rows: this leg goes in h40 instead
+BB,i40,level converter HV3,wire end,,,,HX_DT_5V,OK,W60,other end: U4.DT (DOUT) (HX711)
+BB,BOT-5V@40,"Bottom rail 5V (+), col 40",wire end,,,,5V_AUX,OK,W62,other end: U4.VCC (HX711)
+BB,BOT-GND@40,"Bottom rail GND (-), col 40",wire end,,,,GND,OK,W59,other end: U4.GND (HX711)
+BB,d41,level converter LV4,wire end,,,,HX_SCK_3V3,OK,W58,other end: BB a12 (ESP32 GPIO26)
+BB,e41,level converter LV4,part leg,U3,LV4,LV4,HX_SCK_3V3,OK,,
+BB,g41,level converter HV4,part leg,U3,HV4,HV4,HX_SCK_5V,OK,,level converter with 0.5 in between its pin rows: this leg goes in h41 instead
+BB,i41,level converter HV4,wire end,,,,HX_SCK_5V,OK,W61,other end: U4.SCK (PD_SCK) (HX711)
+BB,BOT-GND@42,"Bottom rail GND (-), col 42",wire end,,,,GND,OK,W23,other end: BB top GND rail (col 42)
+BB,TOP-GND@42,"Top rail GND (-), col 42",wire end,,,,GND,OK,W23,other end: BB bottom GND rail (col 42)
+BB,b43,R1.1,part leg,R1,1,1,ESP_PWM,OK,,
+BB,c43,R1.1,wire end,,,,ESP_PWM,OK,W24,other end: BB a13 (ESP32 GPIO25)
+BB,BOT-GND@44,"Bottom rail GND (-), col 44",wire end,,,,GND,OK,W28,other end: PB R24 (GND track)
+BB,a46,Q1.E,wire end,,,,GND,OK,W25,other end: BB top GND rail (col 46)
+BB,c46,Q1.E,part leg,Q1,E,E,GND,OK,,
+BB,BOT-5V@46,"Bottom rail 5V (+), col 46",wire end,,,,5V_AUX,OK,W15,other end: U2.OUT+ (LM2596 U2 (5V_AUX))
+BB,BOT-GND@46,"Bottom rail GND (-), col 46",wire end,,,,GND,OK,W16,other end: U2.OUT- (LM2596 U2 (5V_AUX))
+BB,TOP-GND@46,"Top rail GND (-), col 46",wire end,,,,GND,OK,W25,other end: BB a46 (Q1.E)
+BB,a47,Q1.B / R1.2 / R2.1,part leg,R2,1,1,Q1_BASE,OK,,
+BB,b47,Q1.B / R1.2 / R2.1,part leg,R1,2,2,Q1_BASE,OK,,
+BB,c47,Q1.B / R1.2 / R2.1,part leg,Q1,B,B,Q1_BASE,OK,,
+BB,TOP-GND@47,"Top rail GND (-), col 47",part leg,R2,2,2,GND,OK,,
+BB,a48,Q1.C,wire end,,,,FAN_PWM,OK,W26,other end: PB G24 (FAN_PWM track)
+BB,c48,Q1.C,part leg,Q1,C,C,FAN_PWM,OK,,
+BB,a50,R3.2,part leg,R3,2,2,FAN_TACH,OK,,
+BB,b50,R3.2,wire end,,,,FAN_TACH,OK,W29,other end: BB a11 (ESP32 GPIO27)
+BB,c50,R3.2,wire end,,,,FAN_TACH,OK,W27,other end: PB H24 (FAN_TACH track)
+BB,TOP-3V3@50,"Top rail 3V3 (+), col 50",part leg,R3,1,1,3V3,OK,,
+BB,a53,C3.1,part leg,C3,1,1,POT_ADC,OK,,
+BB,b53,C3.1,wire end,,,,POT_ADC,OK,W67,other end: BB a17 (ESP32 GPIO34)
+BB,c53,C3.1,wire end,,,,POT_ADC,OK,W69,other end: RV1.Wiper (speed knob)
+BB,TOP-GND@53,"Top rail GND (-), col 53",part leg,C3,2,2,GND,OK,,
+BB,TOP-3V3@54,"Top rail 3V3 (+), col 54",wire end,,,,3V3,OK,W70,other end: RV1.CW end (speed knob)
+BB,TOP-GND@54,"Top rail GND (-), col 54",wire end,,,,GND,OK,W68,other end: RV1.CCW end (speed knob)
+BB,a56,C4.1 / R6.2,part leg,R6,2,2,NTC_AMB,OK,,
+BB,b56,C4.1 / R6.2,part leg,C4,1,1,NTC_AMB,OK,,
+BB,c56,C4.1 / R6.2,wire end,,,,NTC_AMB,OK,W71,other end: BB a16 (ESP32 GPIO35)
+BB,d56,C4.1 / R6.2,wire end,,,,NTC_AMB,OK,W72,other end: RT1.1 (ambient NTC)
+BB,TOP-3V3@56,"Top rail 3V3 (+), col 56",part leg,R6,1,1,3V3,OK,,
+BB,TOP-GND@57,"Top rail GND (-), col 57",part leg,C4,2,2,GND,OK,,
+BB,TOP-GND@58,"Top rail GND (-), col 58",wire end,,,,GND,OK,W73,other end: RT1.2 (ambient NTC)
+BB,a59,C5.1 / R9.1,part leg,R9,1,1,NTC_HEAT,HOLD,,
+BB,b59,C5.1 / R9.1,part leg,C5,1,1,NTC_HEAT,HOLD,,
+BB,c59,C5.1 / R9.1,wire end,,,,NTC_HEAT,HOLD,W74,other end: BB a15 (ESP32 GPIO32)
+BB,d59,C5.1 / R9.1,wire end,,,,NTC_HEAT,HOLD,W75,other end: PB Q15 (NTC_HEAT track)
+BB,TOP-GND@59,"Top rail GND (-), col 59",part leg,R9,2,2,GND,HOLD,,
+BB,TOP-GND@60,"Top rail GND (-), col 60",part leg,C5,2,2,GND,HOLD,,
+PB,B1,12V_RAW track,wire end,,,,12V_RAW,OK,W01,other end: J1.+ (centre) (DC jack)
+PB,Q1,12V_SW track,wire end,,,,12V_SW,OK,W06,other end: U2.IN+ (LM2596 U2 (5V_AUX))
+PB,H2,12V_SW track,wire end,,,,12V_SW,OK,W04,other end: SW1.NO (rocker switch)
+PB,R2,GND track,wire end,,,,GND,OK,W08,other end: J1.- (sleeve) (DC jack)
+PB,B3,12V_RAW track,part leg,F1,1,IN,12V_RAW,OK,,"body covers A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, B4, B5, B6, B7, B8, B9, B10, B11, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12"
+PB,F4,12V_PROT track,wire end,,,,12V_PROT,OK,W03,other end: SW1.COM (rocker switch)
+PB,R4,GND track,wire end,,,,GND,OK,W09,other end: U2.IN- (LM2596 U2 (5V_AUX))
+PB,F6,12V_PROT track,part leg,D1,K,Cathode (band),12V_PROT,OK,,"body covers F7, F8, F9, F10, F11"
+PB,H8,12V_SW track,part leg,R7,1,1,12V_SW,HOLD,,"body covers I8, J8, K8"
+PB,L8,HEAT_NODE track,part leg,R7,2,2,HEAT_NODE,HOLD,,"body covers I8, J8, K8"
+PB,L10,HEAT_NODE track,wire end,,,,HEAT_NODE,HOLD,W76,other end: RT2.1 (heated NTC)
+PB,R10,GND track,wire end,,,,GND,HOLD,W77,other end: RT2.2 (heated NTC)
+PB,B12,12V_FUSED track,part leg,F1,2,OUT,12V_FUSED,OK,,"body covers A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, B4, B5, B6, B7, B8, B9, B10, B11, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12"
+PB,F12,12V_FUSED track,part leg,D1,A,Anode,12V_FUSED,OK,,"body covers F7, F8, F9, F10, F11"
+PB,L12,HEAT_NODE track,part leg,R8,1,1,HEAT_NODE,HOLD,,"body covers M12, N12, O12"
+PB,P12,NTC_HEAT track,part leg,R8,2,2,NTC_HEAT,HOLD,,"body covers M12, N12, O12"
+PB,B15,12V_SW track,wire end,,,,12V_SW,OK,W05,other end: U7.VIN+ (INA219); INA219 screw terminal VIN+
+PB,Q15,NTC_HEAT track,wire end,,,,NTC_HEAT,HOLD,W75,other end: BB d59 (C5.1 / R9.1)
+PB,H16,12V_SW track,part leg,C1,+,+,12V_SW,OK,,
+PB,H17,GND track,part leg,C1,-,-,GND,OK,,
+PB,E19,GND track,part leg,J2,1,GND,GND,OK,,
+PB,A20,12V_FAN track,wire end,,,,12V_FAN,OK,W07,other end: U7.VIN- (INA219); INA219 screw terminal VIN-
+PB,E20,12V_FAN track,part leg,J2,2,+12V,12V_FAN,OK,,
+PB,E21,FAN_TACH track,part leg,J2,3,TACH,FAN_TACH,OK,,
+PB,E22,FAN_PWM track,part leg,J2,4,PWM,FAN_PWM,OK,,
+PB,M22,SERVO_GND track,part leg,J4,BRN,Brown,GND,OPTIONAL,,
+PB,M23,SERVO_5V_PWR track,part leg,J4,RED,Red,5V_SERVO,OPTIONAL,,
+PB,G24,FAN_PWM track,wire end,,,,FAN_PWM,OK,W26,other end: BB a48 (Q1.C)
+PB,H24,FAN_TACH track,wire end,,,,FAN_TACH,OK,W27,other end: BB c50 (R3.2)
+PB,M24,SERVO_SIG track,part leg,J4,ORG,Orange,SERVO_3V3,OPTIONAL,,
+PB,N24,SERVO_SIG track,wire end,,,,SERVO_3V3,OPTIONAL,W86,other end: BB d27 (servo signal node)
+PB,O24,SERVO_5V_PWR track,wire end,,,,5V_SERVO,OPTIONAL,W84,other end: U9.OUT+ (LM2596 U9 (SG90 supply))
+PB,P24,SERVO_GND track,wire end,,,,GND,OPTIONAL,W85,other end: U9.OUT- (LM2596 U9 (SG90 supply))
+PB,R24,GND track,wire end,,,,GND,OK,W28,other end: BB bottom GND rail (col 44)

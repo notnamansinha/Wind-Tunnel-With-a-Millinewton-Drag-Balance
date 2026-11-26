@@ -1,0 +1,4793 @@
+
+=====PAGE 1
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+ENR206 DESKTOP WIND TUNNEL
+Assembly manual, LEGO style - every part, where it goes, step by step  (design R3.2)
+A
+Laser-cut structure
+you can do this now
+B
+3D prints
+print 2 PLA plates
+C
+Prints + balance
+after printing
+D
+Electronics
+with the wiring guide
+E
+Firmware + tests
+calibrate, then run
+Ahmedabad University ENR206  |  5 Nov 2026  |  every picture rendered from the design spec, so it matches the cut and print files
+
+=====PAGE 2
+BEFORE YOU START
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 2
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+How to read this manual
+Same idea as a LEGO manual: one step per page, the parts you need in the blue box, the picture shows where they go.
+FULL COLOUR the parts you add in THIS step
+FADED parts already built in earlier steps
+ORANGE 3D-printed part (PLA) - see Part B
+CLEAR BLUE clear acrylic (test section M13, M14, M15)
+BLUE BAND tape round the outside of a seam
+BLUE ARROW move the part this way into place
+RED ARROW press in with the hot iron (heat-set inserts)
+DASHED LINE screw / bolt path, or where a part slides in
+RED RING look here - a hole or detail that matters
+M19
+white label = laser part ID (pencil it on the piece)
+P07
+orange label = printed part
+M3 x 12
+dark label = bought part, screw, nut, module
+FLOW air direction: inlet -> fan (+X). Engraved arrows on the parts point this way
+DO THIS - the numbered actions, in order
+!
+WATCH OUT - mistakes that are hard to undo
+CHECK - test it before you go to the next step
+Tools
+• Calipers, steel ruler, set square, pencil
+• Sandpaper 120 + 240 grit on a flat block; craft knife + cutting mat
+• Phillips screwdriver; 5.5 mm and 7 mm spanners (or pliers) for M3 / M4 nuts; 2.5 mm hex key
+• Soldering iron (heat-set inserts at 190-200 °C, electronics), multimeter
+• Hot-glue gun; small clamps or masking tape used as clamps; a flat table
+Glue - which one where
+Joint
+Glue
+How
+MDF to MDF
+wood glue (PVA)
+thin film, hold / tape 30-60 min, full
+strength next day
+acrylic to acrylic
+CA (super glue) or acrylic solvent
+cement
+a thin bead OUTSIDE the joint; CA fumes
+fog acrylic - little glue, air flow
+acrylic to MDF
+CA only (acrylic cement does not bond
+MDF)
+thin bead outside the joint, hold 1 min
+printed PLA to MDF / acrylic
+CA or epoxy; hot glue where the step
+says
+PLA softens above ~55 °C: no hot car, no
+sun
+P10 pod, cable holes
+hot glue / Blu-Tack
+must be AIRTIGHT - it is half of the
+airspeed sensor
+flange joints
+NO glue - bolted dry
+M3 x 12, then tape round the outside
+seam
+Golden rules
+• Dry-fit first. Every piece is a butt joint: hold it, check square, THEN glue.
+• Pencil the part ID on each piece (inside face) as soon as it leaves the sheet.
+• FLOW arrows engraved on M01-M03, M07, M08, M10, M13, M15, M16 all point from the inlet to the
+fan.
+• Do not sand the Ø2 mm tap hole in M08, and keep glue out of it.
+• No 3D prints yet? Part A needs none. The 7 balance-box pieces wait (A11; glued in C7, the M29
+cover taped in C8).
+• MDF crushes: finger-tight + a quarter turn on every M3 nut.
+• Fan safety: no finger guard in R3.2 - keep fingers out of the exhaust side when powered.
+
+=====PAGE 3
+BEFORE YOU START
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 3
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+What you are building
+Air is PULLED through by the fan at the back end: inlet -> straws -> settling chamber -> contraction -> clear test section -> diffuser -> fan.
+Section
+Laser parts (3 mm MDF
+unless ACRYLIC)
+Printed
+Bought / other
+Base 690 x 240
+mm
+M01, M02, M03, splices M04
+x2
+-
+12 rubber feet, 8x
+M3 x 10
+Saddles
+M19 (S1), M20 x2 (S2, S3),
+M21 (S4), M22 (S5)
+P09 on S5
+-
+Inlet + settling
+chamber
+M06, M05 x2, M07 x2, M08 x2,
+M09 x4
+P10 pod
+529 straw cells, 2
+screens, BMP280
+#1
+Contraction
+M05, M10 x2, M11 x2, M12
+-
+-
+Test section
+M12 x2; M13, M14 x2, M15 =
+ACRYLIC
+P06 x2, P07 x4,
+P12, P04 / P05
+M3 x 8 x4, inserts,
+NTC probe
+Diffuser
+M12, M16 x2, M17 x2, M18
+-
+-
+Fan
+M25
+-
+Arctic P12 Pro, M4
+x 35 x4
+Force balance box
+M28 x2, M29, M30 x2 (+ S2 /
+S3)
+P03, P08, P13
+(+ P14 / P15 to
+calibrate)
+1 kg load cell,
+HX711, BMP280
+#2, Ø2 mm rod
+Control panel
+(HOLD)
+M23 - not cut yet
+P11 x2
+LCD, knob, switch
+• Order of the build: Part A (all laser parts - no prints needed) -> Part B (print the 18 PLA parts) -> Part C (fit the prints, build and set the force balance, close the balance box) -> Part D (wiring) -> Part E (firmware,
+leak / air test, calibration, test runs).
+• Sizes (mm): test section 70 x 70 inside, 140 long; settling chamber 140 x 140, 70 long; contraction 164.7 long (140 -> 70); diffuser 165.7 long (70 -> 99); fan 120 x 120 x 25; centreline 120 above the base
+underside.
+• Which side is which: +Y = the electronics side (breadboard, control panel, the pressure pod P10). -Y = the side the balance box sticks out (M28 moved out to Y -85 mm). The pictures are mostly seen from the -Y
+side, inlet on the left.
+
+=====PAGE 4
+BEFORE YOU START
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 4
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+Hardware bag and consumables
+Screws, nuts and washers are your own stock. Count them out per step into small cups before you start.
+44x M3 x 12 mm
+• 32 flange joints (inlet 8, J1 8, J2 4, J3
+4, J4 8) + 6 P03 / P13 to the base + 4
+perfboard standoffs + 2 stop screws
+(socket head, hex 2.5 mm)
+8x M3 x 10 mm
+• base splice plates M04 (4 each)
+4x M3 x 8 mm
+• lid M15 into the 4 lid blocks P07
+4x M4 x 35 mm button head
+• fan to the fan plate M25 (M4 x 40 +
+2 washers also fits)
+4x M4 x 12 + M4 washer
+• load cell into P03 / P08 through the
+Ø5.5 mm slots: M4 + standard Ø9
+washer only (a bigger washer or an
+M5 head can touch the P13 post)
+58x M3 nut
+• every M3 joint + 3 per perfboard
+standoff
+70x M3 washer
+• 2 per flange bolt (64) + 1 per P03 /
+P13 bolt (6)
+4x M4 nyloc nut
+• fan screws
+4x M4 rubber washer
+• fan screws, fan side (damps
+vibration)
+6x M3 x 6 heat-set insert
+• 4 in the P07 lid blocks, 2 in the P13
+posts
+12x rubber foot Ø15 x 6 mm
+• under the base, on the engraved +
+marks
+1x Ø2 mm steel / brass rod
+• sting 48 mm + pulley axle 20 mm
+Consumables
+• Paper straws 6 x 200 mm: 106 straws -> 529 cells of 38 mm (pack of 200 bought).
+• Fibreglass net (120 GSM): 2 squares 150 x 150 mm (inlet screen + J1 turbulence screen).
+• Glue: wood glue (PVA), CA super glue, hot-glue gun + sticks, (acrylic cement optional).
+• Tape: masking tape + electrical tape (every flange seam, lid seams, M29 cover), double-sided foam tape
+(modules).
+• Blu-Tack: cable holes, fan-screw reliefs in M18, NTC probe port.
+• Nail varnish or threadlocker (lock the 2 stop screws); 80 gsm paper strip = 0.1 mm feeler gauge.
+• Calibration: sewing thread + small masses 0.1-5 g (or washers weighed on a 0.01 g scale).
+One flange bolt, every time
+• Screw - washer - flange - (screen at the inlet and J1 only) - flange - washer - nut.
+• About 2 mm of thread sticks out of the nut: that is right.
+• Tighten corner bolts first, then the middle ones; finger-tight + a quarter turn.
+• No foam gasket in R3.2: after bolting, wrap tape round the OUTSIDE of the seam.
+
+=====PAGE 5
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 5
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+Where every laser-cut part goes
+Exploded view: each piece with its ID. The base group is lowered, the balance box pulled out to the front. M23 (control panel) is not cut yet.
+
+=====PAGE 6
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 6
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+Laser parts inventory (1 of 2)
+Every piece: ID, size (mm), how many, which sheet it was cut on. 41 MDF pieces + 4 clear acrylic pieces. Thickness 3 mm.
+M01
+1x
+Base segment A
+220 x 240 mm  |  MDF  |  sheet 2
+goes: base, inlet end
+M02
+1x
+Base segment B
+320 x 240 mm  |  MDF  |  sheet 1
+goes: base, middle (balance holes)
+M03
+1x
+Base segment C
+150 x 240 mm  |  MDF  |  sheet 2
+goes: base, fan end
+M04
+2x
+Base splice plate
+50 x 180 mm  |  MDF  |  sheet 1, 5
+goes: splice ON TOP of each base joint
+M05
+3x
+Flange 140 mm (settling / contraction)
+176 x 176 mm  |  MDF  |  sheet 3, 4
+goes: settling in / out + contraction in
+M06
+1x
+Inlet retainer frame
+176 x 176 mm  |  MDF  |  sheet 4
+goes: inlet frame (clamps screen 1)
+M07
+2x
+Settling chamber top / bottom
+70 x 146 mm  |  MDF  |  sheet 8
+goes: settling top / bottom
+M08
+2x
+Settling chamber side
+70 x 140 mm  |  MDF  |  sheet 4, 7
+goes: settling sides (Ø2 mm tap)
+M09
+4x
+Straw corner stop
+12 x 12 mm  |  MDF  |  sheet 6
+goes: straw stops, inside corners
+M10
+2x
+Contraction top / bottom
+168.34 x 146 mm  |  MDF  |  sheet 5
+goes: contraction top / bottom
+M11
+2x
+Contraction side
+168.34 x 140 mm  |  MDF  |  sheet 6
+goes: contraction sides
+M12
+4x
+Flange 70 mm (test section joints)
+106 x 106 mm  |  MDF  |  sheet 6, 8
+goes: both ends of the test section + mating flanges
+M13
+1x
+Test section floor
+140 x 76 mm  |  ACRYLIC  |  acrylic sheet 1
+goes: test-section floor (Ø8 mm hole)
+M14
+2x
+Test section side wall
+140 x 70 mm  |  ACRYLIC  |  acrylic sheet 1
+goes: test-section side walls
+M15
+1x
+Test section removable lid (window)
+139 x 104 mm  |  ACRYLIC  |  acrylic sheet 1
+goes: removable lid
+M16
+2x
+Diffuser top / bottom
+166.34 x 104.99 mm  |  MDF  |  sheet 5, 7
+goes: diffuser top / bottom
+
+=====PAGE 7
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 7
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+Laser parts inventory (2 of 2)
+Every piece: ID, size (mm), how many, which sheet it was cut on. 41 MDF pieces + 4 clear acrylic pieces. Thickness 3 mm.
+M17
+2x
+Diffuser side
+166.34 x 98.99 mm  |  MDF  |  sheet 6, 7
+goes: diffuser sides
+M18
+1x
+Flange 98.99 mm (diffuser exit)
+147 x 147 mm  |  MDF  |  sheet 7
+goes: diffuser exit flange
+M19
+1x
+Saddle - settling chamber
+173 x 77 mm  |  MDF  |  sheet 3
+goes: saddle S1
+M20
+2x
+Saddle - test section
+104 x 104 mm  |  MDF  |  sheet 6, 8
+goes: saddles S2 / S3 (= box ends)
+M21
+1x
+Saddle - diffuser
+118.5 x 98.75 mm  |  MDF  |  sheet 5
+goes: saddle S4
+M22
+1x
+Saddle - fan
+144 x 85 mm  |  MDF  |  sheet 3
+goes: saddle S5
+M25
+1x
+Fan mounting plate
+147 x 147 mm  |  MDF  |  sheet 7
+goes: fan plate
+M28
+2x
+Balance box side
+67 x 79 mm  |  MDF  |  sheet 4, 8
+goes: balance box sides
+M29
+1x
+Balance box cover (-Y extension)
+73 x 46.7 mm  |  MDF  |  sheet 5
+goes: balance box cover (taped)
+M30
+2x
+Balance box end plate
+33 x 79 mm  |  MDF  |  sheet 1, 7
+goes: balance box end plates
+
+=====PAGE 8
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 8
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A1 Check, name and sort every laser piece
+41 MDF pieces from 8 sheets + 4 clear acrylic pieces. The inventory pages show each piece with its size.
+YOU NEED
+pencil
+calipers
+6 bags / boxes
+DO THIS
+1  Lay the sheets out as they came off the laser. Using the part maps
+(READY_TO_CUT_R3.2/3_PART_MAPS...pdf), write the part ID in pencil on every
+piece, on the face that will be hidden (inside or underneath).
+2  Count: 41 MDF + 4 acrylic (M13 floor, M14 x2 walls, M15 lid). Re-cut anything broken
+from 04_Laser_Cutting/MDF_3mm/individual/ (acrylic:
+MDF_3mm/acrylic_windows/individual/) - cut the kerf coupon first.
+3  Sort into 6 bags: BASE M01-M04 | SETTLING M05 x3, M06, M07 x2, M08 x2, M09 x4 |
+CONTRACTION M10 x2, M11 x2 | TEST SECTION M12 x4, M13, M14 x2, M15 |
+DIFFUSER + FAN M16 x2, M17 x2, M18, M25 | SADDLES + BOX M19, M20 x2, M21,
+M22, M28 x2, M29, M30 x2.
+4  Measure the sheet thickness with calipers (design 3.0 mm) and write it down.
+!
+WATCH OUT
+• Look-alikes: M07 (70 x 146 mm) vs M08 (70 x 140 mm,
+has the Ø2 mm hole + FLOW arrow). M10 vs M11 and
+M16 vs M17 differ by 6 mm in width - measure.
+• M05 and M06 are identical 176 mm squares: any one of
+the four can be M06.
+• Keep the protective film on the acrylic until it is glued.
+CHECK BEFORE YOU GO ON
+• Every piece has its ID in pencil.
+• Totals match: 41 + 4.
+Note: M23 control panel is NOT cut yet (HOLD until
+the LCD, knob and switch are measured).
+
+=====PAGE 9
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 9
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A2 Base plate: 3 segments + 2 splice plates
+YOU NEED
+1x M01
+1x M02
+1x M03
+2x M04 splice
+8x M3 x 10
+8x M3 nut
+wood glue
+weights
+DO THIS
+1  Lay M01 (220 x 240 mm), M02 (320 x 240 mm) and M03 (150 x 240 mm) in a row
+on a flat table, engraved side UP, all FLOW arrows pointing the same way (M01 =
+inlet end, M03 = fan end).
+2  Push the joints tight. Wood glue on the underside of each M04 splice (50 x 180
+mm); lay it ON TOP across the joint, holes over holes.
+3  Bolt each splice: 4x M3 x 10 mm from the top, nut underneath. Finger-tight + a
+quarter turn.
+4  Weigh the joints down flat while the glue sets (30-60 min).
+!
+WATCH OUT
+• The splices go on TOP (the feet and the nuts are
+underneath). M02 has the saddle slots and the balance
+holes - do not swap it.
+CHECK BEFORE YOU GO ON
+• Base is flat (no rocking) and straight: 690 x 240
+mm.
+• The engraved FLOW arrows sit near the +Y
+(electronics) long edge.
+
+=====PAGE 10
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 10
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A3 Rubber feet underneath
+YOU NEED
+12x
+rubber foot
+Ø15 x 6 mm
+pencil
+ruler
+DO THIS
+1  Turn the base over onto a cloth (protect the splices).
+2  Mark the 12 foot centres. The engraved + marks are on the top face - copy them
+through, or measure: two rows, 10 mm in from the front (-Y) edge and 30 mm in
+from the back (+Y) edge; along the base at 58, 305, 340, 375, 499 and 600 mm
+from the M01 end.
+3  Peel and press a foot on each mark.
+!
+WATCH OUT
+• Stay clear of the splice nuts underneath (at 208 / 233 mm
+and 528 / 553 mm from the M01 end).
+CHECK BEFORE YOU GO ON
+• The base stands on all 12 feet without rocking.
+
+=====PAGE 11
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 11
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A4 Saddles S1, S4, S5
+YOU NEED
+1x M19 = S1
+1x M21 = S4
+1x M22 = S5
+wood glue
+set square
+tape
+DO THIS
+1  Each saddle has two 12 x 3 mm tabs that only fit its own pair of 12.2 x 3.2 mm slots
+(tab spacing 120 / 76 / 90 mm).
+2  S1 = M19 (widest cradle, settling chamber) near the inlet end; S4 = M21 (diffuser);
+S5 = M22 (fan) at the fan end.
+3  Glue in the slots, stand each saddle exactly 90° to the base with a set square, tape
+it while the glue sets.
+!
+WATCH OUT
+• Leave M20 (S2 / S3) out: their slots stay empty until step
+C7 (they are also the ends of the balance box).
+CHECK BEFORE YOU GO ON
+• Sight along the base: the three cradles line up.
+
+=====PAGE 12
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 12
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A5 Settling chamber box
+Built on one M05 flange: the OUTLET end (joint J1).
+YOU NEED
+2x M08 side
+2x
+M07 top /
+bottom
+1x M05 flange
+wood glue
+set square
+DO THIS
+1  Lay one M05 flat: this is the outlet end (it becomes joint J1). Build the box standing
+on it (the picture shows it on its side).
+2  Glue the two M08 walls (70 x 140 mm) upright, inside faces flush with the 140 mm
+opening. FLOW arrows point DOWN to this flange, so the Ø2 mm tap hole is 16
+mm from it.
+3  Glue M07 top and bottom (70 x 146 mm) across the wall edges: they cover the 3
+mm edges of the M08 walls.
+4  Check square; inside must be 140 x 140 mm.
+!
+WATCH OUT
+• Do NOT sand or file the Ø2 mm tap holes; clear any glue
+out of them with a pin before it sets.
+• Letters may face inside or be upside down - only the
+arrow direction matters.
+CHECK BEFORE YOU GO ON
+• Inside 140 x 140 mm, walls square to the flange.
+• Both tap holes are near the flange you built on.
+
+=====PAGE 13
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 13
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A6 Inlet flange + 4 straw corner stops
+See-through view: the stops sit inside the 4 corners.
+YOU NEED
+1x M05 inlet
+4x M09 stop
+wood glue
+38 mm spacer
+DO THIS
+1  Glue the second M05 on the open end: this is the INLET (X = 0). Opening flush with
+the inside walls.
+2  Cut a 38 mm spacer (a strip of offcut or a straw cell).
+3  Glue the 4 corner stops M09 (12 x 12 mm triangles) into the 4 inside corners, their
+front face 38 mm from the inlet face (the front of the inlet M05). They stop the straw
+bundle.
+!
+WATCH OUT
+• Stops exactly in the corners - they must not stick into the
+air path more than their 12 mm legs.
+CHECK BEFORE YOU GO ON
+• A 38 mm piece held against the inlet face ends
+exactly at each stop.
+
+=====PAGE 14
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 14
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A7 Contraction 140 -> 70 mm
+YOU NEED
+2x
+M10 top /
+bottom
+2x M11 side
+1x M05 (last)
+1x M12 flange
+wood glue
+sandpaper 120
+DO THIS
+1  Sand ONLY the narrow (70 mm) end of each of the 4 panels to the 12° wall angle
+so they sit flat on the M12 flange.
+2  Stand the M05 flange flat (wide end). Glue the two M11 sides (140 -> 70 mm), then
+M10 top / bottom (146 -> 76 mm): top / bottom cover the side edges. FLOW arrows
+on M10 point to the narrow end.
+3  Glue the M12 flange (106 x 106 mm) on the narrow end, opening flush with the 70 x
+70 mm duct.
+4  Fill the small wedge gaps at the wide end with glue; wipe the inside smooth.
+!
+WATCH OUT
+• No steps inside: the air sees every lip. Sand / fill until a
+finger runs smoothly from flange to flange.
+CHECK BEFORE YOU GO ON
+• Narrow end 70 x 70 mm inside; 164.7 mm long
+along the flow (168.3 mm along a panel).
+
+=====PAGE 15
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 15
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A8 Test section - clear acrylic
+acrylic: CA glue, little!
+YOU NEED
+1x M13 floor
+2x M14 wall
+2x M12 flange
+1x
+M15 lid
+(put aside)
+CA glue
+acrylic cement (opt.)
+masking tape
+DO THIS
+1  Keep the film on; peel back only ~5 mm where you glue.
+2  Floor M13 (140 x 76 mm, Ø8 mm hole in the middle) flat. Stand both walls M14
+(140 x 70 mm) ON the floor, flush with its long edges. Thin CA bead on the
+OUTSIDE of each joint; hold square for a minute.
+3  Glue the two MDF M12 flanges to the ends (CA), the 70 x 70 mm opening flush
+with the inside faces.
+4  M15 lid: do NOT glue. Put it aside - it is screwed on in C1.
+!
+WATCH OUT
+• CA fumes leave a white bloom on acrylic: tiny amounts,
+good air flow, never inside the duct.
+• The Ø8 mm floor hole is the sting hole: keep it clean, 70
+mm from each end.
+CHECK BEFORE YOU GO ON
+• Inside 70 x 70 mm, 140 mm long.
+• All four sides clear; peel the film only at the very
+end.
+
+=====PAGE 16
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 16
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A9 Diffuser 70 -> 99 mm
+YOU NEED
+2x
+M16 top /
+bottom
+2x M17 side
+1x M12 flange
+1x
+M18 exit
+flange
+wood glue
+sandpaper 120
+DO THIS
+1  Sand only the narrow (70 mm) ends of the 4 panels.
+2  Glue M17 sides and M16 top / bottom between the M12 flange (narrow end) and
+the M18 flange (147 x 147 mm, with 4 round Ø9 mm reliefs in the opening corners).
+Top / bottom cover the side edges.
+3  Smooth inside, same as the contraction.
+!
+WATCH OUT
+• The 4 Ø9 mm reliefs in M18 take the fan-screw heads -
+keep them free of glue.
+CHECK BEFORE YOU GO ON
+• Exit 99 x 99 mm inside; 165.7 mm long along the
+flow.
+
+=====PAGE 17
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 17
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A10 Fan onto the fan plate
+Arctic P12 Pro 120 mm fan (bought).
+YOU NEED
+1x M25 plate
+1x fan
+4x M4 x 35
+4x
+rubber
+washer
+4x M4 nyloc
+screwdriver
+7 mm spanner
+DO THIS
+1  Find the 2 arrows on the fan frame. The AIR arrow must point AWAY from the
+tunnel (out of the back).
+2  Push the 4x M4 x 35 mm button-head screws through M25 from its UPSTREAM
+face (the face that will touch M18), then through the fan's corner holes.
+3  Rubber washer + M4 nyloc nut on the fan side; tighten until the rubber just
+squeezes.
+!
+WATCH OUT
+• Screw heads on the duct side - they sit in M18's Ø9 mm
+reliefs.
+• No finger guard (R3.2): keep fingers out of the exhaust
+once it is powered.
+CHECK BEFORE YOU GO ON
+• Fan air arrow points away from the duct; plate and
+fan square.
+
+=====PAGE 18
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 18
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A11 Balance-box panels: dry-fit only
+NO GLUE YET
+YOU NEED
+2x M20 = S2 / S3
+2x M28 side
+2x M30 end
+1x M29 cover
+DO THIS
+1  Push M20 saddles S2 and S3 into their slots (no glue) and hold the M28 sides and
+M30 end plates in place to see how the box closes.
+2  Then take them out and keep them in the SADDLES + BOX bag.
+3  M20, M28 and M30 are glued in step C7, after the load cell, P03, P08 and P13 are
+in and the overload stops are set - there is no room to work once the box is closed.
+M29 is never glued: it is taped on in C8.
+!
+WATCH OUT
+• M28 +Y: its Ø6 mm cable hole is used. M28 -Y: tape over
+its hole later.
+CHECK BEFORE YOU GO ON
+• Each tab slides into its slot (3.2 mm wide).
+
+=====PAGE 19
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 19
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A12 Straw honeycomb
+106 straws -> 529 cells of 38 mm.
+YOU NEED
+106x
+paper straw
+6 x 200 mm
+sharp blade
+38 mm jig
+masking tape
+DO THIS
+1  Measure one straw wall with calipers: up to 0.5 mm is fine (design 0.3 mm); over
+0.5 mm use 8 mm straws.
+2  Make a jig: a stop 38 mm from a cutting line (block of wood or offcut). Cut each
+straw into 5 cells of 38 mm with a sharp blade, rolling the straw (do not crush it).
+3  Stand the cells upright in a 23 x 23 square inside a 138 mm square (a box corner
+helps). Wrap ONE layer of masking tape round the bundle - no glue between
+straws.
+4  Push the bundle into the settling chamber from the inlet end until it sits on the 4
+corner stops. Its front face is then flush with the inlet face.
+!
+WATCH OUT
+• Crushed or oval cells disturb the flow - throw them away
+(you have spares: 200 straws).
+CHECK BEFORE YOU GO ON
+• Snug fit, no gaps at the walls; light shows through
+every cell.
+
+=====PAGE 20
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 20
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A13 Screens + bolt the duct together
+Bolted DRY: no glue, no gasket. Exploded along the flow.
+YOU NEED
+1x
+M06 inlet
+frame
+2x
+fibreglass net
+150 x 150 mm
+32x M3 x 12
+64x M3 washer
+32x M3 nut
+screwdriver
+5.5 mm spanner
+scissors
+Blu-Tack
+DO THIS
+1  Inlet: M06 + net + inlet M05: 8 bolts. Pull the net taut as you tighten (corners first).
+2  J1 (settling -> contraction): M05 + net + M05: 8 bolts. The +Y MIDDLE bolt: head
+on the UPSTREAM side (it clears the pod P10 later).
+3  J2 and J3 (each side of the test section): M12 + M12, 4 bolts each. The 2 UPPER
+bolts: head toward the test section (the lid's corner notches go round them).
+4  J4: M18 + M25 (with the fan), 8 bolts. Press a little Blu-Tack into M18's Ø9 mm
+reliefs around the fan-screw heads.
+5  Each bolt: washer under the head, washer + nut on the other side. Each 150 x 150
+mm net lies inside the bolt holes - nothing to trim.
+!
+WATCH OUT
+• Finger-tight + a quarter turn - MDF crushes.
+• Flanges must sit flat on each other: no step inside the
+duct.
+CHECK BEFORE YOU GO ON
+• Run a finger through the duct: no lips at any joint.
+• Both screens taut, no wrinkles.
+
+=====PAGE 21
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 21
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+A14 Duct onto the saddles + tape the seams
+YOU NEED
+masking / electrical tape
+DO THIS
+1  Lower the bolted duct into saddles S1 (settling chamber), S4 (diffuser) and S5 (fan
+plate + fan), FLOW toward the fan.
+2  Wrap tape round the OUTSIDE of every joint seam: inlet, J1, J2, J3, J4 (no gasket
+tape in R3.2 - the tape seals them).
+3  The test section hangs between S1 and S4 for now; S2 / S3 come in C7.
+!
+WATCH OUT
+• Do NOT hot-glue the duct to the saddles yet - it comes off
+again for Part C.
+CHECK BEFORE YOU GO ON
+• The duct sits straight in the cradles; every seam is
+taped all round.
+
+=====PAGE 22
+PART A - LASER-CUT STRUCTURE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 22
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+PART A DONE - the laser-cut structure is complete
+• Built so far: base on 12 feet, saddles S1 / S4 / S5, the whole duct (inlet, straws, 2 screens, settling chamber, contraction, clear test section, diffuser, fan plate + fan) bolted with 32x M3 x 12 and taped.
+• Waiting for prints: the 7 balance-box pieces (M20 x2, M28 x2, M30 x2, M29) and the lid M15 (needs the P07 blocks).
+• You can already test the fan: wire only the 12 V side (Part D: jack J1 -> fuse F1 -> diode D1 -> switch SW1 -> INA219 VIN+ / VIN- -> fan header J2). Without the ESP32 the fan runs at full speed: check
+only that it spins and blows out of the back. The tissue leak test comes after C8 (lid on, box closed).
+
+=====PAGE 23
+PART B - 3D-PRINTED PARTS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 23
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+B1 Print the parts - 2 PLA plates on the Kobra 2 Neo
+You do not have the prints yet: print them whenever you get printer time. Part A did not need any of them.
+Part
+What
+Qty
+Plate
+Notes
+P03
+load-cell pedestal (fixed end) - UNIVERSAL slots
+1
+2
+flange down; 67 mm tall
+P04
+model A - cube 12 mm
+1
+2
+socket Ø2.2 mm down
+P05
+model B - sphere Ø13.54 mm
+1
+2
+tree supports; clear the socket with a 2.2 mm drill
+P06
+probe-port collar
+2
+1
+Ø6.4 mm bore
+P07
+lid screw block (+ M3 insert)
+4
+1
+insert hole up
+P08
+sting clamp (cell free end) - UNIVERSAL
+1
+2
+best at 100 % infill (3MF per-object)
+P09
+MPU6050 plate (plain)
+1
+2
+flat
+P10
+BMP280 pod (sealed)
+1
+1
+4 walls fill it solid - must be airtight
+P11
+control-panel bracket
+2
+1
+L on its side
+P12
+lid port plug Ø11.8 mm
+1
+1
+cap down
+P13
+overload-stop frame (+ 2 inserts)
+1
+1
+plate down
+P14
+calibration pulley bracket
+1
+1
+5 mm brim, min layer time 8 s
+P15
+calibration pulley Ø24 mm
+1
+2
+spins on the Ø2 mm rod
+• Files: 05_3D_Printing/Print_Plates_Kobra_Neo_2/ - PLATE_1_PLA_12_parts (.stl / .3mf) and
+PLATE_2_PLA_6_parts. 1:1 in mm: do not scale or rotate.
+• Plate 1 (P06 x2, P07 x4, P10, P11 x2, P12, P13, P14): PLA, 0.2 mm layers, 4 walls, top / bottom 6 /
+5, 60 % infill, supports OFF, 5 mm brim, 205 °C nozzle / 60 °C bed, fan 100 % from layer 3.
+• Plate 2 (P03, P08, P09, P04, P05, P15): PLA, 0.16 mm layers, 4 walls, top / bottom 7 / 6, 60 % infill,
+tree supports from the build plate only (for the sphere), 5 mm brim, 205 / 60 °C, fan 100 % from
+layer 3.
+• Per-part infill: open the .3mf instead and set P08 / P15 to 100 %, P04 / P05 to 20 %.
+• After printing: remove brims, check the fits - P14 lips may be tight (sand), P12 stem ~0.3 mm loose
+(a turn of tape), P03 / P08 cell U is 13.5 mm wide (shim the cell with tape).
+• PLA: softens at ~55 °C - no hot car, no direct sun. Glue with CA or epoxy.
+
+=====PAGE 24
+PART B - 3D-PRINTED PARTS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 24
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+B2 Where every printed part goes
+Orange = printed. Everything else faded.
+
+=====PAGE 25
+PART B - 3D-PRINTED PARTS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 25
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+B3 Heat-set inserts (before fitting the prints)
+YOU NEED
+6x
+M3 x 6
+insert
+4x P07 block
+1x P13 frame
+soldering iron 190-200 °C
+flat plate
+DO THIS
+1  Iron at 190-200 °C (PLA melts sooner than PETG). Put the insert on the hole, small
+end down.
+2  P07 (4x): press straight DOWN into the top hole until flush; while warm, press flat
+with a cool metal plate.
+3  P13 (1 frame, 2 inserts): press each in from the OUTSIDE of its post, along the
+post's hole (these take the stop screws, C6).
+4  Let them cool 1 min before loading.
+!
+WATCH OUT
+• Slow and square - a tilted insert makes the lid screw or
+stop screw bind. P13 has only 2.9 mm of wall above
+each insert hole: press gently.
+• Do not push the iron tip into the plastic.
+CHECK BEFORE YOU GO ON
+• An M3 screw runs in smoothly by hand.
+
+=====PAGE 26
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 26
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C1 Lid blocks + lid
+YOU NEED
+4x P07 block
+1x M15 lid
+4x M3 x 8
+CA glue
+inserts already in (B3)
+DO THIS
+1  Put the lid M15 on the test section and screw the 4 blocks P07 to it loosely (M3 x 8
+into the inserts) - the lid holds them in the right place.
+2  Glue each block to the OUTSIDE of the side walls M14 (CA), flush with the wall top,
+touching the wall.
+3  When set, unscrew and lift the lid: it must come straight up between the flanges.
+!
+WATCH OUT
+• Glue the blocks only to the walls - not to the lid.
+• J2 / J3 upper bolt heads must face the lid: the lid's corner
+notches fit round them.
+CHECK BEFORE YOU GO ON
+• Lid on / off without forcing; 4 screws bite.
+• Before every run: tape the 2 long lid seams and the
+0.5 mm end gaps.
+
+=====PAGE 27
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 27
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C2 Pressure pod P10 + BMP280 #1
+Seen from the +Y (electronics) side. Half of the airspeed sensor.
+YOU NEED
+1x P10 pod
+1x
+BMP280 #1
+(U5, 0x76)
+hot glue
+foam tape
+soldering iron
+4 thin wires (1.66 mm OD max)
+DO THIS
+1  Prepare BOTH BMP280s now. U5: links CSB -> VCC and SDO -> GND (0x76; the two links cross - raise
+or insulate one) and LIFT its SDA / SCL pull-ups (the MPU6050 of C9 takes the bus to ~1.95 kΩ, and U5
+cannot be reached once sealed). U10: CSB -> VCC, SDO -> VCC (0x77), LIFT its SDA / SCL pull-ups.
+2  Bench test T6 step 1 (both side by side, Part E2) - before anything is glued.
+3  Thread 4 thin wires in through the pod's Ø4 mm top hole FIRST, then solder them to U5 (Dupont
+housings do not pass). Foam tape on the bare BACK of the board: chip facing the tap, its vent hole free.
+4  Fit the J1 +Y middle bolt (head upstream) BEFORE the pod - there is no room afterwards. Glue the pod
+on the +Y wall M08 over the Ø2 mm tap: upstream end 32 mm, downstream end 66 mm from the inlet
+face, centred on the tap height. A continuous bead all round = AIRTIGHT.
+5  Seal the wire hole with hot glue. On the -Y wall, tape over the other tap from outside.
+!
+WATCH OUT
+• Not centred on the tap on purpose: the pod stays 7 mm
+clear of the J1 flange and 3.5 mm clear of the head of its
++Y middle bolt.
+• Any leak here = wrong airspeed.
+CHECK BEFORE YOU GO ON
+• Tap (X 57 mm) is inside the pod cavity (X 35-63
+mm).
+• Blow gently near the rim: no whistle, no leak.
+
+=====PAGE 28
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 28
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C3 Probe collars, port plug, NTC probe
+YOU NEED
+2x P06 collar
+1x P12 plug
+1x
+NTC 10 kΩ
+probe
+CA glue
+Blu-Tack
+tape
+DO THIS
+1  Glue a P06 collar (20 x 20 x 5 mm, Ø6.4 mm bore) over each Ø6 mm lid port;
+centre it with a Ø6 mm drill shank through collar + lid while the glue sets.
+2  Ambient NTC: push it through the upstream collar until the bead is 22 mm below
+the lid; seal with Blu-Tack.
+3  Heated-probe port is HOLD: tape it shut.
+4  Push P12 into the Ø12 mm port above the model: flush with the lid inside. Lid under
+3.0 mm thick: sand the stem to match. Stem loose: one turn of tape.
+!
+WATCH OUT
+• Probe and plug must not stick into the air beyond their
+positions.
+CHECK BEFORE YOU GO ON
+• Lid still lifts off with the probe in (or unplug it first).
+
+=====PAGE 29
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 29
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C4 Balance: pedestal P03 + stop frame P13
+Lift the duct off the saddles for C4-C7.
+YOU NEED
+1x P03 pedestal
+1x P13 frame
+6x M3 x 12
+6x washer
+6x M3 nut
+screwdriver
+5.5 mm spanner
+DO THIS
+1  Lift the duct out of the saddles and set it aside.
+2  Bolt P03 to M02 through its 4 holes (M3 x 12 from the top, washer + nut
+underneath). Its U-cradle opens up, toward the middle of the base.
+3  Bolt P13 (with its 2 inserts already pressed in, B3) to M02 through its 2 holes,
+between the S2 / S3 slots.
+4  The holes are already cut in M02: nothing to measure.
+!
+WATCH OUT
+• P03 / P13 must sit flat - remove any brim or elephant's
+foot from the prints first.
+CHECK BEFORE YOU GO ON
+• P03 and P13 do not wobble.
+
+=====PAGE 30
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 30
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C5 Load cell + sting clamp P08
+P03 / P08 are UNIVERSAL: Ø5.5 mm slots take any cell hole 4.5-20.5 mm from its end.
+YOU NEED
+1x 1 kg load cell
+1x P08 clamp
+4x
+M4 x 12
++ Ø9 washer
+tape shims
+CA (only if loose)
+DO THIS
+1  Lay the cell ON ITS SIDE along Y (tapped holes pointing along the flow, label arrow
+toward +X = the fan). Cable end = fixed end.
+2  Fixed end into the P03 cradle, cell end flush with the outer end of the cradle; 2
+screws + washers through either cheek slot.
+3  P08 over the free end (bridge on top, flush with the clamp end); 2 screws + washers
+through its -X cheek slot.
+4  Loose in the 13.5 mm U? Shim with tape. Tight? Sand. A drop of CA only if needed.
+!
+WATCH OUT
+• Only the end blocks are gripped: the middle (strain
+gauges / potting) must touch nothing.
+• Big washers or an M5 head can foul the P13 post: use
+M4 + a standard washer.
+CHECK BEFORE YOU GO ON
+• Pressing P08 gently along X moves it a hair and it
+springs back; nothing rubs.
+
+=====PAGE 31
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 31
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C6 Set the overload stops to 0.1 mm
+YOU NEED
+2x
+M3 x 12
+socket
+1x
+80 gsm paper
+strip
+2.5 mm hex key
+nail varnish
+DO THIS
+1  Screw an M3 x 12 socket screw into each P13 post insert from the outside (head
+out).
+2  Slip a strip of 80 gsm paper (= 0.1 mm) between the screw tip and the P08 cheek.
+Turn in until the paper just drags, back off until it slides.
+3  Do both sides; lock each screw with a drop of nail varnish / threadlocker.
+!
+WATCH OUT
+• Too tight = the cell is clamped and reads nothing. Too
+loose = no overload protection.
+CHECK BEFORE YOU GO ON
+• Paper slides freely on BOTH sides with nothing
+touching. Re-check before every run (hex key
+through the Ø6 mm hole in S2 / S3).
+
+=====PAGE 32
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 32
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C7 Close the balance box
+Now the A11 pieces are glued.
+YOU NEED
+2x M20 S2 / S3
+2x M28 side
+2x M30 end
+1x HX711
+1x
+BMP280 #2
+(U10, 0x77)
+wood glue
+foam tape
+Blu-Tack
+tape
+DO THIS
+1  BMP280 #2 (U10) was prepared in C2 (0x77, SDA / SCL pull-ups lifted) - check it.
+The +Y M28 goes with its Ø6 mm cable hole at the DOWNSTREAM (S3) end, 12
+mm from S3.
+2  Foam-tape the HX711 and U10 to the INSIDE of the +Y M28 (U10 above the Ø6
+mm cable hole). Load-cell wires to the HX711: red E+, black E-, green A+, white
+A-.
+3  Glue M20 S2 and S3 in their slots, then +Y M28, the two M30 end plates and the -Y
+M28 (moved out to Y -85 mm).
+4  Pass the 8 leads (4 HX711 + 4 U10) out through the Ø6 mm hole; seal it with
+Blu-Tack. The M29 cover goes on in C8, after the duct and the sting.
+!
+WATCH OUT
+• The box is half of the airspeed sensor and keeps
+draughts off the cell: it must be sealed.
+• Keep the Ø6 mm hex-key holes in S2 / S3 taped shut
+when running.
+CHECK BEFORE YOU GO ON
+• Before the box is closed: stops still free on both
+sides (paper test).
+
+=====PAGE 33
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 33
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C8 Duct back on + sting + model
+YOU NEED
+1x
+Ø2 mm rod
+48 mm
+1x P04 cube
+1x
+P05 sphere
+(stored)
+1x M29 cover
+hot glue
+CA glue
+file
+tape
+DO THIS
+1  Lay the duct back on ALL 5 saddles now (S1-S5); tack each cradle with a few dots
+of hot glue. Re-tape any seam you disturbed.
+2  Cut the Ø2 mm rod to 48 mm (sting), deburr both ends. Push it down through the
+Ø8 mm floor hole into the P08 socket: CA on its bottom 5 mm only.
+3  Push the cube P04 (12 mm, socket Ø2.2 x 5 mm) on the sting top. The sphere P05
+is the second model - store it on the base.
+4  Paper test at both stops, then lay the M29 cover on (it rests on M30 / M28 and butts
+against the floor edge) and tape every seam of the box: floor to S2 / S3, +Y M28,
+M29. Never glue it.
+!
+WATCH OUT
+• The sting must NOT touch the floor hole: 3 mm clear all
+round. If it does, the balance reads nothing.
+CHECK BEFORE YOU GO ON
+• Model centred in the test section (cube centre at
+the 120 mm axis).
+
+=====PAGE 34
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 34
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C9 MPU6050 vibration sensor plate
+YOU NEED
+1x P09 plate
+1x
+GY-521
+MPU6050
+CA / hot glue
+DO THIS
+1  Glue P09 (26 x 22 x 4 mm) to the downstream face of saddle S5 (fan side), centred
+on the tunnel axis, its lower edge 22 mm above the base top.
+2  Hot-glue the GY-521 flat onto it, pins free (they take 4 jumper wires).
+!
+WATCH OUT
+• Keep the module off the fan frame - it measures the
+vibration through the saddle.
+CHECK BEFORE YOU GO ON
+• Board firmly stuck; pins clear.
+
+=====PAGE 35
+PART C - PRINTED PARTS IN + FORCE BALANCE
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 35
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+C10 Control panel (HOLD) + brackets
+HOLD - cut later
+YOU NEED
+2x P11 bracket
+1x
+M23 panel
+180 x 90 mm
+calipers
+CA glue
+DO THIS
+1  When the LCD (JHD162A + I2C backpack), the 10 kΩ knob and the KCD1-101
+switch are in hand: measure them and check the HOLD file
+M23_Control_panel_HOLD.dxf (folder 12_Checks_and_HOLDs /
+HOLD_files_do_not_make_yet / laser); then cut M23 from the spare MDF.
+2  Glue the 2 L-brackets P11 to the base and the panel (CA), panel standing on the
++Y edge, engraved face toward the operator.
+!
+WATCH OUT
+• Until M23 exists, the LCD / knob / switch can sit loose on
+the base - the tunnel works the same.
+CHECK BEFORE YOU GO ON
+• Panel upright and firm.
+
+=====PAGE 36
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 36
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D1 Where the electronics sit
+Pin-by-pin wiring follows on pages D3-D23 (88 wires numbered W01-W95 with gaps, from 06_Electronics/ENR206_Wiring_Guide.pdf).
+YOU NEED
+pages D3-D23
+multimeter
+soldering iron
+M3 x 12 + 3 nuts (x4) standoffs
+DO THIS
+1  12 V side first on the perfboard: jack J1 -> fuse F1 (1 A) -> diode D1 (1N5822) ->
+switch SW1 -> INA219 VIN+ / VIN- (W05, W07: the shunt carries the fan current)
+-> fan header J2; C1 100 µF. Perfboard on 4 standoffs (M3 x 12 + 3 nuts each, 8
+mm); the base has no holes for them - CA / hot-glue each one to M03.
+2  Check the adapter is centre-positive with the meter BEFORE plugging in. Set the
+LM2596 to 5.00 V before connecting anything to it.
+3  Then the breadboard: flat wires, ESP32, level converter U3, Q1 / R1-R3, then one
+module at a time.
+4  Sensor leads: HX711 + U10 (8 wires) out of the balance box through the Ø6 mm
+hole; U5 (4 wires) from the pod; MPU6050 from S5; fan lead to J2.
+!
+WATCH OUT
+• The ESP32 is powered ONLY by the laptop USB - never
+5 V or 12 V on its VIN pin.
+• I2C pull-ups: U10's SDA / SCL pull-ups are lifted (C7).
+With everything wired and NOTHING powered, meter
+3V3 rail -> SDA and -> SCL: 2.2-4.0 kΩ = OK. Under 2.2
+kΩ: U5's pull-ups were not lifted in C2 (the pod must
+come off). Over 4.0 kΩ: a wire is missing.
+CHECK BEFORE YOU GO ON
+• i2cscan finds 0x27 or 0x3F (LCD), 0x40 (INA219),
+0x68 (MPU6050), 0x76 + 0x77 (both BMP280s).
+• Seal the M28 cable hole with Blu-Tack after the 8
+leads pass.
+
+=====PAGE 37
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 37
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D2 Power and switch-on rules
+Red = 12 V, amber = 5 V, green = USB / 3.3 V. All grounds joined.
+1  SW1 OFF -> plug in the laptop USB (ESP32 boots) -> knob to
+zero -> SW1 ON. Every time.
+2  If the ESP32 resets while SW1 is on, the fan runs at FULL
+speed until SW1 is switched off.
+3  Fuse F1 is 1 A (2 spares). The fan draws 0.30 A at full speed
+(INA219 reads it as fan_mA).
+4  Optional SG90 servo has its own LM2596 #2 (U9) on the M04
+splice plate.
+5  Tidy the wires along the base edges; keep the HX711 leads
+away from the 12 V wires (noise).
+6  Full wiring order, every wire with its breadboard hole and
+colour: the next pages D3-D22 (copied from
+06_Electronics/ENR206_Wiring_Guide.pdf); bring-up
+checklist on D23.
+• Air test with the 12 V side only: no ESP32 needed - the fan runs at full speed. Use it to check the fan spins and to
+tissue-test every seam (Part E2).
+• Modules (bought / owned): ESP32 DevKit V1 (U1), level converter BSS138 (U3), HX711 (U4), BMP280 x2 (U5 pod,
+U10 box), MPU6050 GY-521 (U6), INA219 (U7), LM2596 (U2, U9 optional), LCD 16x2 + PCF8574 backpack
+(DS1), 10 kΩ knob (RV1), KCD1-101 switch (SW1), 2N2222A (Q1), NTC 10 kΩ (RT1).
+
+=====PAGE 38
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 38
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D3
+Wiring: The whole circuit in one picture
+Read this first: power path on top (12 V perfboard), every signal into the ESP32 below. Net names are used everywhere.
+06_Electronics/ENR206_Wiring_Guide.pdf page 2 (vector - zoom in)
+System block diagram
+Power path on top (12 V side, perfboard). Signals below, all into the ESP32. Labels are the net names used everywhere in this guide.
+12 V adapter
+regulated, 2 A
+J1 DC jack
+centre +
+F1 fuse 1 A
+PCB holder
+D1 1N5822
+reverse block
+SW1 KCD1-101
+hardware OFF
+U7 INA219
+shunt 0.1 ohm, 0x40
+FAN1 on J2
+Arctic P12 Pro, 12 V 0.33 A
+12V_RAW
+12V_FUSED
+12V_PROT
+12V_SW
+12V_FAN
+C1 100 uF
+at J2, 12V_SW to GND
+U2 LM2596
+5V_AUX, set 5.00 V
+12V_SW to heated probe (HOLD) and LM2596 U9, SG90 supply (OPTIONAL)
+5V_AUX
+5V_AUX: LCD, HX711, U3 HV
+U1 ESP32 DevKit V1
+classic WROOM-32, 30-pin
+Laptop USB
+USB_5V
+GPIO21 SDA
+GPIO22 SCL
+3V3 out
+GPIO34 knob
+GPIO35 NTC
+GPIO32 heated
+GPIO25 PWM
+GPIO27 TACH
+GPIO21/22 I2C
+GPIO33 HX DT
+GPIO26 HX SCK
+GPIO18 servo
+U5 + U10 BMP280 pair
+0x76 / 0x77: p, T, airspeed dp
+U7 INA219 (logic)
+0x40, fan power
+U6 MPU6050
+0x68, fan vibration
+OPTIONAL
+I2C_SDA_3V3
+I2C_SCL_3V3
+3V3 to sensors
+RV1 knob + C3
+10k pot, 100 nF
+POT_ADC
+R6 + RT1 + C4
+ambient NTC divider
+NTC_AMB
+R7 RT2 R8 R9 C5
+heated probe divider
+HOLD
+NTC_HEAT
+R1 + Q1 + R2
+open-collector driver
+ESP_PWM
+FAN_PWM
+R3 10k to 3V3
+tach pull-up
+FAN_TACH
+FAN_TACH
+U3 level converter
+ch1-2 I2C, ch3-4 HX711
+HX_DT_3V3
+HX_SCK_3V3
+DS1 LCD JHD162A
+MH backpack 0x27 / 0x3F, 5 V
+LCD_SDA/SCL_5V
+U4 HX711
+5 V, inside the balance box
+HX_*_5V
+LC1 load cell 1 kg
+red E+ black E- green A+ white A-
+U9 LM2596
+SG90 supply, 5.0 V
+OPTIONAL
+SERVO_3V3 (GPIO18, 3.3 V direct)
+J4 SG90 servo
+signal 3.3 V: bench-check
+OPTIONAL
+5V_SERVO
+Never join 5V_AUX to the ESP32 VIN pin. Common GND everywhere (not drawn).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+System
+Page 2 of 27
+
+=====PAGE 39
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 39
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D4
+Wiring: 12 V perfboard layout - solder this first
+Count the perfboard holes first (24 x 18). Fuse holder F1, diode D1, C1, fan header J2; standoffs M3 x 12 + 3 nuts.
+06_Electronics/ENR206_Wiring_Guide.pdf page 18 (vector - zoom in)
+12 V side: perfboard and power modules
+Perfboard 5 x 7 cm: COUNT THE HOLES FIRST - this plan needs 24 columns x 18 rows (A-R, 1-24). Thick lines = solder-bridge tracks (one net each). F1 (PCB fuse holder) and D1 sit ON this board.
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+12V_SW track
+GND track
+12V_FUSED
+12V_PROT
+HEAT_NODE (HOLD)
+NTC_HEAT (HOLD)
+12V_FAN
+TACH
+PWM
+R7 4.7k
+R8 47k
+F1 1 A 5x20 fuse in PCB holder with lid
+pins B3 (IN) / B12 (OUT), 9 holes apart
+D1 1N5822: A F12, band F6
++
+C1 + H16 / - H17
+1
+2
+3
+4
+B
+R
+O
+J2 fan header: fan plug pushes on here
+(W10-W13; pin 1 = GND = E19)
+J4 servo plug (OPTIONAL)
+brown M22, red M23, orange M24
+J1 DC jack adapter
+RIVER FOX 12 V / 2 A
+-
++
+W01 12V_RAW to the fuse holder
+SW1 rocker (panel)
+KCD1-101, SPST
+COM
+NO
+W03 12V_PROT
+W04 12V_SW
+W08 GND
+U7 INA219 (CJMCU-219)
+measures fan power only, 0x40
+VIN+
+VIN-
+W05
+W07
+Logic header VCC / GND / SCL / SDA goes to the
+breadboard (W38-W41, see the I2C page)
+U2 LM2596 buck (5V_AUX)
+set OUT to 5.00 V before connecting loads
+IN+
+IN-
+OUT+
+OUT-
+W06
+W09
+W15  5V_AUX
+to breadboard bottom 5V rail @46 (M-F; header pin on the pad)
+W16  GND
+to breadboard bottom GND rail @46
+IN+/IN- also take the U9 input wires (W87/W88) if the servo is fitted
+U9 LM2596 (SG90 supply)
+OPTIONAL - set OUT to 5.0 V first
+IN+
+IN-
+OUT+
+OUT-
+W87/W88 from U2 IN
+W84/W85 to O24/P24
+W76 RT2 lead 1 (HOLD)
+W77 RT2 lead 2 (HOLD)
+W26  FAN_PWM
+to breadboard a48 (Q1 collector)
+W27  FAN_TACH
+to breadboard c50 (R3 / GPIO27)
+W86  SERVO_3V3
+from breadboard d27 (GPIO18, 3.3 V direct) - OPTIONAL
+W84  5V_SERVO
+servo pair: from LM2596 U9 OUT+ - OPTIONAL
+W85  GND
+servo pair: from LM2596 U9 OUT- - OPTIONAL
+W75  NTC_HEAT
+to breadboard d59 (R9 / C5 / GPIO32) - HOLD
+W28  GND ref
+to breadboard bottom GND rail @44
+- Count the holes first: the common 5 x 7 cm board has 24 x 18. If yours has 26 columns,
+leave columns 25-26 empty and start at column 1 on the DC-jack side; if it has fewer than
+24 x 18, stop and re-plan.
+- F1 holder: 2 pins about 22.6 mm apart = 9 holes (B3 to B12) - measure yours first. If its
+pins or the 1N5822 leads (~1.3 mm thick) do not pass the holes, open those holes with a
+1.3-1.5 mm drill. Fuse in, lid closed; the 2 spare fuses stay in the kit.
+- Orientation (matches the CAD): column 1 toward the DC jack (+X), row A toward the
+control panel (+Y). CAD R24 perfboard X 568-638: fuse holder X 602.2-629.2, Y
+115.3-124.8, Z 12.6 (body 27 x 9.5 x 14); D1 X 607.1-616.6, Y 107.2-112.5, Z 12.6 (body
+9.5 x 5.3 x 5.3). The old inline holder at X 645 is gone. INA219 X 462-488, LM2596 U2 X
+520-563.
+- Order: tracks first (12V_RAW B1-B3, 12V_FUSED B12-F12, 12V_PROT F4-F6, 12V_SW row H 1-16 + B15-G15 + column 1 I-Q, GND row R + columns 17 and 19; servo tracks only if fitted), then F1 holder, D1, C1 and J2, then the leads. R7/R8 are HOLD - leave H8/L8 and L12/P12 empty.
+- Meter checks before power, INA219 leads (W05, W07) NOT yet fitted: 12V_SW to GND must NOT beep (C1 may chirp); J2 pin 1 (E19) to GND beeps; 12V_FAN (A20-E20) to 12V_SW must NOT beep (once the INA219 is wired it reads ~0.1 ohm - expected); D1 on diode test F12 to F6 about
+0.2-0.4 V, reversed open.
+- Stock: every 12 V and servo-supply lead is silicone 22 AWG, red = +, black = GND, soldered; G24, H24, R24 (and Q15, N24) get a header pin for a 30 cm M-F jumper. Tie leads to the base within 5 cm and label both ends with the W number.
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Layout
+Page 18 of 27
+
+=====PAGE 40
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 40
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D5
+Wiring: Power entry: jack J1, fuse F1, diode D1, switch SW1, C1
+Check the adapter is centre-positive with the meter before the first plug-in.
+06_Electronics/ENR206_Wiring_Guide.pdf page 3 (vector - zoom in)
+Power entry: J1, F1, D1, SW1, C1
+Adapter -> jack -> 1 A fuse in a PCB 5x20 holder with lid ON the perfboard -> D1 1N5822 (reverse-polarity block, ~0.4 V) -> rocker switch -> 12V_SW. All of this stays off the breadboard.
+J1
+DC barrel jack to screw terminal (female)  |  5.5 x 2.1 mm centre-positive
+CAD: R10 DC jack screw-terminal adapter  (X, Y, Z = 657, 80, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Screw terminals
++ (centre)
+W01
+PB B1
+12V_RAW track  |  silicone red 110 mm
+1 A fuse (PCB holder) IN
+12V_RAW
+12 V adapter positive
+Adapter: RIVER FOX 12 V / 2 A, 5.5 x 2.1 mm. Check centre-positive with a meter
+before connecting (D1 blocks a reversed adapter).
+- (sleeve)
+W08
+PB R2
+GND track  |  silicone black 80 mm
+common GND
+GND
+Adapter ground
+F1
+Glass fuse in a PCB 5x20 fuse holder with lid (on the 5x7 cm perfboard)  |  1 A 5 x 20 mm
+CAD: R11 PCB fuse holder 5x20 with lid  (X, Y, Z = 602.2, 115.3, 12.6 mm)
+PCB holder pins, perfboard B3 / B12 (either way round)
+IN
+leg
+Perfboard hole B3
+shares with: 12V_RAW track, W01 to J1.+ (centre)
+DC jack + (centre)
+12V_RAW
+Fuse input
+PCB 5x20 holder with lid on the perfboard (perfboard pins B3 / B12; CAD X
+602.2-629.2, Y 115.3-124.8, Z 12.6 (body 27 x 9.5 x 14)). 3 fuses bought: 1 fitted + 2
+spares. Write down the end-cap marking (F1A or T1A).
+OUT
+leg
+Perfboard hole B12
+shares with: 12V_FUSED track, D1.Anode
+D1.Anode
+12V_FUSED
+Fuse output
+D1
+Schottky diode (reverse-polarity protection)  |  1N5822 3 A 40 V axial
+CAD: D1 Schottky 1N5822 reverse-polarity  (X, Y, Z = 607.1, 107.2, 12.6 mm)
+Leads - band = cathode (K)
+Anode
+leg
+Perfboard hole F12
+shares with: 12V_FUSED track, 1 A fuse (PCB holder) OUT
+1 A fuse (PCB holder) OUT
+12V_FUSED
+From fuse
+Blocks a reversed adapter; ~0.4 V drop. Axial on the perfboard F12 / F6 (CAD X
+607.1-616.6, Y 107.2-112.5, Z 12.6 (body 9.5 x 5.3 x 5.3)). Leads ~1.3 mm: open
+the two holes if they do not fit.
+Cathode (band)
+leg
+Perfboard hole F6
+shares with: 12V_PROT track, W03 to SW1.COM
+rocker switch COM
+12V_PROT
+To switch
+SW1
+Rocker switch SPST  |  KCD1-101
+CAD: R09 Power switch  (X, Y, Z = 440, 127, 50 mm)
+Tabs (SPST, either way round)
+COM
+W03
+PB F4
+12V_PROT track  |  silicone red 280 mm
+D1.Cathode (band)
+12V_PROT
+Master switch input
+Hardware OFF for fan, 5 V rail and the optional servo supply. ESP32 stays on USB.
+Confirm the DC rating on the switch body.
+NO
+W04
+PB H2
+12V_SW track  |  silicone red 280 mm
+C1.+, R7.1, LM2596 U2 (5V_AUX) IN+ +2 more
+12V_SW
+Master switch output
+C1
+Electrolytic capacitor  |  Rubycon 100 uF 25 V
+CAD: C1 100 uF 25 V Rubycon  (X, Y, Z = 578, 86, 12.6 mm)
+Leads - observe polarity
++
+leg
+Perfboard hole H16
+shares with: 12V_SW track, R7.1, W04 to SW1.NO, W05 to...
+R7.1, rocker switch NO, LM2596 U2 (5V_AUX) IN+
++2 more
+12V_SW
+12 V bulk decoupling near fan header
+Observe polarity (stripe = -)
+-
+leg
+Perfboard hole H17
+shares with: GND track, fan header GND, W08 to J1.- (sleev...
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 3 of 27
+
+=====PAGE 41
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 41
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D6
+Wiring: LM2596 (5 V) and INA219 fan meter
+Set the LM2596 to 5.00 V with the meter BEFORE anything is connected to it.
+06_Electronics/ENR206_Wiring_Guide.pdf page 4 (vector - zoom in)
+LM2596 U2 (5V_AUX) and INA219 fan-power monitor
+LM2596 U2 makes 5V_AUX (2 bought: U2 = 5V_AUX, U9 = optional SG90 supply). Set U2 to 5.00 V before connecting loads. INA219 measures fan power only.
+U2
+LM2596 buck module U2 - 5V_AUX (1 of 2 bought)  |  LM2596S-ADJ
+CAD: R12 LM2596 buck module  (X, Y, Z = 520, 98, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Input pads
+IN+
+W06
+PB Q1
+12V_SW track  |  silicone red 190 mm
+W87
+U9.IN+
+LM2596 U9 (SG90 supply)  |  silicone red 130 mm
+C1.+, R7.1, rocker switch NO +2 more
+12V_SW
+Buck input
+Set output to 5.00 V with a meter BEFORE connecting loads
+IN-
+W09
+PB R4
+GND track  |  silicone black 180 mm
+W88
+U9.IN-
+LM2596 U9 (SG90 supply)  |  silicone black 130 mm
+on module
+on the module: joined to OUT-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Common ground
+Output pads
+OUT+
+W15
+BB bottom 5V rail
+col 46  |  M-F 30 cm
+LCD, HX711, U3 HV (bottom rail)
+5V_AUX
+5 V auxiliary rail
+Feeds LCD backpack / HX711 / converter HV side (not the servo: LM2596 U9 is the
+optional SG90 supply)
+OUT-
+W16
+BB bottom GND rail
+col 46  |  M-F 30 cm
+on module
+on the module: joined to IN-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Common ground
+U7
+INA219 current/power module (CJMCU-219)  |  INA219 + 0.1 ohm shunt (R100)
+CAD: R13 INA219 module  (X, Y, Z = 462, 100, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header + screw terminal (follow silkscreen)
+VCC
+W38
+BB top 3V3 rail
+col 27  |  M-F 30 cm
+ESP32 3V3 (top rail)
+3V3
+Logic supply 3.3 V
+I2C address 0x40 (A0=A1=GND default)
+GND
+W39
+BB top GND rail
+col 27  |  M-F 30 cm
+common GND
+GND
+Common ground
+SCL
+W40
+BB b26
+SCL bus  |  M-F 30 cm
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W41
+BB b25
+SDA bus  |  M-F 30 cm
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+VIN-
+W07
+PB A20
+12V_FAN track  |  silicone red 190 mm
+fan header +12V
+12V_FAN
+High-side shunt output (to fan +12 V)
+VIN+
+W05
+PB B15
+12V_SW track  |  silicone red 200 mm
+C1.+, R7.1, rocker switch NO +2 more
+12V_SW
+High-side shunt input (from switch)
+Fan branch only so power = fan power
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 4 of 27
+
+=====PAGE 42
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 42
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D7
+Wiring: Fan header J2
+The fan plug pushes onto the 4-pin header; key toward pin 1.
+06_Electronics/ENR206_Wiring_Guide.pdf page 5 (vector - zoom in)
+Fan (FAN1) and its 4-pin header J2
+J2 is a 1 x 4 male header soldered on the 12 V perfboard; the fan plug pushes onto it (key/ridge toward pin 1 side).
+J2
+Fan header (4-pin male strip)  |  2.54 mm 1x4
+CAD: J2 Fan header 1x4  (X, Y, Z = 593, 86, 12.6 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+1 x 4 male header
+GND
+leg
+Perfboard hole E19
+shares with: GND track, C1.-, W08 to J1.- (sleeve), W09 to...
+W10
+FAN1.lead 1 (black)
+fan  |  fan cable
+common GND
+GND
+Fan ground (black)
+Standard 4-pin PWM fan pinout; confirm keyed plug orientation
++12V
+leg
+Perfboard hole E20
+shares with: 12V_FAN track, W07 to U7.VIN-
+W11
+FAN1.lead 2 (yellow)
+fan  |  fan cable
+INA219 VIN-
+12V_FAN
+Fan supply (yellow on most fans)
+Do not PWM this line
+TACH
+leg
+Perfboard hole E21
+shares with: FAN_TACH track, W27 to R3.2
+W12
+FAN1.lead 3 (green)
+fan  |  fan cable
+ESP32 GPIO27, R3.2
+FAN_TACH
+Open-collector tach output (green)
+PPR assumed 2 until measured
+PWM
+leg
+Perfboard hole E22
+shares with: FAN_PWM track, W26 to Q1.C
+W13
+FAN1.lead 4 (blue)
+fan  |  fan cable
+Q1.C
+FAN_PWM
+25 kHz PWM control input (blue)
+Fan has internal pull-up; Q1 sinks it
+FAN1
+Arctic P12 Pro 120 mm PWM fan  |  ACFAN00305A 12 V 0.33 A
+CAD: R01 Fan P12 Pro  (X, Y, Z = 567.37, 0, 120 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Fan 4-pin plug (keyed)
+lead 1 (black)
+W10
+J2.GND
+fan header  |  fan cable
+common GND
+GND
+Plugs onto J2
+lead 2 (yellow)
+W11
+J2.+12V
+fan header  |  fan cable
+fan header +12V, INA219 VIN-
+12V_FAN
+Plugs onto J2
+lead 3 (green)
+W12
+J2.TACH
+fan header  |  fan cable
+ESP32 GPIO27, fan header TACH, R3.2
+FAN_TACH
+Plugs onto J2
+lead 4 (blue)
+W13
+J2.PWM
+fan header  |  fan cable
+fan header PWM, Q1.C
+FAN_PWM
+Plugs onto J2
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 5 of 27
+
+=====PAGE 43
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 43
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D8
+Wiring: Fan PWM driver Q1 + tach pull-up
+2N2222A pinout E-B-C (flat face toward you, legs down) - check with the meter.
+06_Electronics/ENR206_Wiring_Guide.pdf page 6 (vector - zoom in)
+Fan PWM driver Q1 (R1, R2) and tach pull-up R3
+2N2222A from ALJ, pinout E-B-C: flat face towards you, legs down: E, B, C. Q1 only pulls the fan PWM pin low (duty inverted); R3 pulls tach up to 3.3 V.
+Q1
+NPN transistor  |  2N2222A TO-92 (ALJ, E-B-C)
+CAD: Q1 2N2222 TO-92  (X, Y, Z = 382, 92, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+TO-92 (ALJ 2N2222A, E-B-C): flat face toward you, legs down
+E
+leg
+Breadboard hole c46
+shares with: W25 to BB top GND rail
+common GND
+GND
+Emitter to ground
+ALJ 2N2222A pinout E-B-C: flat face toward you, legs down: E, B, C. Confirm B with
+the meter diode test.
+B
+leg
+Breadboard hole c47
+shares with: R1.2, R2.1
+R1.2, R2.1
+Q1_BASE
+Base
+C
+leg
+Breadboard hole c48
+shares with: W26 to PB G24
+fan header PWM
+FAN_PWM
+Collector sinks fan PWM pin (open collector)
+Inverts: GPIO HIGH = fan PWM LOW
+R1
+Resistor, metal film  |  1 k
+CAD: R1 Resistor 1k  (X, Y, Z = 390, 92, 12.5 mm)
+1
+leg
+Breadboard hole b43
+shares with: W24 to ESP32 GPIO25
+ESP32 GPIO25
+ESP_PWM
+Base series resistor
+2
+leg
+Breadboard hole b47
+shares with: Q1.B, R2.1
+Q1.B, R2.1
+Q1_BASE
+Q1 base drive
+R2
+Resistor, metal film  |  10 k
+CAD: R2 Resistor 10k  (X, Y, Z = 390, 98, 12.5 mm)
+1
+leg
+Breadboard hole a47
+shares with: R1.2, Q1.B
+Q1.B, R1.2
+Q1_BASE
+Base pull-down (Q1 off during boot)
+2
+leg
+Top rail GND (-), col 47
+leg straight into the rail
+common GND
+GND
+Common ground
+R3
+Resistor, metal film  |  10 k
+CAD: R3 Resistor 10k  (X, Y, Z = 400, 92, 12.5 mm)
+1
+leg
+Top rail 3V3 (+), col 50
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+Tach pull-up to 3.3 V (never 5/12 V)
+2
+leg
+Breadboard hole a50
+shares with: W27 to PB H24, W29 to ESP32 GPIO27
+ESP32 GPIO27, fan header TACH
+FAN_TACH
+Fan tach pulses to GPIO27
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 6 of 27
+
+=====PAGE 44
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 44
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D9
+Wiring: Breadboard layout (top view)
+Logic only (3.3 V / 5 V), no 12 V on this board. Flat wires FJ1-FJ4 first, then the ESP32, then U3, then the parts.
+06_Electronics/ENR206_Wiring_Guide.pdf page 17 (vector - zoom in)
+Breadboard layout (top view, 830-point)
+Logic only: 3.3 V and 5 V. No 12 V on this board. Build order: flat wires FJ1-FJ4, then ESP32, then U3, parts, U-kit hops, jumpers, and last the module leads.
+GND
+3V3
+5V
+GND
+1
+1
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+13
+13
+14
+14
+15
+15
+16
+16
+17
+17
+18
+18
+19
+19
+20
+20
+24
+24
+25
+25
+26
+26
+27
+27
+28
+28
+29
+29
+30
+30
+33
+33
+34
+34
+35
+35
+36
+36
+37
+37
+38
+38
+39
+39
+40
+40
+41
+41
+42
+42
+43
+43
+44
+44
+45
+45
+46
+46
+47
+47
+48
+48
+50
+50
+53
+53
+54
+54
+55
+55
+56
+56
+57
+57
+58
+58
+59
+59
+60
+60
+a
+a
+b
+b
+c
+c
+d
+d
+e
+e
+f
+f
+g
+g
+h
+h
+i
+i
+j
+j
+FJ1
+FJ2
+FJ3
+FJ4
+USB
+U1  ESP32 DevKit V1 (covers rows c-i)
+USB end toward column 1
+VIN
+GND
+D13
+D12
+D14
+27
+26
+25
+33
+32
+35
+34
+VN
+VP
+EN
+3V3
+GND
+D15
+D2
+D4
+RX2
+TX2
+D5
+18
+D19
+21
+RX0
+TX0
+22
+D23
+0.5 in board: HV pins in row h
+U3 converter
+LV1
+LV2
+LV
+G
+LV3
+LV4
+HV1
+HV2
+HV
+G
+HV3
+HV4
+R1
+R2
+R3
+R6
+R9
+R4
+R5
+R10
+R11
+C3
+C4
+C5
+E
+B
+C
+Q1
+flat face toward row d
+L2 W95
+W74  NTC_HEAT
+W71  NTC_AMB
+W29  FAN_TACH
+W67  POT_ADC
+W24  ESP_PWM
+W58  HX_SCK_3V3
+W57  HX_DT_3V3
+Module leads that land on the breadboard (coloured dots)
+W15
+bottom 5V @46
+U2.OUT+  LM2596 U2 (5V_AUX)
+W16
+bottom GND @46
+U2.OUT-  LM2596 U2 (5V_AUX)
+W26
+a48
+PB G24  FAN_PWM track
+W27
+c50
+PB H24  FAN_TACH track
+W28
+bottom GND @44
+PB R24  GND track
+W32
+top 3V3 @26
+U5.VCC  BMP280 #1
+W33
+top GND @26
+U5.GND  BMP280 #1
+W34
+b28
+U5.SCL  BMP280 #1
+W35
+a25
+U5.SDA  BMP280 #1
+W38
+top 3V3 @27
+U7.VCC  INA219
+W39
+top GND @27
+U7.GND  INA219
+W40
+b26
+U7.SCL  INA219
+W41
+b25
+U7.SDA  INA219
+W42
+top 3V3 @28
+U6.VCC  MPU6050
+W43
+top GND @28
+U6.GND  MPU6050
+W44
+c26
+U6.SCL  MPU6050
+W45
+c25
+U6.SDA  MPU6050
+W53
+bottom GND @35
+DS1.GND  LCD
+W54
+bottom 5V @35
+DS1.VCC  LCD
+W55
+i36
+DS1.SDA  LCD
+W56
+i37
+DS1.SCL  LCD
+W59
+bottom GND @40
+U4.GND  HX711
+W60
+i40
+U4.DT (DOUT)  HX711
+W61
+i41
+U4.SCK (PD_SCK)  HX711
+W62
+bottom 5V @40
+U4.VCC  HX711
+W68
+top GND @54
+RV1.CCW end  speed knob
+W69
+c53
+RV1.Wiper  speed knob
+W70
+top 3V3 @54
+RV1.CW end  speed knob
+W72
+d56
+RT1.1  ambient NTC
+W73
+top GND @58
+RT1.2  ambient NTC
+W75
+d59
+PB Q15  NTC_HEAT track
+W86
+d27
+PB N24  SERVO_SIG track
+W89
+top 3V3 @34
+U10.VCC  BMP280 #2
+W90
+top GND @34
+U10.GND  BMP280 #2
+W91
+c28
+U10.SCL  BMP280 #2
+W92
+c36
+U10.SDA  BMP280 #2
+- ESP32 pins: top header (GPIO side) in row b, bottom header (3V3/I2C side) in row j, columns 6-20. Free holes: row a only, one per top-header pin (a6-a20). Rows c-i under the board are covered; bottom-header pins have no free hole.
+- FJ1-FJ4 are 22 AWG solid U-kit pieces (re-bent into an L) laid flat under the ESP32 BEFORE it is pressed in; they bring 3V3, SDA, SCL (and optional GPIO18) out to columns 24-27. FJ4 only if the servo is fitted. Other short hops = U-kit; ESP32 arcs and the knob = 20 cm M-M; module
+leads = 30 cm M-F (see the Stock column of the wire table).
+- Rails: top = 3V3 (inner) / GND (outer); bottom = 5V_AUX (inner) / GND (outer). Red ticks = assumed mid-board break; the four bridge wires at columns 29-33 are fitted anyway - they only work if your break lies between columns 29 and 33. Check first: meter on continuity, probe each rail at
+col 2 and col 60; no beep = split, walk the probe to find the gap; if it is elsewhere, move the bridges to straddle it. W23 joins the top and bottom GND rails.
+- U3 level converter: MEASURE THE ROW SPACING FIRST (between its two 6-pin rows). LV pins always go in row e, columns 36-41. 0.4 in (10.2 mm) apart: HV pins in row g (as drawn). 0.5 in (12.7 mm) apart: HV pins in row h, same columns (dashed). Rows g and h of columns 36-41 are
+kept free, so no wire moves. R4/R5 and R10/R11 are DNP: holes reserved only.
+- R3.2 (BMP280 #2, U10): link L2 (W95, a26 -> a28, over a27) carries the SCL bus to column 28: U5.SCL W34 moved from a26 to b28, U10.SCL W91 in c28. U10.SDA W92 goes in c36 (SDA strip of U3 LV1, joined to column 25 by W47); column 24 is not used because flat wire FJ1 lies over
+a24-e24. U10 VCC / GND (W89 / W90) on the top rails at column 34 (rail holes 30 and 32 lie under the flat bridges W19-W22).
+- Drawing key: dot with a short tick = a module lead plugs in here (list above); arcs above the board = ESP32 jumpers from row a; outlines dashed amber = HOLD, dashed blue = OPTIONAL, dashed grey = DNP. Hole-by-hole list: breadboard_holes.csv (next to this guide).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Layout
+Page 17 of 27
+
+=====PAGE 45
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 45
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D10
+Wiring: ESP32 DevKit: every header pin
+Laptop USB only - never 5 V or 12 V on VIN. Check the silkscreen against this map.
+06_Electronics/ENR206_Wiring_Guide.pdf page 7 (vector - zoom in)
+ESP32 DevKit V1 (U1): every header pin
+Owned DevKit V1, 30-pin, micro-USB (classic WROOM-32). Laptop USB only. Check the silkscreen against this map.
+Top header - breadboard row b, cols 6-20
+PIN
+WIRE
+GOES TO
+REACHES / DOES
+VIN
+hole b6
+not used
+Leave EMPTY - never connect 5V_AUX here
+GND
+hole b7
+W18
+a7 -> BB top GND rail
+col 8
+common GND
+Common ground
+D13
+hole b8
+not used
+not used
+D12
+hole b9
+not used
+not used
+D14
+hole b10
+not used
+not used
+GPIO27
+hole b11
+W29
+a11 -> BB b50
+R3.2
+fan header TACH, R3.2
+Fan tach pulse input (PCNT/interrupt)
+GPIO26
+hole b12
+W58
+a12 -> BB d41
+level converter LV4
+level converter LV4
+HX711 SCK (via converter)
+GPIO25
+hole b13
+W24
+a13 -> BB c43
+R1.1
+R1.1
+Fan PWM 25 kHz (LEDC)
+GPIO33
+hole b14
+W57
+a14 -> BB d40
+level converter LV3
+level converter LV3
+HX711 DT (via converter)
+GPIO32
+hole b15
+W74
+a15 -> BB c59
+C5.1 / R9.1
+C5.1, R8.2, R9.1
+Heated-probe ADC1_CH4
+GPIO35
+hole b16
+W71
+a16 -> BB c56
+C4.1 / R6.2
+C4.1, R6.2, RT1.1
+Ambient NTC ADC1_CH7 (input only)
+GPIO34
+hole b17
+W67
+a17 -> BB b53
+C3.1
+C3.1, RV1.Wiper
+Knob ADC1_CH6 (input only)
+VN
+hole b18
+not used
+not used
+VP
+hole b19
+not used
+not used
+EN
+hole b20
+not used
+not used
+Bottom header - breadboard row j, cols 6-20
+PIN
+WIRE
+GOES TO
+REACHES / DOES
+3V3
+hole j6
+W17 FJ1
+f6 -> BB top 3V3 rail
+col 24
+all 3.3 V parts (top rail)
+3.3 V regulator output (supplies 3.3 V sensors)
+GND
+hole j7
+not used
+Second GND pin - not needed
+D15
+hole j8
+not used
+not used
+D2
+hole j9
+not used
+not used
+D4
+hole j10
+not used
+not used
+RX2
+hole j11
+not used
+not used
+TX2
+hole j12
+not used
+not used
+D5
+hole j13
+not used
+not used
+GPIO18
+hole j14
+W78 FJ4
+i14 -> BB e27
+servo signal node
+SG90 servo Orange
+Optional servo signal (3.3 V, direct)
+D19
+hole j15
+not used
+not used
+GPIO21
+hole j16
+W30 FJ2
+g16 -> BB e25
+SDA bus
+level converter LV1, BMP280 #1 SDA, MPU6050 SDA...
+I2C SDA
+RX0
+hole j17
+not used
+not used
+TX0
+hole j18
+not used
+not used
+GPIO22
+hole j19
+W31 FJ3
+h19 -> BB e26
+SCL bus
+level converter LV2, BMP280 #1 SCL, MPU6050 SCL...
+I2C SCL
+D23
+hole j20
+not used
+not used
+USB connector
+W14
+Laptop USB port: power + serial. This is the ONLY supply for the ESP32.
+- Top header pins sit in row b; each has ONE free hole in row a (the ESP32 covers rows c-i). Bottom header pins sit in row j and have NO free hole.
+- So 3V3, GPIO21, GPIO22 (and optional GPIO18) leave the bottom header through flat wires FJ1-FJ4 (22 AWG solid U-kit pieces, re-bent into an L) laid under the board BEFORE it is pushed in.
+- VIN is left empty. Never feed 5V_AUX or USB 5 V into it. GPIO34/35 are input-only (fine for the knob and NTC).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 7 of 27
+
+=====PAGE 46
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 46
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D11
+Wiring: Level converter U3 and the I2C pull-ups
+Measure the row spacing first. The 2.2-4.0 kΩ bus check is in D1, D15 (U10 page) and D23 (bring-up A).
+06_Electronics/ENR206_Wiring_Guide.pdf page 8 (vector - zoom in)
+Level converter U3 and the I2C pull-ups
+Measure the row spacing first: LV pins always row e; HV pins row g if the rows are 0.4 in apart, row h if 0.5 in. Ch 1-2 = LCD I2C, ch 3-4 = HX711.
+U3
+4-channel bidirectional logic level converter, 10 k pull-ups (one board)  |  BSS138 4-ch
+CAD: R16 Logic level converter BSS138 4-ch  (X, Y, Z = 360, 65, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+LV side (3.3 V) - row e, cols 36-41
+LV1
+leg
+Breadboard hole e36
+shares with: R4.2, W47 to SDA bus, W92 to U10.SDA
+ESP32 GPIO21, BMP280 #1 SDA, MPU6050 SDA +2
+more
+I2C_SDA_3V3
+SDA 3.3 V side
+LV2
+leg
+Breadboard hole e37
+shares with: R5.2, W48 to SCL bus
+ESP32 GPIO22, BMP280 #1 SCL, MPU6050 SCL +2
+more
+I2C_SCL_3V3
+SCL 3.3 V side
+LV
+leg
+Breadboard hole e38
+shares with: W49 to BB top 3V3 rail
+ESP32 3V3 (top rail)
+3V3
+Low-voltage reference 3.3 V
+Measure the pin-row spacing (0.4 or 0.5 in) before plugging it into the breadboard
+GND
+leg
+Breadboard hole e39
+shares with: W50 to BB top GND rail
+common GND
+GND
+Common ground
+Both GND pins to common ground
+LV3
+leg
+Breadboard hole e40
+shares with: W57 to ESP32 GPIO33
+ESP32 GPIO33
+HX_DT_3V3
+HX711 DT 3.3 V side
+LV4
+leg
+Breadboard hole e41
+shares with: W58 to ESP32 GPIO26
+ESP32 GPIO26
+HX_SCK_3V3
+HX711 SCK 3.3 V side
+HV side (5 V) - row g (rows 0.4 in apart) or row h (0.5 in apart)
+HV1
+leg
+Breadboard hole g36
+shares with: R10.2, W55 to DS1.SDA
+LCD SDA
+LCD_SDA_5V
+SDA 5 V side (LCD)
+HV2
+leg
+Breadboard hole g37
+shares with: R11.2, W56 to DS1.SCL
+LCD SCL
+LCD_SCL_5V
+SCL 5 V side (LCD)
+HV
+leg
+Breadboard hole g38
+shares with: W51 to BB bottom 5V rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+High-voltage reference 5 V
+GND
+leg
+Breadboard hole g39
+shares with: W52 to BB bottom GND rail
+common GND
+GND
+Common ground
+HV3
+leg
+Breadboard hole g40
+shares with: W60 to U4.DT (DOUT)
+HX711 DT (DOUT)
+HX_DT_5V
+HX711 DT 5 V side
+HV4
+leg
+Breadboard hole g41
+shares with: W61 to U4.SCK (PD_SCK)
+HX711 SCK (PD_SCK)
+HX_SCK_5V
+HX711 SCK 5 V side
+R4
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Top rail 3V3 (+), col 35
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+I2C SDA pull-up - fit only if modules lack pull-ups
+Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7
+k x4 bought: R7 + spares
+2
+leg
+Breadboard hole a36
+shares with: level converter LV1, W47 to SDA bus, W92 to U...
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +3 more
+I2C_SDA_3V3
+I2C data, 3.3 V side
+R5
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Top rail 3V3 (+), col 36
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+I2C SCL pull-up - fit only if modules lack pull-ups
+Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7
+k x4 bought: R7 + spares
+2
+leg
+Breadboard hole a37
+shares with: level converter LV2, W48 to SCL bus
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +3 more
+I2C_SCL_3V3
+I2C clock, 3.3 V side
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 8 of 27
+
+=====PAGE 47
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 47
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D12
+Wiring: LCD 16x2 with I2C backpack
+Backpack address 0x27 or 0x3F; its own pull-ups stay, the 4.7 kΩ DNP resistors stay unfitted.
+06_Electronics/ENR206_Wiring_Guide.pdf page 9 (vector - zoom in)
+LCD (DS1) and its 5 V-side pull-ups R10/R11
+JHD162A + black MH PCF8574 backpack (0x27 or 0x3F) at 5 V behind U3 ch 1-2. The backpack has pull-ups: R10/R11 stay off. 100 kHz.
+DS1
+16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned)  |  JHD162A + PCF8574 (0x27 / 0x3F)
+CAD: R07 LCD 1602 + I2C backpack  (X, Y, Z = 290, 102, 55 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+I2C backpack header
+GND
+W53
+BB bottom GND rail
+col 35  |  M-F 30 cm
+common GND
+GND
+Common ground
+Backpack has its own I2C pull-ups (R10/R11 stay off). Address 0x27 (PCF8574) or
+0x3F (PCF8574A): firmware scans both.
+VCC
+W54
+BB bottom 5V rail
+col 35  |  M-F 30 cm
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+5 V supply
+SDA
+W55
+BB i36
+level converter HV1  |  M-F 30 cm
+level converter HV1
+LCD_SDA_5V
+I2C data 5 V side
+SCL
+W56
+BB i37
+level converter HV2  |  M-F 30 cm
+level converter HV2
+LCD_SCL_5V
+I2C clock 5 V side
+R10
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Bottom rail 5V (+), col 34
+leg straight into the rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+LCD-side SDA pull-up to 5 V - fit ONLY if the LCD backpack has no
+pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7)
+DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave
+off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+2
+leg
+Breadboard hole j36
+shares with: level converter HV1, W55 to DS1.SDA
+LCD SDA, level converter HV1
+LCD_SDA_5V
+LCD I2C data, 5 V side
+R11
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Bottom rail 5V (+), col 36
+leg straight into the rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+LCD-side SCL pull-up to 5 V - fit ONLY if the LCD backpack has no
+pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7)
+DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave
+off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+2
+leg
+Breadboard hole j37
+shares with: level converter HV2, W56 to DS1.SCL
+LCD SCL, level converter HV2
+LCD_SCL_5V
+LCD I2C clock, 5 V side
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 9 of 27
+
+=====PAGE 48
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 48
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D13
+Wiring: Speed knob
+0-3.3 V into GPIO34. The fan stays off until the knob has been turned to zero once (interlock).
+06_Electronics/ENR206_Wiring_Guide.pdf page 10 (vector - zoom in)
+Speed knob: RV1 and C3
+Knob gives 0-3.3 V on GPIO34 (ADC1). The fan stays off until the knob has been turned to zero once (interlock).
+RV1
+Rotary potentiometer (speed knob)  |  10 k pot
+CAD: R08 Speed knob  (X, Y, Z = 400, 117, 50 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Pins, shaft toward you
+CCW end
+W68
+BB top GND rail
+col 54  |  M-M 20 cm (cut 1 end)
+common GND
+GND
+Knob fully anticlockwise = 0 V
+Linear (B10K) taper expected - check the marking
+Wiper
+W69
+BB c53
+C3.1  |  M-M 20 cm (cut 1 end)
+ESP32 GPIO34, C3.1
+POT_ADC
+Speed demand 0-3.3 V
+CW end
+W70
+BB top 3V3 rail
+col 54  |  M-M 20 cm (cut 1 end)
+ESP32 3V3 (top rail)
+3V3
+Knob fully clockwise = 3.3 V
+C3
+Ceramic capacitor (Murata)  |  100 nF (0.1 uF)
+CAD: C3 100 nF  (X, Y, Z = 410, 92, 12.5 mm)
+1
+leg
+Breadboard hole a53
+shares with: W67 to ESP32 GPIO34, W69 to RV1.Wiper
+ESP32 GPIO34, RV1.Wiper
+POT_ADC
+Knob ADC filter
+2
+leg
+Top rail GND (-), col 53
+leg straight into the rail
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 10 of 27
+
+=====PAGE 49
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 49
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D14
+Wiring: BMP280 #1 (U5) and MPU6050 (U6)
+U5 lives in the P10 pod (step C2); MPU6050 on saddle S5 (step C9).
+06_Electronics/ENR206_Wiring_Guide.pdf page 11 (vector - zoom in)
+BMP280 #1 (U5) and MPU6050 (U6) on the 3.3 V I2C bus
+BMP280 #1 in the sealed P10 pod over the settling-chamber static tap. CSB-VCC and SDO-GND links on the back pads cross, so raise / insulate one (I2C, 0x76). GY-521: AD0 low on the module (0x68), no wire. U5 keeps its I2C pull-ups
+U5
+BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)  |  BMP280
+CAD: R14 BMP280 module  (X, Y, Z = 41.5, 78, 114.25 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W32
+BB top 3V3 rail
+col 26  |  2x M-F 30 cm chained
+W36
+U5.CSB
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+R3.2: in the sealed P10 pod over the settling-chamber static tap (X 57); p and T for
+air density + first half of the airspeed pair
+GND
+W33
+BB top GND rail
+col 26  |  2x M-F 30 cm chained
+W37
+U5.SDO
+link soldered on the module
+common GND
+GND
+Common ground
+SCL
+W34
+BB b28
+SCL bus (via L2)  |  2x M-F 30 cm chained
+ESP32 GPIO22, level converter LV2, MPU6050 SCL
++2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W35
+BB a25
+SDA bus  |  2x M-F 30 cm chained
+ESP32 GPIO21, level converter LV1, MPU6050 SDA
++2 more
+I2C_SDA_3V3
+I2C data
+CSB
+W36
+U5.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = I2C mode
+CSB-VCC link soldered on the back pads (I2C mode); it crosses the SDO-GND link -
+raise / insulate one
+SDO
+W37
+U5.GND
+link soldered on the module
+common GND
+GND
+Low = address 0x76
+SDO-GND link soldered on the back pads (address 0x76); crosses the CSB-VCC
+link
+U6
+MPU6050 module GY-521 (owned)  |  MPU6050
+OPTIONAL
+CAD: R15 MPU6050 GY-521  (X, Y, Z = 585.37, -10.5, 28 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W42
+BB top 3V3 rail
+col 28  |  2x M-F 30 cm chained
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+Vibration on fan saddle; axes labelled on board
+GND
+W43
+BB top GND rail
+col 28  |  2x M-F 30 cm chained
+on module
+on the module: joined to AD0
+GY-521 pulls AD0 low on the module (address 0x68) - no wir...
+common GND
+GND
+Common ground
+SCL
+W44
+BB c26
+SCL bus  |  2x M-F 30 cm chained
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W45
+BB c25
+SDA bus  |  2x M-F 30 cm chained
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+XDA
+not connected
+-
+Aux I2C - not used
+XCL
+not connected
+-
+Aux I2C - not used
+AD0
+on module
+on the module: joined to GND
+GY-521 pulls AD0 low on the module (address 0x68) - no wir...
+common GND
+GND
+Low = address 0x68
+GY-521 pulls AD0 low on the module (0x68): no wire needed (W46 not used)
+INT
+not connected
+-
+Interrupt - not used
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 11 of 27
+
+=====PAGE 50
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 50
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D15
+Wiring: BMP280 #2 (U10, 0x77) in the balance box
+Lift U10's SDA / SCL pull-ups BEFORE fitting it (step C7). CSB -> VCC, SDO -> VCC.
+06_Electronics/ENR206_Wiring_Guide.pdf page 12 (vector - zoom in)
+BMP280 #2 (U10, 0x77): airspeed pair, inside the balance box
+Airspeed pair (dp = p_U5 - p_U10), 0x77 via CSB-VCC + SDO-VCC links. BEFORE fitting: lift its SDA / SCL pull-ups (see below).
+U10
+BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box  |  BMP280
+CAD: R14 BMP280 #2 (U10, 0x77) in the balance box  (X, Y, Z = 336, 32, 52 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W89
+BB top 3V3 rail
+col 34  |  M-F 30 cm
+W93
+U10.CSB
+link soldered on the module
+W94
+U10.SDO
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+R3.2: balance box = test-section static (via the Ø8 sting hole); p_settle (U5) - p_test
+(U10) gives the airspeed
+GND
+W90
+BB top GND rail
+col 34  |  M-F 30 cm
+common GND
+GND
+Common ground
+SCL
+W91
+BB c28
+SCL bus (via L2)  |  M-F 30 cm
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+4 leads leave the box through the M28 cable hole with the HX711 leads; seal with
+Blu-Tack
+SDA
+W92
+BB c36
+level converter LV1  |  M-F 30 cm
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+CSB
+W93
+U10.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = I2C mode
+CSB-VCC link soldered on the back pads (I2C mode)
+SDO
+W94
+U10.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = address 0x77
+SDO-VCC link (NOT GND as on U5) = address 0x77; both links go to VCC so they
+do not cross
+U10 on wall M28 (1:1 on A3)
+Seen from inside the box, flow (+X) to the right. CAD positions (tunnel_spec.json).
+M28 +Y (inside face)
+U4 HX711
+U10
+W89-W92 leads
+to the hole
+67 mm
+79 mm
+12 mm
+39.5 mm
+Ø6 mm cable hole
+15 mm
+11.5 mm
+6.5 mm
+U10 lower edge 6.5 mm above the hole; header (6 pins) on top
+U10: where it sits and how it is wired
+- Address: solder links W93 (CSB -> VCC, I2C mode) and W94 (SDO -> VCC) on the back pads give 0x77. U5 keeps SDO -> GND (0x76). The I2C scan must show both
+0x76 and 0x77.
+- Where: foam-taped to the inside of the +Y balance-box wall M28 at X 336-351 mm, Y 32-35 mm, Z 52-63.5 mm (just above the Ø6 mm cable hole), header up. It reads the
+test-section static pressure through the Ø8 mm sting hole.
+- Leads: W89-W92 are 30 cm M-F jumpers; they leave through the Ø6 mm M28 cable hole together with the HX711 leads (W59-W62). Seal the hole with Blu-Tack: the box
+must stay airtight except for the sting hole.
+- Breadboard: VCC / GND on the top rails at column 34 (rail column 30 lies under the flat rail bridges W19 / W20); SCL in c28 (SCL bus carried to column 28 by link L2 = W95,
+a26 -> a28); SDA in c36, the SDA strip of U3 LV1 (joined to column 25 by W47). Column 24 is not usable: it lies under flat wire FJ1.
+- Pull-ups (R3.2, PENDING_CHANGES row 6): with every module keeping its pull-ups the LCD lines would sink 3.22 mA through U3 (limit 3 mA). So, module unpowered:
+meter on 20 kOhm, find the resistor that joins SDA to VCC (about 10 kOhm) and the one that joins SCL to VCC, and lift both (iron + tweezers, or break them off with a craft
+knife). Leave the CSB / SDO resistors. Check: SDA-VCC and SCL-VCC now read far above 10 kOhm. Then do the bus check in bring-up section A (2.2-4.0 kOhm).
+- Airspeed: dp = p_U5 - p_U10 = DP_K x 0.5 rho v^2 (DP_K = 1.05). The firmware learns the dp zero with the fan stopped; bench test B6 in Calibration_and_Uncertainty.md.
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 12 of 27
+
+=====PAGE 51
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 51
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D16
+Wiring: HX711 and the load cell
+Red E+, black E-, green A+, white A-. HX711 inside the box on the +Y wall M28; 4 leads out through the Ø6 mm hole.
+06_Electronics/ENR206_Wiring_Guide.pdf page 13 (vector - zoom in)
+HX711 (U4) and load cell (LC1)
+HX711 inside the balance box on wall M28 (X 300-334 mm, Y 31-35 mm); 4 x 30 cm M-F jumpers out through the Ø6 mm M28 hole (X 341, Y 38, Z 42.5 mm), shared with the 4 U10 leads. 5 V; DT/SCK via U3 ch 3-4.
+U4
+HX711 load-cell amplifier module, green, 4-pin header (owned)  |  HX711
+CAD: R04 HX711 module  (X, Y, Z = 300, 31, 12 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Logic header (male pins)
+VCC
+W62
+BB bottom 5V rail
+col 40  |  M-F 30 cm
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+Supply 5 V from 5V_AUX (higher bridge excitation)
+Header VCC / SCK / DT / GND. Foam-taped vertically to the inside of the +Y
+balance-box wall M28 (X 300-334, Y 31-35, Z 12-33, header toward +X); 4 x 30 cm
+M-F jumpers leave through the M28 cable hole next to it (X 341, Y 38, Z 42.5).
+SCK (PD_SCK)
+W61
+BB i41
+level converter HV4  |  M-F 30 cm
+level converter HV4
+HX_SCK_5V
+Clock in (5 V side of converter)
+DT (DOUT)
+W60
+BB i40
+level converter HV3  |  M-F 30 cm
+level converter HV3
+HX_DT_5V
+Data out (5 V side of converter)
+GND
+W59
+BB bottom GND rail
+col 40  |  M-F 30 cm
+common GND
+GND
+Common ground
+Bridge pads
+E+
+W63
+LC1.Red (E+)
+load cell  |  cell lead
+load cell Red (E+)
+CELL_E+
+Bridge excitation +
+E-
+W64
+LC1.Black (E-)
+load cell  |  cell lead
+load cell Black (E-)
+CELL_E-
+Bridge excitation -
+A-
+W66
+LC1.White (A-)
+load cell  |  cell lead
+load cell White (A-)
+CELL_A-
+Bridge signal - (channel A)
+A+
+W65
+LC1.Green (A+)
+load cell  |  cell lead
+load cell Green (A+)
+CELL_A+
+Bridge signal + (channel A)
+B-
+not connected
+-
+Channel B - not used
+B+
+not connected
+-
+Channel B - not used
+LC1
+Bar load cell 1 kg (owned)  |  1 kg bar, 4-wire
+CAD: R03 Load cell  (X, Y, Z = 313.31, -67.5, 57.3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Cell leads
+Red (E+)
+W63
+U4.E+
+HX711  |  cell lead
+HX711 E+
+CELL_E+
+Excitation +
+Colours of the owned 1 kg cell: red E+, black E-, green A+ (S+), white A- (S-). Cable
+runs inside the box from the fixed end (Y -67.5) to the HX711 pads, ~15 cm
+Black (E-)
+W64
+U4.E-
+HX711  |  cell lead
+HX711 E-
+CELL_E-
+Excitation -
+Green (A+)
+W65
+U4.A+
+HX711  |  cell lead
+HX711 A+
+CELL_A+
+Signal +
+White (A-)
+W66
+U4.A-
+HX711  |  cell lead
+HX711 A-
+CELL_A-
+Signal -
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 13 of 27
+
+=====PAGE 52
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 52
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D17
+Wiring: Ambient NTC
+R6 10 kΩ + NTC + C4 100 nF into GPIO35. (Heated probe page 15 = HOLD; servo page 16 = optional - see the wiring guide.)
+06_Electronics/ENR206_Wiring_Guide.pdf page 14 (vector - zoom in)
+Ambient NTC divider: R6, RT1, C4
+3V3 -> R6 10k -> NTC_AMB (GPIO35) -> RT1 HaiWang MF58 10 k B3950 (glass axial) -> GND; C4 100 nF. About 1.65 V at 25 C.
+R6
+Resistor, metal film  |  10 k
+CAD: R6 Resistor 10k  (X, Y, Z = 400, 98, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+1
+leg
+Top rail 3V3 (+), col 56
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+Ambient NTC divider top
+Measure actual value for calibration (tolerance unknown)
+2
+leg
+Breadboard hole a56
+shares with: C4.1, W71 to ESP32 GPIO35, W72 to RT1.1
+ESP32 GPIO35, C4.1, RT1.1
+NTC_AMB
+Ambient NTC voltage to GPIO35
+RT1
+NTC thermistor, glass axial DO-35 (ambient)  |  HaiWang MF58 10 k B3950
+CAD: R17 NTC probe  (X, Y, Z = 274.66, -18, 133 mm)
+1
+W72
+BB d56
+C4.1 / R6.2  |  silicone red 460 mm + tape
+ESP32 GPIO35, C4.1, R6.2
+NTC_AMB
+Ambient NTC
+Glass bead through the test-section lid collar at X 274.7, Y -18 (bead ~22 mm below
+the lid). Beta 3950 K in the firmware
+2
+W73
+BB top GND rail
+col 58  |  silicone black 460 mm
+common GND
+GND
+Common ground
+C4
+Ceramic capacitor (Murata)  |  100 nF (0.1 uF)
+CAD: C4 100 nF  (X, Y, Z = 410, 98, 12.5 mm)
+1
+leg
+Breadboard hole b56
+shares with: R6.2, W71 to ESP32 GPIO35, W72 to RT1.1
+ESP32 GPIO35, R6.2, RT1.1
+NTC_AMB
+Ambient ADC filter
+2
+leg
+Top rail GND (-), col 57
+leg straight into the rail
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 14 of 27
+
+=====PAGE 53
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 53
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D18
+Wiring: Wire table 1 of 5 (W01-W23)
+One row per wire: tick each box as it goes in.
+06_Electronics/ENR206_Wiring_Guide.pdf page 19 (vector - zoom in)
+Wire table 1 of 5  (W01-W23)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+12 V power path
+W01
+J1.+ (centre)
+DC jack
+PB B1
+12V_RAW track
+12V_RAW
+red
+silicone red 110 mm
+12 V adapter positive to the fuse holder (12V_RAW track B1-B3)
+W02
+not used - number kept because other documents cite W numbers
+none
+was the inline-holder lead F1 OUT -> perfboard; F1 now sits in a PCB holder on the perfboard
+W03
+PB F4
+12V_PROT track
+SW1.COM
+rocker switch
+12V_PROT
+red
+silicone red 280 mm
+Master switch input
+W04
+SW1.NO
+rocker switch
+PB H2
+12V_SW track
+12V_SW
+red
+silicone red 280 mm
+Master switch output
+W05
+PB B15
+12V_SW track
+U7.VIN+
+INA219
+12V_SW
+red
+silicone red 200 mm
+High-side shunt input (from switch)
+INA219 screw terminal VIN+
+W06
+PB Q1
+12V_SW track
+U2.IN+
+LM2596 U2 (5V_AUX)
+12V_SW
+red
+silicone red 190 mm
+Buck input
+W07
+U7.VIN-
+INA219
+PB A20
+12V_FAN track
+12V_FAN
+red
+silicone red 190 mm
+High-side shunt output (to fan +12 V)
+INA219 screw terminal VIN-
+W08
+J1.- (sleeve)
+DC jack
+PB R2
+GND track
+GND
+black
+silicone black 80 mm
+Adapter ground
+W09
+PB R4
+GND track
+U2.IN-
+LM2596 U2 (5V_AUX)
+GND
+black
+silicone black 180 mm
+Common ground
+W10
+FAN1.lead 1 (black)
+fan
+J2.GND
+fan header
+GND
+fan lead: black
+fan cable
+Fan plug pin 1 (black lead) onto J2
+W11
+FAN1.lead 2 (yellow)
+fan
+J2.+12V
+fan header
+12V_FAN
+fan lead: yellow fan cable
+Fan plug pin 2 (yellow lead) onto J2
+W12
+FAN1.lead 3 (green)
+fan
+J2.TACH
+fan header
+FAN_TACH
+fan lead: green fan cable
+Fan plug pin 3 (green lead) onto J2
+W13
+FAN1.lead 4 (blue)
+fan
+J2.PWM
+fan header
+FAN_PWM
+fan lead: blue
+fan cable
+Fan plug pin 4 (blue lead) onto J2
+Breadboard rails and ESP32 power
+W14
+U1.USB
+ESP32
+Laptop USB port
+off-board
+USB_5V
+USB cable
+USB cable
+ESP32 power + serial (USB only)
+W15
+U2.OUT+
+LM2596 U2 (5V_AUX)
+BB bottom 5V rail
+col 46
+5V_AUX
+orange
+M-F 30 cm
+200 mm
+5 V auxiliary rail
+W16
+U2.OUT-
+LM2596 U2 (5V_AUX)
+BB bottom GND rail
+col 46
+GND
+black
+M-F 30 cm
+200 mm
+Common ground
+W17
+FJ1
+BB f6
+ESP32 3V3
+BB top 3V3 rail
+col 24
+3V3
+white
+U-kit 30-hole
+3.3 V regulator output (supplies 3.3 V sensors)
+Flat wire laid BEFORE the ESP32: row f to col 24, then up
+W18
+BB a7
+ESP32 GND
+BB top GND rail
+col 8
+GND
+black
+U-kit 3-hole
+Common ground
+W19
+BB top GND rail
+col 29
+BB top GND rail
+col 33
+GND
+black
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W20
+BB top 3V3 rail
+col 29
+BB top 3V3 rail
+col 33
+3V3
+white
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W21
+BB bottom 5V rail
+col 29
+BB bottom 5V rail
+col 33
+5V_AUX
+orange
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W22
+BB bottom GND rail
+col 29
+BB bottom GND rail
+col 33
+GND
+black
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W23
+BB top GND rail
+col 42
+BB bottom GND rail
+col 42
+GND
+black
+U-kit 20-hole
+Joins top and bottom GND rails
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 19 of 27
+
+=====PAGE 54
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 54
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D19
+Wiring: Wire table 2 of 5 (W24-W46)
+One row per wire: tick each box as it goes in.
+06_Electronics/ENR206_Wiring_Guide.pdf page 20 (vector - zoom in)
+Wire table 2 of 5  (W24-W46)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Fan driver and tach
+W24
+BB a13
+ESP32 GPIO25
+BB c43
+R1.1
+ESP_PWM
+yellow
+M-M 20 cm
+130 mm
+Fan PWM 25 kHz (LEDC)
+W25
+BB a46
+Q1.E
+BB top GND rail
+col 46
+GND
+black
+U-kit 3-hole
+Q1 emitter to ground
+W26
+PB G24
+FAN_PWM track
+BB a48
+Q1.C
+FAN_PWM
+yellow
+M-F 30 cm
+240 mm
+Fan PWM input to Q1 collector
+W27
+PB H24
+FAN_TACH track
+BB c50
+R3.2
+FAN_TACH
+yellow
+M-F 30 cm
+230 mm
+Fan tach to R3 pull-up / GPIO27
+W28
+PB R24
+GND track
+BB bottom GND rail
+col 44
+GND
+black
+M-F 30 cm
+240 mm
+Ground reference for fan PWM/tach - run it with them
+W29
+BB a11
+ESP32 GPIO27
+BB b50
+R3.2
+FAN_TACH
+yellow
+M-M 20 cm
+150 mm
+Fan tach pulse input (PCNT/interrupt)
+I2C bus and 3.3 V sensors
+W30
+FJ2
+BB g16
+ESP32 GPIO21
+BB e25
+SDA bus
+I2C_SDA_3V3
+blue
+U-kit 20-hole
+I2C SDA
+Flat wire laid BEFORE the ESP32: row g to col 25, then up
+W31
+FJ3
+BB h19
+ESP32 GPIO22
+BB e26
+SCL bus
+I2C_SCL_3V3
+green
+U-kit 20-hole
+I2C SCL
+Flat wire laid BEFORE the ESP32: row h to col 26, then up
+W32
+U5.VCC
+BMP280 #1
+BB top 3V3 rail
+col 26
+3V3
+white
+2x M-F 30 cm chained
+deviation; rule: silicone red 510 mm
+3.3 V
+W33
+U5.GND
+BMP280 #1
+BB top GND rail
+col 26
+GND
+black
+2x M-F 30 cm chained
+deviation; rule: silicone black 510...
+Common ground
+W34
+U5.SCL
+BMP280 #1
+BB b28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+2x M-F 30 cm chained
+deviation; rule: silicone black 510...
+I2C clock
+R3.2: moved from a26 (a26 now holds link L2 = W95)
+W35
+U5.SDA
+BMP280 #1
+BB a25
+SDA bus
+I2C_SDA_3V3
+blue
+2x M-F 30 cm chained
+deviation; rule: silicone red 500 m...
+I2C data
+W36
+U5.CSB
+BMP280 #1
+U5.VCC
+BMP280 #1
+3V3
+white
+U-kit 4-hole (solder)
+High = I2C mode
+Solder on the back pads; raise / insulate this link (it crosses W37)
+W37
+U5.SDO
+BMP280 #1
+U5.GND
+BMP280 #1
+GND
+black
+U-kit 4-hole (solder)
+Low = address 0x76
+Solder on the back pads (address 0x76); crosses W36
+W38
+U7.VCC
+INA219
+BB top 3V3 rail
+col 27
+3V3
+white
+M-F 30 cm
+210 mm
+Logic supply 3.3 V
+W39
+U7.GND
+INA219
+BB top GND rail
+col 27
+GND
+black
+M-F 30 cm
+210 mm
+Common ground
+W40
+U7.SCL
+INA219
+BB b26
+SCL bus
+I2C_SCL_3V3
+green
+M-F 30 cm
+210 mm
+I2C clock
+W41
+U7.SDA
+INA219
+BB b25
+SDA bus
+I2C_SDA_3V3
+blue
+M-F 30 cm
+210 mm
+I2C data
+W42
+OPTIONAL
+U6.VCC
+MPU6050
+BB top 3V3 rail
+col 28
+3V3
+white
+2x M-F 30 cm chained
+deviation; rule: silicone red 360 mm
+3.3 V
+W43
+OPTIONAL
+U6.GND
+MPU6050
+BB top GND rail
+col 28
+GND
+black
+2x M-F 30 cm chained
+deviation; rule: silicone black 360...
+Common ground
+W44
+OPTIONAL
+U6.SCL
+MPU6050
+BB c26
+SCL bus
+I2C_SCL_3V3
+green
+2x M-F 30 cm chained
+deviation; rule: silicone black 370...
+I2C clock
+W45
+OPTIONAL
+U6.SDA
+MPU6050
+BB c25
+SDA bus
+I2C_SDA_3V3
+blue
+2x M-F 30 cm chained
+deviation; rule: silicone red 380 m...
+I2C data
+W46
+not used - number kept because other documents cite W numbers
+none
+was the MPU6050 AD0-GND link; the GY-521 pulls AD0 low on the module (0x68)
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 20 of 27
+
+=====PAGE 55
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 55
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D20
+Wiring: Wire table 3 of 5 (W47-W66)
+One row per wire: tick each box as it goes in.
+06_Electronics/ENR206_Wiring_Guide.pdf page 21 (vector - zoom in)
+Wire table 3 of 5  (W47-W66)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Level converter U3
+W47
+BB d25
+SDA bus
+BB d36
+level converter LV1
+I2C_SDA_3V3
+blue
+U-kit 20-hole
+SDA 3.3 V side
+W48
+BB d26
+SCL bus
+BB d37
+level converter LV2
+I2C_SCL_3V3
+green
+U-kit 20-hole
+SCL 3.3 V side
+W49
+BB d38
+level converter LV
+BB top 3V3 rail
+col 38
+3V3
+white
+U-kit 5-hole
+Low-voltage reference 3.3 V
+W50
+BB d39
+level converter GND
+BB top GND rail
+col 39
+GND
+black
+U-kit 6-hole
+Common ground
+W51
+BB j38
+level converter HV
+BB bottom 5V rail
+col 38
+5V_AUX
+orange
+U-kit 2-hole
+High-voltage reference 5 V
+W52
+BB j39
+level converter GND
+BB bottom GND rail
+col 39
+GND
+black
+U-kit 3-hole
+Common ground
+LCD (5 V side)
+W53
+DS1.GND
+LCD
+BB bottom GND rail
+col 35
+GND
+black
+M-F 30 cm
+160 mm
+Common ground
+W54
+DS1.VCC
+LCD
+BB bottom 5V rail
+col 35
+5V_AUX
+orange
+M-F 30 cm
+160 mm
+5 V supply
+W55
+DS1.SDA
+LCD
+BB i36
+level converter HV1
+LCD_SDA_5V
+blue
+M-F 30 cm
+160 mm
+I2C data 5 V side
+W56
+DS1.SCL
+LCD
+BB i37
+level converter HV2
+LCD_SCL_5V
+green
+M-F 30 cm
+160 mm
+I2C clock 5 V side
+HX711 and load cell
+W57
+BB a14
+ESP32 GPIO33
+BB d40
+level converter LV3
+HX_DT_3V3
+purple
+M-M 20 cm
+120 mm
+HX711 DT (via converter)
+W58
+BB a12
+ESP32 GPIO26
+BB d41
+level converter LV4
+HX_SCK_3V3
+purple
+M-M 20 cm
+130 mm
+HX711 SCK (via converter)
+W59
+U4.GND
+HX711
+BB bottom GND rail
+col 40
+GND
+black
+M-F 30 cm
+190 mm
+Common ground
+W60
+U4.DT (DOUT)
+HX711
+BB i40
+level converter HV3
+HX_DT_5V
+purple
+M-F 30 cm
+180 mm
+Data out (5 V side of converter)
+W61
+U4.SCK (PD_SCK)
+HX711
+BB i41
+level converter HV4
+HX_SCK_5V
+purple
+M-F 30 cm
+190 mm
+Clock in (5 V side of converter)
+W62
+U4.VCC
+HX711
+BB bottom 5V rail
+col 40
+5V_AUX
+orange
+M-F 30 cm
+190 mm
+Supply 5 V from 5V_AUX (higher bridge excitation)
+W63
+LC1.Red (E+)
+load cell
+U4.E+
+HX711
+CELL_E+
+cell lead: red
+cell lead
+Excitation +
+W64
+LC1.Black (E-)
+load cell
+U4.E-
+HX711
+CELL_E-
+cell lead: black
+cell lead
+Excitation -
+W65
+LC1.Green (A+)
+load cell
+U4.A+
+HX711
+CELL_A+
+cell lead: green cell lead
+Signal +
+W66
+LC1.White (A-)
+load cell
+U4.A-
+HX711
+CELL_A-
+cell lead: white
+cell lead
+Signal -
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 21 of 27
+
+=====PAGE 56
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 56
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D21
+Wiring: Wire table 4 of 5 (W67-W88)
+One row per wire: tick each box as it goes in.
+06_Electronics/ENR206_Wiring_Guide.pdf page 22 (vector - zoom in)
+Wire table 4 of 5  (W67-W88)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Speed knob
+W67
+BB a17
+ESP32 GPIO34
+BB b53
+C3.1
+POT_ADC
+grey
+M-M 20 cm
+150 mm
+Knob ADC1_CH6 (input only)
+W68
+RV1.CCW end
+speed knob
+BB top GND rail
+col 54
+GND
+black
+M-M 20 cm (cut 1 end)
+150 mm
+Knob fully anticlockwise = 0 V
+W69
+RV1.Wiper
+speed knob
+BB c53
+C3.1
+POT_ADC
+grey
+M-M 20 cm (cut 1 end)
+140 mm
+Speed demand 0-3.3 V
+W70
+RV1.CW end
+speed knob
+BB top 3V3 rail
+col 54
+3V3
+white
+M-M 20 cm (cut 1 end)
+150 mm
+Knob fully clockwise = 3.3 V
+Ambient NTC
+W71
+BB a16
+ESP32 GPIO35
+BB c56
+C4.1 / R6.2
+NTC_AMB
+grey
+M-M 20 cm
+160 mm
+Ambient NTC ADC1_CH7 (input only)
+W72
+RT1.1
+ambient NTC
+BB d56
+C4.1 / R6.2
+NTC_AMB
+grey
+silicone red 460 mm + tape
+red + grey tape
+Ambient NTC
+W73
+RT1.2
+ambient NTC
+BB top GND rail
+col 58
+GND
+black
+silicone black 460 mm
+Common ground
+Heated probe (HOLD)
+HOLD
+W74
+HOLD
+BB a15
+ESP32 GPIO32
+BB c59
+C5.1 / R9.1
+NTC_HEAT
+grey
+M-M 20 cm
+170 mm
+Heated-probe ADC1_CH4
+W75
+HOLD
+PB Q15
+NTC_HEAT track
+BB d59
+C5.1 / R9.1
+NTC_HEAT
+grey
+M-F 30 cm
+200 mm
+Divided heated-probe voltage to R9/C5 and GPIO32
+W76
+HOLD
+RT2.1
+heated NTC
+PB L10
+HEAT_NODE track
+HEAT_NODE
+grey
+silicone red 730 mm + tape
+red + grey tape
+Self-heated NTC
+W77
+HOLD
+RT2.2
+heated NTC
+PB R10
+GND track
+GND
+black
+silicone black 710 mm
+Common ground
+Optional servo
+OPTIONAL
+W78
+FJ4
+OPTIONAL
+BB i14
+ESP32 GPIO18
+BB e27
+servo signal node
+SERVO_3V3
+yellow
+U-kit 20-hole
+Optional servo signal (3.3 V, direct)
+Optional flat wire laid BEFORE the ESP32: row i to col 27, then up
+W79
+not used - number kept because other documents cite W numbers
+none
+was servo node -> U8 LV1 (second level converter not bought)
+W80
+not used - number kept because other documents cite W numbers
+none
+was U8 LV -> 3V3 rail (U8 not bought)
+W81
+not used - number kept because other documents cite W numbers
+none
+was U8 GND (LV side) (U8 not bought)
+W82
+not used - number kept because other documents cite W numbers
+none
+was U8 GND (HV side) (U8 not bought)
+W83
+not used - number kept because other documents cite W numbers
+none
+was U8 HV -> 5V rail (U8 not bought)
+W84
+OPTIONAL
+U9.OUT+
+LM2596 U9 (SG90 supply)
+PB O24
+SERVO_5V_PWR track
+5V_SERVO
+orange
+silicone red 110 mm
+Servo +5 V from U9 OUT+ (twisted pair with the next wire)
+W85
+OPTIONAL
+U9.OUT-
+LM2596 U9 (SG90 supply)
+PB P24
+SERVO_GND track
+GND
+black
+silicone black 110 mm
+Servo ground back to U9 OUT- (twisted pair)
+W86
+OPTIONAL
+BB d27
+servo signal node
+PB N24
+SERVO_SIG track
+SERVO_3V3
+yellow
+M-F 30 cm
+270 mm
+Servo signal: GPIO18 (3.3 V) straight to the J4 header
+W87
+OPTIONAL
+U2.IN+
+LM2596 U2 (5V_AUX)
+U9.IN+
+LM2596 U9 (SG90 supply)
+12V_SW
+red
+silicone red 130 mm
+U9 input: second wire on the U2 IN+ pad (switched 12 V)
+W88
+OPTIONAL
+U2.IN-
+LM2596 U2 (5V_AUX)
+U9.IN-
+LM2596 U9 (SG90 supply)
+GND
+black
+silicone black 130 mm
+U9 input ground: second wire on the U2 IN- pad
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 22 of 27
+
+=====PAGE 57
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 57
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D22
+Wiring: Wire table 5 of 5 (W89-W95)
+BMP280 #2 wires; W95 link a26-a28.
+06_Electronics/ENR206_Wiring_Guide.pdf page 23 (vector - zoom in)
+Wire table 5 of 5  (W89-W95)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+BMP280 #2 (U10, 0x77) - airspeed pair, R3.2
+W89
+U10.VCC
+BMP280 #2
+BB top 3V3 rail
+col 34
+3V3
+white
+M-F 30 cm
+130 mm
+3.3 V
+out through the M28 cable hole with the HX711 leads; Blu-Tack seal
+W90
+U10.GND
+BMP280 #2
+BB top GND rail
+col 34
+GND
+black
+M-F 30 cm
+130 mm
+Common ground
+out through the M28 cable hole with the HX711 leads
+W91
+U10.SCL
+BMP280 #2
+BB c28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+M-F 30 cm
+140 mm
+I2C clock
+SCL bus on column 28 (link L2 = W95)
+W92
+U10.SDA
+BMP280 #2
+BB c36
+level converter LV1
+I2C_SDA_3V3
+blue
+M-F 30 cm
+140 mm
+I2C data
+SDA strip of U3 LV1, joined to column 25 by W47 (column 24 lies under FJ1)
+W93
+U10.CSB
+BMP280 #2
+U10.VCC
+BMP280 #2
+3V3
+white
+U-kit 4-hole (solder)
+High = I2C mode
+Solder on the back pads (I2C mode); runs beside W94, no crossing
+W94
+U10.SDO
+BMP280 #2
+U10.VCC
+BMP280 #2
+3V3
+white
+U-kit 5-hole (solder)
+High = address 0x77
+Solder on the back pads: SDO high = address 0x77 (U5: SDO-GND = 0x76)
+W95
+L2
+BB a26
+SCL bus
+BB a28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+U-kit 2-hole
+SCL bus extension: column 26 -> column 28 (hops over a27)
+U-kit link; makes room for W34 (b28) and W91 (c28)
+Total: 88 wires, numbered W01-W95 (7 numbers not used: W02, W46, W79, W80, W81, W82, W83). Pins and nets: design/electrical_connections.csv; this table is also saved as wire_list.csv (with lengths).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 23 of 27
+
+=====PAGE 58
+PART D - ELECTRONICS
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 58
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+D23
+Wiring: Bring-up checklist
+Do the sections in order, nothing powered until the bus check passes. Stop at the first surprise.
+06_Electronics/ENR206_Wiring_Guide.pdf page 27 (vector - zoom in)
+Bring-up checklist
+Do the sections in order. Values are design targets, not measurements - write what your meter shows. Stop at the first surprise.
+A. Power OFF - meter on continuity (adapter and USB unplugged)
+EXPECT
+MEASURED
+12V_SW track to GND track (perfboard)
+no beep (C1 may chirp once)
+Breadboard 3V3 rail to GND, and 5V rail to GND
+no beep
+J1 sleeve - perfboard GND - both breadboard GND rails - ESP32 GND (b7)
+beep everywhere (one ground)
+Before the bridges: each rail col 2 to col 60; if no beep, find the break
+break must lie between col 29 and 33
+Each rail from column 2 to column 60 (bridges W19-W22 fitted)
+beep
+ESP32 VIN (b6) to the 5V rail; any 12 V point to any breadboard hole
+no beep
+Q1 2N2222A (ALJ, E-B-C; flat face to you, legs down): diode test, red on the middle leg
+0.6-0.7 V to both = B
+Q1 E vs C: meter hFE socket (NPN) or the ALJ datasheet
+higher hFE (~100-300) = right E/C
+D1 1N5822 on diode test, red on anode (PB F12), black on band (PB F6)
+0.2-0.4 V; reversed: open
+Level converter: measure the gap between its two pin rows before plugging it in
+0.4 in: HV row g; 0.5 in: row h
+Perfboard: count the holes (24 x 18 expected); the plan uses columns 1-24 and rows A-R only
+at least 24 x 18
+I2C pull-ups (U10 lifted), 20 kOhm range: red on top 3V3 rail, black on SDA col 25, then SCL col 26
+2.2-4.0 kOhm OK; under 2.2: lift U5 pull-ups too
+B. First power - one step at a time (design values; write your reading)
+EXPECT
+MEASURED
+Adapter in, SW1 off: J1 + to -
+12 V nominal (regulated adapter)
+SW1 on, LM2596 output NOT connected, ESP32 not connected yet: adjust LM2596 OUT
+5.00 V before any load
+Fan alone on J2, W27 not yet on the breadboard: J2 pin 3 (tach) to GND
+must be 3.3 V or less - else stop
+Connect W15/W16: bottom rail 5V to GND
+5.0 V
+ESP32 on laptop USB only: top rail 3V3 to GND
+3.3 V
+Probe every ESP32 jumper hole (a11-a17, SDA/SCL buses)
+never above 3.3 V
+Normal start-up from now on: SW1 OFF, plug the USB, then SW1 ON
+fan stays off until the knob has been at zero once
+U3: LV pin and HV pin to GND
+LV 3.3 V, HV 5.0 V
+Servo only: LM2596 U9 (SG90 supply) OUT with nothing connected (adjust), then plug J4
+5.0 V before the servo goes on
+C. Firmware checks
+EXPECT
+MEASURED
+I2C scan at 100 kHz
+0x40 INA219, 0x76 + 0x77 BMP280 pair, 0x27 or 0x3F LCD, 0x68 MPU6050 (if fitted)
+Airspeed pair: fan stopped for 10 s after start-up, then read dp_Pa / v_dp_mps (serial)
+dp near 0 Pa, v_dp 0; no 0x2000 / 0x4000 flag
+Device missing from the scan
+re-check its 4 leads; R4/R5, R10/R11 stay off
+Knob fully anticlockwise / clockwise (GPIO34)
+about 0 V / 3.3 V; fan off until knob was at zero
+Fan speed with knob; INA219 current at full speed
+rises smoothly; at most 0.33 A (fan rating)
+Tach: RPM = 60 x f / PPR, PPR = 2 assumed
+compare with a phone strobe / tachometer
+Ambient NTC on GPIO35 at room temperature
+about 1.65 V at 25 C; then 2-point calibration
+HX711: press the sting lightly
+reading changes; clock 6 us high / 6 us low (at least 5 us), under 50 us
+SW1 OFF, USB in: serial / LCD status
+12 V reported off (INA219 < 10 V); fan off; no error loop
+SW1 OFF, USB in: U3 LV pins with a meter
+3.3 V side stays at 3.3 V logic (no back-feed from 5V_AUX)
+Knob at 5-10 %: fan PWM pin (J2 pin 4) duty / fan speed
+fan turns slowly and steadily (about 5-10 % duty)
+Servo only: sweep it from GPIO18 (3.3 V signal; bench-check - not guaranteed by the SG90 listing)
+moves, no ESP32 reset
+Unplug USB with the fan running
+fan runs at FULL speed (not safe); SW1 is the stop
+Calibration
+Ambient NTC: uncalibrated error can reach +/-4.9 C from part tolerances (SPICE tolerance study). Calibrate against a reference thermometer at two temperatures before using the readings. RT1 is a HaiWang MF58 10 k, B = 3950 K. The heated probe stays
+HOLD (do not build).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Bring-up
+Page 27 of 27
+
+=====PAGE 59
+PART E - FIRMWARE, TESTS, CALIBRATION
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 59
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+E1 Firmware and live logger
+Everything already compiles (esp32 core 3.3.12).
+1  Arduino IDE 2 -> Boards Manager: esp32 by Espressif 3.3.12; board ESP32 Dev
+Module.
+2  Library Manager: LiquidCrystal I2C 1.1.2, Adafruit BMP280 3.0.0, Adafruit INA219
+1.2.3, Adafruit MPU6050 2.2.9.
+3  Open 07_Firmware_and_Logger/ENR206_WindTunnel/ENR206_WindTunnel.ino and
+upload with SW1 OFF. (Or flash
+compiled_binaries/ENR206_WindTunnel.ino.merged.bin with esptool.)
+4  pip install pyserial matplotlib
+5  python 07_Firmware_and_Logger/Logger/wind_tunnel_logger.py --port COM5 --plot
+(your COM port; --list shows them).
+6  Panels: duty, fan power, airspeed from the BMP280 pair (v_dp), vibration, force (counts
+until 'cal' is set).
+7  After a run: python 07_Firmware_and_Logger/Logger/reduce_bracketed.py raw_*.csv
+-> one line per fan step (drag + airspeed, zero-corrected).
+• Serial commands (logger or Serial Monitor at 115200 baud): i2cscan, duty 0-100, tare,
+cal <counts per N>.
+• Airspeed: no anemometer - v_dp comes from the BMP280 pair: dp = p(U5, settling
+chamber) - p(U10, test section via the Ø8 mm hole), DP_K = 1.05.
+• Warm-up: 15 min with SW1 + USB on before T1, T2 and every drag run.
+• Off / on / off: every measurement point = 30 s fan off, 30 s at the duty, 30 s off - this
+removes the zero drift.
+
+=====PAGE 60
+PART E - FIRMWARE, TESTS, CALIBRATION
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 60
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+E2 Leak test, air test and bench tests
+Order: T6 (pair, before gluing the pod) -> T4 -> T1 -> T2 -> T3 -> T5 (T1-T6 = bench tests B1-B6 of the method doc). Full method: 09_Build_Test_Calibrate/Calibration_and_Uncertainty.md
+Test
+What you do
+PASS
+Leak
+Fan 100 %: a tissue at every seam, the lid gaps, the box, the pod
+tissue does not move
+T6
+BMP280 pair: 1) side by side 5 min (BEFORE gluing the pod); 2) installed: finger on a seam / the P12 plug; 3) 30 / 60 / 100 %
+brackets
+dp noise <= 0.6 Pa, drift <= 0.5 Pa; dp changes < 0.5 Pa; fan off: dp back to 0 ± 0.3
+Pa within 10 s; v_dp / rpm constant within 5 %
+T4
+Air acceptance: 100 % duty, off / on / off, read v_dp
+v_dp >= 5.25 m/s (model 6.27); 5.0-5.5 = marginal
+T1
+HX711 noise, fan off 10 min, then 100 % / 50 %
+off <= 40, on <= 60 counts rms; zero wander <= 15 counts; on -> off zero shift <= 50
+counts; paper strip slides
+T2
+Force calibration with P14 / P15, 0.1-5 g, up and down, 3 cycles
+residuals <= 0.02 g; k within 15 % of the label
+T3
+PWM sweep 6-100 %: rpm, fan mA, vibration
+rpm rises every step; 2700-3300 rpm at 100 %; <= 330 mA
+T5
+NTC 2-point calibration + a 3rd point
+third point within 0.3 °C
+• If T4 fails: leaks first (tissue at every joint, lid gaps, probe ports, balance box), check the fan reaches ~3000 rpm; then remove the inlet screen (keep the J1 screen). Still short: run at the
+speed reached - the balance still resolves the cube above ~2.6 m/s.
+• If T1 is noisy: check the LM2596 5 V, twist the cell leads, keep the HX711 away from 12 V wires; foam under P03 / P13; check the fan screws and rubber washers.
+• Paper test at both overload stops before and after every test: the 80 gsm strip must slide freely.
+
+=====PAGE 61
+PART E - FIRMWARE, TESTS, CALIBRATION
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 61
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+E3 Force calibration in place (bench test T2)
+Lid OFF, fan OFF. Uses P14 + P15 + a 20 mm piece of the Ø2 mm rod.
+YOU NEED
+1x P14 bracket
+1x P15 pulley
+1x
+Ø2 mm rod 20 mm
+(axle)
+sewing thread
+masses 0.1-5 g
+0.01 g scale
+DO THIS
+1  Press the 20 mm axle into P14, slide P15 on (it must spin freely). Lay P14 across
+the wall tops at X ~355 mm, lips inside the walls: the pulley groove top is at the
+model height (120 mm).
+2  Tie a thread to the model centre, run it straight downstream over the pulley, hang a
+light hook. tare with the hook hanging.
+3  Add 0.1, 0.2, 0.5, 1, 2, 5 g, then back down; 10 s per point; 3 cycles.
+4  Fit counts = k x F (F = m x g), averaging each up / down pair. Type cal <k>: force is
+then shown in N.
+!
+WATCH OUT
+• The thread must leave the model horizontally, along the
+flow (+X).
+• Hook + mass under ~20 mm tall: the axle is only 25 mm
+above the floor.
+CHECK BEFORE YOU GO ON
+• Residual of every point <= 0.02 g; k repeatable
+within 1 %.
+
+=====PAGE 62
+PART E - FIRMWARE, TESTS, CALIBRATION
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 62
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+E4 Test runs
+Every point is an off / on / off bracket. Tape the lid end gaps first.
+1  Warm up 15 min. Paper test at both stops. Lid on, seams taped, P12 in, box sealed.
+2  Run A: sting only (no model). Run B: cube P04. Run C: sphere P05 (same frontal area,
+144 mm²). Run D: empty tunnel (speed only).
+3  Each run at 30, 40, ... 100 % duty, 3 repeats. Each point = 30 s off / 30 s on / 30 s off.
+4  reduce_bracketed.py gives drag (N) and v_dp (m/s) per point. Drag of the model = run
+B (or C) - (29 / 34) x run A at the same duty (with a model on, only 29 mm of the sting is
+in the flow, alone 34 mm).
+5  Cd = 2 F / (rho v² A) with A = 144 mm² = 1.44e-4 m²; rho from the BMP280 + NTC.
+• Expected (model): cube drag 1.40 mN at 4 m/s (307 HX711 counts); full speed 6.27 m/s
+best estimate (5.32-6.56); 5 m/s at about 77 % duty.
+• Uncertainty: with the BMP280 pair as the speed reference, Cd is about ±20 % (k = 2).
+Report it with that band.
+• Sphere: its drag is about the same as the sting's, so its Cd is less certain - more repeats
+help.
+• Store the sphere, pulley and bracket on the base (positions shown on page B2).
+
+=====PAGE 63
+PART E - FIRMWARE, TESTS, CALIBRATION
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 63
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+FINISHED - your ENR206 wind tunnel
+• Before every run: lid on and taped (2 long seams + 2 end gaps), M29 cover taped, cable holes and S2 / S3 hex-key holes sealed, paper slides at both overload stops, P12 plug in.
+• Switch-on order: SW1 OFF -> laptop USB in (ESP32 boots) -> knob to zero -> SW1 ON. Every drag point is an off / on / off bracket.
+• Reference: 01_START_HERE (report, calculations, build guide), 06_Electronics/ENR206_Wiring_Guide.pdf, 07_Firmware_and_Logger, 09_Build_Test_Calibrate.
+
+=====PAGE 64
+PARTS INDEX
+ENR206 desktop wind tunnel R3.2  |  assembly manual  |  page 64
+ALL DIMENSIONS IN MILLIMETRES (mm)   |   pictures rendered from design/tunnel_spec.json (R3.2) - the same geometry as the laser and print files   |   5 Nov 2026
+Parts index
+Every designed part, how many, how it is made and the step that uses it.
+ID
+Name
+Qty
+Made by
+Step
+M01
+Base segment A
+1
+laser, MDF
+A2
+M02
+Base segment B
+1
+laser, MDF
+A2
+M03
+Base segment C
+1
+laser, MDF
+A2
+M04
+Base splice plate
+2
+laser, MDF
+A2
+M05
+Flange 140 mm (settling / contraction)
+3
+laser, MDF
+A5-A7
+M06
+Inlet retainer frame
+1
+laser, MDF
+A13
+M07
+Settling chamber top / bottom
+2
+laser, MDF
+A5
+M08
+Settling chamber side
+2
+laser, MDF
+A5
+M09
+Straw corner stop
+4
+laser, MDF
+A6
+M10
+Contraction top / bottom
+2
+laser, MDF
+A7
+M11
+Contraction side
+2
+laser, MDF
+A7
+M12
+Flange 70 mm (test section joints)
+4
+laser, MDF
+A7-A9
+M13
+Test section floor
+1
+laser, ACRYLIC
+A8
+M14
+Test section side wall
+2
+laser, ACRYLIC
+A8
+M15
+Test section removable lid (window)
+1
+laser, ACRYLIC
+C1
+M16
+Diffuser top / bottom
+2
+laser, MDF
+A9
+M17
+Diffuser side
+2
+laser, MDF
+A9
+M18
+Flange 98.99 mm (diffuser exit)
+1
+laser, MDF
+A9
+M19
+Saddle - settling chamber
+1
+laser, MDF
+A4
+M20
+Saddle - test section
+2
+laser, MDF
+C7
+M21
+Saddle - diffuser
+1
+laser, MDF
+A4
+M22
+Saddle - fan
+1
+laser, MDF
+A4
+M23
+Control panel
+1
+laser, MDF
+C10 (HOLD)
+ID
+Name
+Qty
+Made by
+Step
+M24
+Sting rod Ø2 x 48 mm
+1
+bought / owned / hand-made
+C8
+M25
+Fan mounting plate
+1
+laser, MDF
+A10
+M28
+Balance box side
+2
+laser, MDF
+C7
+M29
+Balance box cover (-Y extension)
+1
+laser, MDF
+C8
+M30
+Balance box end plate
+2
+laser, MDF
+C7
+P03
+Load-cell pedestal (fixed end)
+1
+3D print, PLA
+C4
+P04
+Model A - cube 12 mm
+1
+3D print, PLA
+C8
+P05
+Model B - sphere Ø13.541 mm
+1
+3D print, PLA
+C8
+P06
+Probe port collar
+2
+3D print, PLA
+C3
+P07
+Lid screw block
+4
+3D print, PLA
+C1
+P08
+Sting clamp (cell free end)
+1
+3D print, PLA
+C5
+P09
+MPU6050 mount plate
+1
+3D print, PLA
+C9
+P10
+BMP280 tap pod (sealed)
+1
+3D print, PLA
+C2
+P11
+Control panel bracket
+2
+3D print, PLA
+C10
+P12
+Port plug for the Ø12 mm lid port
+1
+3D print, PLA
+C3
+P13
+Overload-stop frame
+1
+3D print, PLA
+C4
+P14
+Calibration pulley bracket
+1
+3D print, PLA
+E3
+P15
+Calibration pulley Ø24 mm
+1
+3D print, PLA
+E3
+R01
+Arctic P12 Pro fan (envelope)
+1
+bought / owned / hand-made
+A10
+R03
+Load cell 1 kg bar 80 x 12.7 x 12.7 mm (owned)
+1
+bought / owned / hand-made
+C5
+R19
+Straw pack 529 cells 6 x 38 mm
+1
+bought / owned / hand-made
+A12
+R20
+Mesh screen 150 x 150 mm
+2
+bought / owned / hand-made
+A13
+R22
+Rubber foot Ø15 x 6 mm
+12
+bought / owned / hand-made
+A3

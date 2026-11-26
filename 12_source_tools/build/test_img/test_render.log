@@ -1,0 +1,18 @@
+render t_tunnel
+  7.1 s
+render t_prerun
+render t_leak
+render t_pair
+<home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\manual\raster.py:124: RuntimeWarning: invalid value encountered in subtract
+  C = z0 - A * x0 - B * y0
+  15.2 s
+render t_balance
+render t_stops
+render t_cal
+render t_ntc
+render t_run_sting
+render t_run_cube
+render t_run_sphere
+chart t3_model
+wrote <home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\build\new_docs\ENR206_R3.2_3_Test_and_Calibration_Manual.pdf 20 pages
+-> <home>\Desktop\ENR206_Wind_Tunnel_R3_FINAL\99_Source_Files\build\new_docs\ENR206_R3.2_3_Test_and_Calibration_Manual.pdf 20 pages

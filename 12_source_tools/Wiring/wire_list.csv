@@ -1,0 +1,96 @@
+wire,alias,group,from,from_detail,to,to_detail,net,colour,kind,status,stock,qty,length_mm,stock_colour,header_pins,length_basis,literal_rule_stock,purpose,note
+W01,,12 V power path,J1.+ (centre),DC jack,PB B1,12V_RAW track,12V_RAW,red,lead,OK,silicone red,1,110,red,0,CAD positions (Manhattan),,12 V adapter positive to the fuse holder (12V_RAW track B1-B3),
+W02,,12 V power path,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was the inline-holder lead F1 OUT -> perfboard; F1 now sits in a PCB holder on the perfboard,number kept so other documents stay valid
+W03,,12 V power path,PB F4,12V_PROT track,SW1.COM,rocker switch,12V_PROT,red,lead,OK,silicone red,1,280,red,0,"route ""12 V: jack -> perfboard F1 / D1 -> switch""",,Master switch input,
+W04,,12 V power path,SW1.NO,rocker switch,PB H2,12V_SW track,12V_SW,red,lead,OK,silicone red,1,280,red,0,"route ""12 V: jack -> perfboard F1 / D1 -> switch""",,Master switch output,
+W05,,12 V power path,PB B15,12V_SW track,U7.VIN+,INA219,12V_SW,red,lead,OK,silicone red,1,200,red,0,CAD positions (Manhattan),,High-side shunt input (from switch),INA219 screw terminal VIN+
+W06,,12 V power path,PB Q1,12V_SW track,U2.IN+,LM2596 U2 (5V_AUX),12V_SW,red,lead,OK,silicone red,1,190,red,0,CAD positions (Manhattan),,Buck input,
+W07,,12 V power path,U7.VIN-,INA219,PB A20,12V_FAN track,12V_FAN,red,lead,OK,silicone red,1,190,red,0,CAD positions (Manhattan),,High-side shunt output (to fan +12 V),INA219 screw terminal VIN-
+W08,,12 V power path,J1.- (sleeve),DC jack,PB R2,GND track,GND,black,lead,OK,silicone black,1,80,black,0,CAD positions (Manhattan),,Adapter ground,
+W09,,12 V power path,PB R4,GND track,U2.IN-,LM2596 U2 (5V_AUX),GND,black,lead,OK,silicone black,1,180,black,0,CAD positions (Manhattan),,Common ground,
+W10,,12 V power path,FAN1.lead 1 (black),fan,J2.GND,fan header,GND,fan,plug,OK,own lead,0,170,fan lead,0,"route ""Fan -> perfboard J2""",,Fan plug pin 1 (black lead) onto J2,
+W11,,12 V power path,FAN1.lead 2 (yellow),fan,J2.+12V,fan header,12V_FAN,fan,plug,OK,own lead,0,170,fan lead,0,"route ""Fan -> perfboard J2""",,Fan plug pin 2 (yellow lead) onto J2,
+W12,,12 V power path,FAN1.lead 3 (green),fan,J2.TACH,fan header,FAN_TACH,fan,plug,OK,own lead,0,170,fan lead,0,"route ""Fan -> perfboard J2""",,Fan plug pin 3 (green lead) onto J2,
+W13,,12 V power path,FAN1.lead 4 (blue),fan,J2.PWM,fan header,FAN_PWM,fan,plug,OK,own lead,0,180,fan lead,0,"route ""Fan -> perfboard J2""",,Fan plug pin 4 (blue lead) onto J2,
+W14,,Breadboard rails and ESP32 power,U1.USB,ESP32,Laptop USB port,off-board,USB_5V,usb,cable,OK,USB cable,0,0,-,0,,,ESP32 power + serial (USB only),
+W15,,Breadboard rails and ESP32 power,U2.OUT+,LM2596 U2 (5V_AUX),BB bottom 5V rail,col 46,5V_AUX,orange,lead,OK,M-F 30 cm,1,200,any (net colour if left),1,CAD positions (Manhattan),,5 V auxiliary rail,
+W16,,Breadboard rails and ESP32 power,U2.OUT-,LM2596 U2 (5V_AUX),BB bottom GND rail,col 46,GND,black,lead,OK,M-F 30 cm,1,200,any (net colour if left),1,CAD positions (Manhattan),,Common ground,
+W17,FJ1,Breadboard rails and ESP32 power,BB f6,ESP32 3V3,BB top 3V3 rail,col 24,3V3,white,flat,OK,U-kit,1,76,kit colour,0,span 26.8 holes,,3.3 V regulator output (supplies 3.3 V sensors),"Flat wire laid BEFORE the ESP32: row f to col 24, then up"
+W18,,Breadboard rails and ESP32 power,BB a7,ESP32 GND,BB top GND rail,col 8,GND,black,jumper,OK,U-kit,1,8,kit colour,0,span 3.0 holes,,Common ground,
+W19,,Breadboard rails and ESP32 power,BB top GND rail,col 29,BB top GND rail,col 33,GND,black,jumper,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,Bridge over the mid-board rail break (fit always),
+W20,,Breadboard rails and ESP32 power,BB top 3V3 rail,col 29,BB top 3V3 rail,col 33,3V3,white,jumper,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,Bridge over the mid-board rail break (fit always),
+W21,,Breadboard rails and ESP32 power,BB bottom 5V rail,col 29,BB bottom 5V rail,col 33,5V_AUX,orange,jumper,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,Bridge over the mid-board rail break (fit always),
+W22,,Breadboard rails and ESP32 power,BB bottom GND rail,col 29,BB bottom GND rail,col 33,GND,black,jumper,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,Bridge over the mid-board rail break (fit always),
+W23,,Breadboard rails and ESP32 power,BB top GND rail,col 42,BB bottom GND rail,col 42,GND,black,jumper,OK,U-kit,1,51,kit colour,0,span 16.8 holes,,Joins top and bottom GND rails,
+W24,,Fan driver and tach,BB a13,ESP32 GPIO25,BB c43,R1.1,ESP_PWM,yellow,jumper,OK,M-M 20 cm,1,130,any (net colour if left),0,span 76 mm + arc,,Fan PWM 25 kHz (LEDC),
+W25,,Fan driver and tach,BB a46,Q1.E,BB top GND rail,col 46,GND,black,jumper,OK,U-kit,1,8,kit colour,0,span 2.8 holes,,Q1 emitter to ground,
+W26,,Fan driver and tach,PB G24,FAN_PWM track,BB a48,Q1.C,FAN_PWM,yellow,lead,OK,M-F 30 cm,1,240,any (net colour if left),1,CAD positions (Manhattan),,Fan PWM input to Q1 collector,
+W27,,Fan driver and tach,PB H24,FAN_TACH track,BB c50,R3.2,FAN_TACH,yellow,lead,OK,M-F 30 cm,1,230,any (net colour if left),1,CAD positions (Manhattan),,Fan tach to R3 pull-up / GPIO27,
+W28,,Fan driver and tach,PB R24,GND track,BB bottom GND rail,col 44,GND,black,lead,OK,M-F 30 cm,1,240,any (net colour if left),1,CAD positions (Manhattan),,Ground reference for fan PWM/tach - run it with them,
+W29,,Fan driver and tach,BB a11,ESP32 GPIO27,BB b50,R3.2,FAN_TACH,yellow,jumper,OK,M-M 20 cm,1,150,any (net colour if left),0,span 99 mm + arc,,Fan tach pulse input (PCNT/interrupt),
+W30,FJ2,I2C bus and 3.3 V sensors,BB g16,ESP32 GPIO21,BB e25,SDA bus,I2C_SDA_3V3,blue,flat,OK,U-kit,1,51,kit colour,0,span 13.0 holes,,I2C SDA,"Flat wire laid BEFORE the ESP32: row g to col 25, then up"
+W31,FJ3,I2C bus and 3.3 V sensors,BB h19,ESP32 GPIO22,BB e26,SCL bus,I2C_SCL_3V3,green,flat,OK,U-kit,1,51,kit colour,0,span 12.0 holes,,I2C SCL,"Flat wire laid BEFORE the ESP32: row h to col 26, then up"
+W32,,I2C bus and 3.3 V sensors,U5.VCC,BMP280 #1,BB top 3V3 rail,col 26,3V3,white,lead,OK,M-F 30 cm,2,500,any (net colour if left),0,"route ""BMP280 -> breadboard""",silicone red 510 mm,3.3 V,
+W33,,I2C bus and 3.3 V sensors,U5.GND,BMP280 #1,BB top GND rail,col 26,GND,black,lead,OK,M-F 30 cm,2,500,any (net colour if left),0,"route ""BMP280 -> breadboard""",silicone black 510 mm,Common ground,
+W34,,I2C bus and 3.3 V sensors,U5.SCL,BMP280 #1,BB b28,SCL bus (via L2),I2C_SCL_3V3,green,lead,OK,M-F 30 cm,2,500,any (net colour if left),0,"route ""BMP280 -> breadboard""",silicone black 510 mm + tape,I2C clock,R3.2: moved from a26 (a26 now holds link L2 = W95)
+W35,,I2C bus and 3.3 V sensors,U5.SDA,BMP280 #1,BB a25,SDA bus,I2C_SDA_3V3,blue,lead,OK,M-F 30 cm,2,490,any (net colour if left),0,"route ""BMP280 -> breadboard""",silicone red 500 mm + tape,I2C data,
+W36,,I2C bus and 3.3 V sensors,U5.CSB,BMP280 #1,U5.VCC,BMP280 #1,3V3,white,link,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,High = I2C mode,Solder on the back pads; raise / insulate this link (it crosses W37)
+W37,,I2C bus and 3.3 V sensors,U5.SDO,BMP280 #1,U5.GND,BMP280 #1,GND,black,link,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,Low = address 0x76,Solder on the back pads (address 0x76); crosses W36
+W38,,I2C bus and 3.3 V sensors,U7.VCC,INA219,BB top 3V3 rail,col 27,3V3,white,lead,OK,M-F 30 cm,1,210,any (net colour if left),0,CAD positions (Manhattan),,Logic supply 3.3 V,
+W39,,I2C bus and 3.3 V sensors,U7.GND,INA219,BB top GND rail,col 27,GND,black,lead,OK,M-F 30 cm,1,210,any (net colour if left),0,CAD positions (Manhattan),,Common ground,
+W40,,I2C bus and 3.3 V sensors,U7.SCL,INA219,BB b26,SCL bus,I2C_SCL_3V3,green,lead,OK,M-F 30 cm,1,210,any (net colour if left),0,CAD positions (Manhattan),,I2C clock,
+W41,,I2C bus and 3.3 V sensors,U7.SDA,INA219,BB b25,SDA bus,I2C_SDA_3V3,blue,lead,OK,M-F 30 cm,1,210,any (net colour if left),0,CAD positions (Manhattan),,I2C data,
+W42,,I2C bus and 3.3 V sensors,U6.VCC,MPU6050,BB top 3V3 rail,col 28,3V3,white,lead,OPTIONAL,M-F 30 cm,2,350,any (net colour if left),0,"route ""MPU6050 -> breadboard""",silicone red 360 mm,3.3 V,
+W43,,I2C bus and 3.3 V sensors,U6.GND,MPU6050,BB top GND rail,col 28,GND,black,lead,OPTIONAL,M-F 30 cm,2,350,any (net colour if left),0,"route ""MPU6050 -> breadboard""",silicone black 360 mm,Common ground,
+W44,,I2C bus and 3.3 V sensors,U6.SCL,MPU6050,BB c26,SCL bus,I2C_SCL_3V3,green,lead,OPTIONAL,M-F 30 cm,2,360,any (net colour if left),0,"route ""MPU6050 -> breadboard""",silicone black 370 mm + tape,I2C clock,
+W45,,I2C bus and 3.3 V sensors,U6.SDA,MPU6050,BB c25,SDA bus,I2C_SDA_3V3,blue,lead,OPTIONAL,M-F 30 cm,2,370,any (net colour if left),0,"route ""MPU6050 -> breadboard""",silicone red 380 mm + tape,I2C data,
+W46,,I2C bus and 3.3 V sensors,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was the MPU6050 AD0-GND link; the GY-521 pulls AD0 low on the module (0x68),number kept so other documents stay valid
+W47,,Level converter U3,BB d25,SDA bus,BB d36,level converter LV1,I2C_SDA_3V3,blue,jumper,OK,U-kit,1,51,kit colour,0,span 11.0 holes,,SDA 3.3 V side,
+W48,,Level converter U3,BB d26,SCL bus,BB d37,level converter LV2,I2C_SCL_3V3,green,jumper,OK,U-kit,1,51,kit colour,0,span 11.0 holes,,SCL 3.3 V side,
+W49,,Level converter U3,BB d38,level converter LV,BB top 3V3 rail,col 38,3V3,white,jumper,OK,U-kit,1,13,kit colour,0,span 4.8 holes,,Low-voltage reference 3.3 V,
+W50,,Level converter U3,BB d39,level converter GND,BB top GND rail,col 39,GND,black,jumper,OK,U-kit,1,15,kit colour,0,span 5.8 holes,,Common ground,
+W51,,Level converter U3,BB j38,level converter HV,BB bottom 5V rail,col 38,5V_AUX,orange,jumper,OK,U-kit,1,5,kit colour,0,span 2.0 holes,,High-voltage reference 5 V,
+W52,,Level converter U3,BB j39,level converter GND,BB bottom GND rail,col 39,GND,black,jumper,OK,U-kit,1,8,kit colour,0,span 3.0 holes,,Common ground,
+W53,,LCD (5 V side),DS1.GND,LCD,BB bottom GND rail,col 35,GND,black,lead,OK,M-F 30 cm,1,160,any (net colour if left),0,"route ""5 V / I2C -> LCD""",,Common ground,
+W54,,LCD (5 V side),DS1.VCC,LCD,BB bottom 5V rail,col 35,5V_AUX,orange,lead,OK,M-F 30 cm,1,160,any (net colour if left),0,"route ""5 V / I2C -> LCD""",,5 V supply,
+W55,,LCD (5 V side),DS1.SDA,LCD,BB i36,level converter HV1,LCD_SDA_5V,blue,lead,OK,M-F 30 cm,1,160,any (net colour if left),0,"route ""5 V / I2C -> LCD""",,I2C data 5 V side,
+W56,,LCD (5 V side),DS1.SCL,LCD,BB i37,level converter HV2,LCD_SCL_5V,green,lead,OK,M-F 30 cm,1,160,any (net colour if left),0,"route ""5 V / I2C -> LCD""",,I2C clock 5 V side,
+W57,,HX711 and load cell,BB a14,ESP32 GPIO33,BB d40,level converter LV3,HX_DT_3V3,purple,jumper,OK,M-M 20 cm,1,120,any (net colour if left),0,span 66 mm + arc,,HX711 DT (via converter),
+W58,,HX711 and load cell,BB a12,ESP32 GPIO26,BB d41,level converter LV4,HX_SCK_3V3,purple,jumper,OK,M-M 20 cm,1,130,any (net colour if left),0,span 74 mm + arc,,HX711 SCK (via converter),
+W59,,HX711 and load cell,U4.GND,HX711,BB bottom GND rail,col 40,GND,black,lead,OK,M-F 30 cm,1,190,any (net colour if left),0,"route ""HX711 -> breadboard""",,Common ground,
+W60,,HX711 and load cell,U4.DT (DOUT),HX711,BB i40,level converter HV3,HX_DT_5V,purple,lead,OK,M-F 30 cm,1,180,any (net colour if left),0,"route ""HX711 -> breadboard""",,Data out (5 V side of converter),
+W61,,HX711 and load cell,U4.SCK (PD_SCK),HX711,BB i41,level converter HV4,HX_SCK_5V,purple,lead,OK,M-F 30 cm,1,190,any (net colour if left),0,"route ""HX711 -> breadboard""",,Clock in (5 V side of converter),
+W62,,HX711 and load cell,U4.VCC,HX711,BB bottom 5V rail,col 40,5V_AUX,orange,lead,OK,M-F 30 cm,1,190,any (net colour if left),0,"route ""HX711 -> breadboard""",,Supply 5 V from 5V_AUX (higher bridge excitation),
+W63,,HX711 and load cell,LC1.Red (E+),load cell,U4.E+,HX711,CELL_E+,brown,cell,OK,own lead,0,170,cell lead,0,"route ""Load cell -> HX711""",,Excitation +,
+W64,,HX711 and load cell,LC1.Black (E-),load cell,U4.E-,HX711,CELL_E-,brown,cell,OK,own lead,0,170,cell lead,0,"route ""Load cell -> HX711""",,Excitation -,
+W65,,HX711 and load cell,LC1.Green (A+),load cell,U4.A+,HX711,CELL_A+,brown,cell,OK,own lead,0,170,cell lead,0,"route ""Load cell -> HX711""",,Signal +,
+W66,,HX711 and load cell,LC1.White (A-),load cell,U4.A-,HX711,CELL_A-,brown,cell,OK,own lead,0,170,cell lead,0,"route ""Load cell -> HX711""",,Signal -,
+W67,,Speed knob,BB a17,ESP32 GPIO34,BB b53,C3.1,POT_ADC,grey,jumper,OK,M-M 20 cm,1,150,any (net colour if left),0,span 91 mm + arc,,Knob ADC1_CH6 (input only),
+W68,,Speed knob,RV1.CCW end,speed knob,BB top GND rail,col 54,GND,black,lead,OK,M-M 20 cm,1,150,any (net colour if left),0,CAD positions (Manhattan); one end cut and soldered to the pot lug,,Knob fully anticlockwise = 0 V,
+W69,,Speed knob,RV1.Wiper,speed knob,BB c53,C3.1,POT_ADC,grey,lead,OK,M-M 20 cm,1,140,any (net colour if left),0,CAD positions (Manhattan); one end cut and soldered to the pot lug,,Speed demand 0-3.3 V,
+W70,,Speed knob,RV1.CW end,speed knob,BB top 3V3 rail,col 54,3V3,white,lead,OK,M-M 20 cm,1,150,any (net colour if left),0,CAD positions (Manhattan); one end cut and soldered to the pot lug,,Knob fully clockwise = 3.3 V,
+W71,,Ambient NTC,BB a16,ESP32 GPIO35,BB c56,C4.1 / R6.2,NTC_AMB,grey,jumper,OK,M-M 20 cm,1,160,any (net colour if left),0,span 102 mm + arc,,Ambient NTC ADC1_CH7 (input only),
+W72,,Ambient NTC,RT1.1,ambient NTC,BB d56,C4.1 / R6.2,NTC_AMB,grey,lead,OK,silicone red,1,460,red + grey tape,1,"route ""NTC probes -> breadboard""",,Ambient NTC,
+W73,,Ambient NTC,RT1.2,ambient NTC,BB top GND rail,col 58,GND,black,lead,OK,silicone black,1,460,black,1,"route ""NTC probes -> breadboard""",,Common ground,
+W74,,Heated probe (HOLD),BB a15,ESP32 GPIO32,BB c59,C5.1 / R9.1,NTC_HEAT,grey,jumper,HOLD,M-M 20 cm,1,170,any (net colour if left),0,span 112 mm + arc,,Heated-probe ADC1_CH4,
+W75,,Heated probe (HOLD),PB Q15,NTC_HEAT track,BB d59,C5.1 / R9.1,NTC_HEAT,grey,lead,HOLD,M-F 30 cm,1,200,any (net colour if left),1,CAD positions (Manhattan),,Divided heated-probe voltage to R9/C5 and GPIO32,
+W76,,Heated probe (HOLD),RT2.1,heated NTC,PB L10,HEAT_NODE track,HEAT_NODE,grey,lead,HOLD,silicone red,1,730,red + grey tape,0,"route ""NTC probes -> breadboard""",,Self-heated NTC,
+W77,,Heated probe (HOLD),RT2.2,heated NTC,PB R10,GND track,GND,black,lead,HOLD,silicone black,1,710,black,0,"route ""NTC probes -> breadboard""",,Common ground,
+W78,FJ4,Optional servo,BB i14,ESP32 GPIO18,BB e27,servo signal node,SERVO_3V3,yellow,flat,OPTIONAL,U-kit,1,51,kit colour,0,span 19.0 holes,,"Optional servo signal (3.3 V, direct)","Optional flat wire laid BEFORE the ESP32: row i to col 27, then up"
+W79,,Optional servo,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was servo node -> U8 LV1 (second level converter not bought),number kept so other documents stay valid
+W80,,Optional servo,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was U8 LV -> 3V3 rail (U8 not bought),number kept so other documents stay valid
+W81,,Optional servo,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was U8 GND (LV side) (U8 not bought),number kept so other documents stay valid
+W82,,Optional servo,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was U8 GND (HV side) (U8 not bought),number kept so other documents stay valid
+W83,,Optional servo,,,,,,,not used,NOT USED,none,0,0,,0,,,not used - was U8 HV -> 5V rail (U8 not bought),number kept so other documents stay valid
+W84,,Optional servo,U9.OUT+,LM2596 U9 (SG90 supply),PB O24,SERVO_5V_PWR track,5V_SERVO,orange,lead,OPTIONAL,silicone red,1,110,red,0,CAD positions (Manhattan),,Servo +5 V from U9 OUT+ (twisted pair with the next wire),
+W85,,Optional servo,U9.OUT-,LM2596 U9 (SG90 supply),PB P24,SERVO_GND track,GND,black,lead,OPTIONAL,silicone black,1,110,black,0,CAD positions (Manhattan),,Servo ground back to U9 OUT- (twisted pair),
+W86,,Optional servo,BB d27,servo signal node,PB N24,SERVO_SIG track,SERVO_3V3,yellow,lead,OPTIONAL,M-F 30 cm,1,270,any (net colour if left),1,CAD positions (Manhattan),,Servo signal: GPIO18 (3.3 V) straight to the J4 header,
+W87,,Optional servo,U2.IN+,LM2596 U2 (5V_AUX),U9.IN+,LM2596 U9 (SG90 supply),12V_SW,red,lead,OPTIONAL,silicone red,1,130,red,0,CAD positions (Manhattan),,U9 input: second wire on the U2 IN+ pad (switched 12 V),
+W88,,Optional servo,U2.IN-,LM2596 U2 (5V_AUX),U9.IN-,LM2596 U9 (SG90 supply),GND,black,lead,OPTIONAL,silicone black,1,130,black,0,CAD positions (Manhattan),,U9 input ground: second wire on the U2 IN- pad,
+W89,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.VCC,BMP280 #2,BB top 3V3 rail,col 34,3V3,white,lead,OK,M-F 30 cm,1,130,any (net colour if left),0,"route ""BMP280 #2 (balance box) -> breadboard""",,3.3 V,out through the M28 cable hole with the HX711 leads; Blu-Tack seal
+W90,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.GND,BMP280 #2,BB top GND rail,col 34,GND,black,lead,OK,M-F 30 cm,1,130,any (net colour if left),0,"route ""BMP280 #2 (balance box) -> breadboard""",,Common ground,out through the M28 cable hole with the HX711 leads
+W91,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.SCL,BMP280 #2,BB c28,SCL bus (via L2),I2C_SCL_3V3,green,lead,OK,M-F 30 cm,1,140,any (net colour if left),0,"route ""BMP280 #2 (balance box) -> breadboard""",,I2C clock,SCL bus on column 28 (link L2 = W95)
+W92,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.SDA,BMP280 #2,BB c36,level converter LV1,I2C_SDA_3V3,blue,lead,OK,M-F 30 cm,1,140,any (net colour if left),0,"route ""BMP280 #2 (balance box) -> breadboard""",,I2C data,"SDA strip of U3 LV1, joined to column 25 by W47 (column 24 lies under FJ1)"
+W93,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.CSB,BMP280 #2,U10.VCC,BMP280 #2,3V3,white,link,OK,U-kit,1,10,kit colour,0,span 4.0 holes,,High = I2C mode,"Solder on the back pads (I2C mode); runs beside W94, no crossing"
+W94,,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",U10.SDO,BMP280 #2,U10.VCC,BMP280 #2,3V3,white,link,OK,U-kit,1,13,kit colour,0,span 5.0 holes,,High = address 0x77,Solder on the back pads: SDO high = address 0x77 (U5: SDO-GND = 0x76)
+W95,L2,"BMP280 #2 (U10, 0x77) - airspeed pair, R3.2",BB a26,SCL bus,BB a28,SCL bus (via L2),I2C_SCL_3V3,green,jumper,OK,U-kit,1,5,kit colour,0,span 2.0 holes,,SCL bus extension: column 26 -> column 28 (hops over a27),U-kit link; makes room for W34 (b28) and W91 (c28)

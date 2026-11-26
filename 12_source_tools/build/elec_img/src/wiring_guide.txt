@@ -1,0 +1,3679 @@
+
+=====PAGE 1
+ENR206 Wind Tunnel
+Wiring guide for the breadboard build
+R3.2 final purchased parts  |  37 parts  |  128 CSV pins  |  88 physical wires (W01-W95, 7 numbers not used)  |  4 flat wires under the ESP32
+How to read this guide
+1
+Page 2 the whole system on one page: power path and every signal into the ESP32.
+2
+Module pages one part at a time. Every pin is listed in the order it sits on the part, with the wire that leaves it,
+where it plugs in, and what it does.
+3
+Breadboard page where every leg and wire end goes. A hole is column + row, e.g. c43 = column 43, row c.
+4
+Wire table one row per physical wire, W01 to W95, grouped by subsystem, with the stock item to use (jumper,
+U-kit, silicone) and its length. Tick them off as you go.
+5
+Last page bring-up checklist: meter checks before power, then the expected readings.
+Breadboard basics
+- Holes a-e in one column are joined; holes f-j in one column are joined. The centre gap separates them.
+- Rails: top pair = 3V3 (inner, +) and GND (outer, -); bottom pair = 5V (inner, +) and GND (outer, -).
+- Rails are assumed split at mid-board (between col 31 and 32). Fit the four bridge wires anyway.
+Wire colours
+red
++12 V nets (12V_RAW, 12V_FUSED, 12V_SW, 12V_FAN)
+orange
+5V_AUX (LM2596 output)
+white
+3V3 (ESP32 3.3 V pin)
+black
+GND (one common ground)
+yellow
+Fan PWM / tach (and optional servo signal)
+blue
+I2C SDA (3.3 V and LCD 5 V side)
+green
+I2C SCL (3.3 V and LCD 5 V side)
+purple
+HX711 DT / SCK
+grey
+Analog: knob, NTC, heated probe
+brown
+Load-cell bridge (use the cell's own leads)
+Drawing colours are a net key. Real wires: silicone is red/black only (signals tape-coded), U-kit colours follow the kit length code,
+jumpers are M-F 30 cm / M-M 20 cm only (no F-F) - see the Stock column.
+Status labels
+HOLD
+Do not build yet: the heated probe (bead power rating unknown). Everything else uses the
+frozen R3.2 parts - still check the pin order printed on YOUR part before wiring.
+OPTIONAL
+Only if that feature is fitted (servo, MPU6050). Drawn dashed.
+DNP
+Do not populate. Holes are reserved for the I2C pull-ups R4/R5 (3.3 V side) and R10/R11
+(LCD 5 V side); fit only if the I2C scan fails.
+No label = OK, wire it.
+Safety - read before you plug anything in
+1
+Set the LM2596 output to 5.00 V with a meter BEFORE connecting anything to it.
+2
+The ESP32 is powered from the laptop USB only. Leave its VIN pin empty - never 5V_AUX.
+3
+Never put 5 V or 12 V on an ESP32 GPIO. The 5 V LCD and HX711 talk only through the level
+converter; the optional servo takes the 3.3 V GPIO18 signal directly.
+4
+12 V stays on the perfboard, behind F1 (1 A fuse in its PCB holder), D1 (1N5822 reverse-polarity
+diode) and SW1 (rocker). SW1 is the hardware stop for fan and 5 V rails.
+5
+If USB or the firmware stops, the fan runs at FULL speed - this is NOT a safe state. Keep fingers
+and loose wires clear; SW1 is the stop.
+6
+One common ground: perfboard GND, both breadboard GND rails and the ESP32 GND are all
+joined.
+Contents
+1
+Cover, how to read, safety
+2
+System block diagram
+3-16
+Module pages: every pin, every wire
+17-18
+Breadboard layout and 12 V perfboard
+19-23
+Wire table (one row per wire, with stock)
+24
+Wire stock budget (PASS / FAIL)
+25-26
+BOM / ref / simulation / CAD cross-reference
+27
+Bring-up checklist
+Sources: design/electrical_connections.csv (pins, nets, status), design/ELECTRICAL_NOTES.md, design/tunnel_spec.json (CAD positions). Regenerate with Wiring/make_wiring_guide.py.
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Cover
+Page 1 of 27
+
+=====PAGE 2
+System block diagram
+Power path on top (12 V side, perfboard). Signals below, all into the ESP32. Labels are the net names used everywhere in this guide.
+12 V adapter
+regulated, 2 A
+J1 DC jack
+centre +
+F1 fuse 1 A
+PCB holder
+D1 1N5822
+reverse block
+SW1 KCD1-101
+hardware OFF
+U7 INA219
+shunt 0.1 ohm, 0x40
+FAN1 on J2
+Arctic P12 Pro, 12 V 0.33 A
+12V_RAW
+12V_FUSED
+12V_PROT
+12V_SW
+12V_FAN
+C1 100 uF
+at J2, 12V_SW to GND
+U2 LM2596
+5V_AUX, set 5.00 V
+12V_SW to heated probe (HOLD) and LM2596 U9, SG90 supply (OPTIONAL)
+5V_AUX
+5V_AUX: LCD, HX711, U3 HV
+U1 ESP32 DevKit V1
+classic WROOM-32, 30-pin
+Laptop USB
+USB_5V
+GPIO21 SDA
+GPIO22 SCL
+3V3 out
+GPIO34 knob
+GPIO35 NTC
+GPIO32 heated
+GPIO25 PWM
+GPIO27 TACH
+GPIO21/22 I2C
+GPIO33 HX DT
+GPIO26 HX SCK
+GPIO18 servo
+U5 + U10 BMP280 pair
+0x76 / 0x77: p, T, airspeed dp
+U7 INA219 (logic)
+0x40, fan power
+U6 MPU6050
+0x68, fan vibration
+OPTIONAL
+I2C_SDA_3V3
+I2C_SCL_3V3
+3V3 to sensors
+RV1 knob + C3
+10k pot, 100 nF
+POT_ADC
+R6 + RT1 + C4
+ambient NTC divider
+NTC_AMB
+R7 RT2 R8 R9 C5
+heated probe divider
+HOLD
+NTC_HEAT
+R1 + Q1 + R2
+open-collector driver
+ESP_PWM
+FAN_PWM
+R3 10k to 3V3
+tach pull-up
+FAN_TACH
+FAN_TACH
+U3 level converter
+ch1-2 I2C, ch3-4 HX711
+HX_DT_3V3
+HX_SCK_3V3
+DS1 LCD JHD162A
+MH backpack 0x27 / 0x3F, 5 V
+LCD_SDA/SCL_5V
+U4 HX711
+5 V, inside the balance box
+HX_*_5V
+LC1 load cell 1 kg
+red E+ black E- green A+ white A-
+U9 LM2596
+SG90 supply, 5.0 V
+OPTIONAL
+SERVO_3V3 (GPIO18, 3.3 V direct)
+J4 SG90 servo
+signal 3.3 V: bench-check
+OPTIONAL
+5V_SERVO
+Never join 5V_AUX to the ESP32 VIN pin. Common GND everywhere (not drawn).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+System
+Page 2 of 27
+
+=====PAGE 3
+Power entry: J1, F1, D1, SW1, C1
+Adapter -> jack -> 1 A fuse in a PCB 5x20 holder with lid ON the perfboard -> D1 1N5822 (reverse-polarity block, ~0.4 V) -> rocker switch -> 12V_SW. All of this stays off the breadboard.
+J1
+DC barrel jack to screw terminal (female)  |  5.5 x 2.1 mm centre-positive
+CAD: R10 DC jack screw-terminal adapter  (X, Y, Z = 657, 80, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Screw terminals
++ (centre)
+W01
+PB B1
+12V_RAW track  |  silicone red 110 mm
+1 A fuse (PCB holder) IN
+12V_RAW
+12 V adapter positive
+Adapter: RIVER FOX 12 V / 2 A, 5.5 x 2.1 mm. Check centre-positive with a meter
+before connecting (D1 blocks a reversed adapter).
+- (sleeve)
+W08
+PB R2
+GND track  |  silicone black 80 mm
+common GND
+GND
+Adapter ground
+F1
+Glass fuse in a PCB 5x20 fuse holder with lid (on the 5x7 cm perfboard)  |  1 A 5 x 20 mm
+CAD: R11 PCB fuse holder 5x20 with lid  (X, Y, Z = 602.2, 115.3, 12.6 mm)
+PCB holder pins, perfboard B3 / B12 (either way round)
+IN
+leg
+Perfboard hole B3
+shares with: 12V_RAW track, W01 to J1.+ (centre)
+DC jack + (centre)
+12V_RAW
+Fuse input
+PCB 5x20 holder with lid on the perfboard (perfboard pins B3 / B12; CAD X
+602.2-629.2, Y 115.3-124.8, Z 12.6 (body 27 x 9.5 x 14)). 3 fuses bought: 1 fitted + 2
+spares. Write down the end-cap marking (F1A or T1A).
+OUT
+leg
+Perfboard hole B12
+shares with: 12V_FUSED track, D1.Anode
+D1.Anode
+12V_FUSED
+Fuse output
+D1
+Schottky diode (reverse-polarity protection)  |  1N5822 3 A 40 V axial
+CAD: D1 Schottky 1N5822 reverse-polarity  (X, Y, Z = 607.1, 107.2, 12.6 mm)
+Leads - band = cathode (K)
+Anode
+leg
+Perfboard hole F12
+shares with: 12V_FUSED track, 1 A fuse (PCB holder) OUT
+1 A fuse (PCB holder) OUT
+12V_FUSED
+From fuse
+Blocks a reversed adapter; ~0.4 V drop. Axial on the perfboard F12 / F6 (CAD X
+607.1-616.6, Y 107.2-112.5, Z 12.6 (body 9.5 x 5.3 x 5.3)). Leads ~1.3 mm: open
+the two holes if they do not fit.
+Cathode (band)
+leg
+Perfboard hole F6
+shares with: 12V_PROT track, W03 to SW1.COM
+rocker switch COM
+12V_PROT
+To switch
+SW1
+Rocker switch SPST  |  KCD1-101
+CAD: R09 Power switch  (X, Y, Z = 440, 127, 50 mm)
+Tabs (SPST, either way round)
+COM
+W03
+PB F4
+12V_PROT track  |  silicone red 280 mm
+D1.Cathode (band)
+12V_PROT
+Master switch input
+Hardware OFF for fan, 5 V rail and the optional servo supply. ESP32 stays on USB.
+Confirm the DC rating on the switch body.
+NO
+W04
+PB H2
+12V_SW track  |  silicone red 280 mm
+C1.+, R7.1, LM2596 U2 (5V_AUX) IN+ +2 more
+12V_SW
+Master switch output
+C1
+Electrolytic capacitor  |  Rubycon 100 uF 25 V
+CAD: C1 100 uF 25 V Rubycon  (X, Y, Z = 578, 86, 12.6 mm)
+Leads - observe polarity
++
+leg
+Perfboard hole H16
+shares with: 12V_SW track, R7.1, W04 to SW1.NO, W05 to...
+R7.1, rocker switch NO, LM2596 U2 (5V_AUX) IN+
++2 more
+12V_SW
+12 V bulk decoupling near fan header
+Observe polarity (stripe = -)
+-
+leg
+Perfboard hole H17
+shares with: GND track, fan header GND, W08 to J1.- (sleev...
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 3 of 27
+
+=====PAGE 4
+LM2596 U2 (5V_AUX) and INA219 fan-power monitor
+LM2596 U2 makes 5V_AUX (2 bought: U2 = 5V_AUX, U9 = optional SG90 supply). Set U2 to 5.00 V before connecting loads. INA219 measures fan power only.
+U2
+LM2596 buck module U2 - 5V_AUX (1 of 2 bought)  |  LM2596S-ADJ
+CAD: R12 LM2596 buck module  (X, Y, Z = 520, 98, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Input pads
+IN+
+W06
+PB Q1
+12V_SW track  |  silicone red 190 mm
+W87
+U9.IN+
+LM2596 U9 (SG90 supply)  |  silicone red 130 mm
+C1.+, R7.1, rocker switch NO +2 more
+12V_SW
+Buck input
+Set output to 5.00 V with a meter BEFORE connecting loads
+IN-
+W09
+PB R4
+GND track  |  silicone black 180 mm
+W88
+U9.IN-
+LM2596 U9 (SG90 supply)  |  silicone black 130 mm
+on module
+on the module: joined to OUT-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Common ground
+Output pads
+OUT+
+W15
+BB bottom 5V rail
+col 46  |  M-F 30 cm
+LCD, HX711, U3 HV (bottom rail)
+5V_AUX
+5 V auxiliary rail
+Feeds LCD backpack / HX711 / converter HV side (not the servo: LM2596 U9 is the
+optional SG90 supply)
+OUT-
+W16
+BB bottom GND rail
+col 46  |  M-F 30 cm
+on module
+on the module: joined to IN-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Common ground
+U7
+INA219 current/power module (CJMCU-219)  |  INA219 + 0.1 ohm shunt (R100)
+CAD: R13 INA219 module  (X, Y, Z = 462, 100, 3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header + screw terminal (follow silkscreen)
+VCC
+W38
+BB top 3V3 rail
+col 27  |  M-F 30 cm
+ESP32 3V3 (top rail)
+3V3
+Logic supply 3.3 V
+I2C address 0x40 (A0=A1=GND default)
+GND
+W39
+BB top GND rail
+col 27  |  M-F 30 cm
+common GND
+GND
+Common ground
+SCL
+W40
+BB b26
+SCL bus  |  M-F 30 cm
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W41
+BB b25
+SDA bus  |  M-F 30 cm
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+VIN-
+W07
+PB A20
+12V_FAN track  |  silicone red 190 mm
+fan header +12V
+12V_FAN
+High-side shunt output (to fan +12 V)
+VIN+
+W05
+PB B15
+12V_SW track  |  silicone red 200 mm
+C1.+, R7.1, rocker switch NO +2 more
+12V_SW
+High-side shunt input (from switch)
+Fan branch only so power = fan power
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 4 of 27
+
+=====PAGE 5
+Fan (FAN1) and its 4-pin header J2
+J2 is a 1 x 4 male header soldered on the 12 V perfboard; the fan plug pushes onto it (key/ridge toward pin 1 side).
+J2
+Fan header (4-pin male strip)  |  2.54 mm 1x4
+CAD: J2 Fan header 1x4  (X, Y, Z = 593, 86, 12.6 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+1 x 4 male header
+GND
+leg
+Perfboard hole E19
+shares with: GND track, C1.-, W08 to J1.- (sleeve), W09 to...
+W10
+FAN1.lead 1 (black)
+fan  |  fan cable
+common GND
+GND
+Fan ground (black)
+Standard 4-pin PWM fan pinout; confirm keyed plug orientation
++12V
+leg
+Perfboard hole E20
+shares with: 12V_FAN track, W07 to U7.VIN-
+W11
+FAN1.lead 2 (yellow)
+fan  |  fan cable
+INA219 VIN-
+12V_FAN
+Fan supply (yellow on most fans)
+Do not PWM this line
+TACH
+leg
+Perfboard hole E21
+shares with: FAN_TACH track, W27 to R3.2
+W12
+FAN1.lead 3 (green)
+fan  |  fan cable
+ESP32 GPIO27, R3.2
+FAN_TACH
+Open-collector tach output (green)
+PPR assumed 2 until measured
+PWM
+leg
+Perfboard hole E22
+shares with: FAN_PWM track, W26 to Q1.C
+W13
+FAN1.lead 4 (blue)
+fan  |  fan cable
+Q1.C
+FAN_PWM
+25 kHz PWM control input (blue)
+Fan has internal pull-up; Q1 sinks it
+FAN1
+Arctic P12 Pro 120 mm PWM fan  |  ACFAN00305A 12 V 0.33 A
+CAD: R01 Fan P12 Pro  (X, Y, Z = 567.37, 0, 120 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Fan 4-pin plug (keyed)
+lead 1 (black)
+W10
+J2.GND
+fan header  |  fan cable
+common GND
+GND
+Plugs onto J2
+lead 2 (yellow)
+W11
+J2.+12V
+fan header  |  fan cable
+fan header +12V, INA219 VIN-
+12V_FAN
+Plugs onto J2
+lead 3 (green)
+W12
+J2.TACH
+fan header  |  fan cable
+ESP32 GPIO27, fan header TACH, R3.2
+FAN_TACH
+Plugs onto J2
+lead 4 (blue)
+W13
+J2.PWM
+fan header  |  fan cable
+fan header PWM, Q1.C
+FAN_PWM
+Plugs onto J2
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 5 of 27
+
+=====PAGE 6
+Fan PWM driver Q1 (R1, R2) and tach pull-up R3
+2N2222A from ALJ, pinout E-B-C: flat face towards you, legs down: E, B, C. Q1 only pulls the fan PWM pin low (duty inverted); R3 pulls tach up to 3.3 V.
+Q1
+NPN transistor  |  2N2222A TO-92 (ALJ, E-B-C)
+CAD: Q1 2N2222 TO-92  (X, Y, Z = 382, 92, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+TO-92 (ALJ 2N2222A, E-B-C): flat face toward you, legs down
+E
+leg
+Breadboard hole c46
+shares with: W25 to BB top GND rail
+common GND
+GND
+Emitter to ground
+ALJ 2N2222A pinout E-B-C: flat face toward you, legs down: E, B, C. Confirm B with
+the meter diode test.
+B
+leg
+Breadboard hole c47
+shares with: R1.2, R2.1
+R1.2, R2.1
+Q1_BASE
+Base
+C
+leg
+Breadboard hole c48
+shares with: W26 to PB G24
+fan header PWM
+FAN_PWM
+Collector sinks fan PWM pin (open collector)
+Inverts: GPIO HIGH = fan PWM LOW
+R1
+Resistor, metal film  |  1 k
+CAD: R1 Resistor 1k  (X, Y, Z = 390, 92, 12.5 mm)
+1
+leg
+Breadboard hole b43
+shares with: W24 to ESP32 GPIO25
+ESP32 GPIO25
+ESP_PWM
+Base series resistor
+2
+leg
+Breadboard hole b47
+shares with: Q1.B, R2.1
+Q1.B, R2.1
+Q1_BASE
+Q1 base drive
+R2
+Resistor, metal film  |  10 k
+CAD: R2 Resistor 10k  (X, Y, Z = 390, 98, 12.5 mm)
+1
+leg
+Breadboard hole a47
+shares with: R1.2, Q1.B
+Q1.B, R1.2
+Q1_BASE
+Base pull-down (Q1 off during boot)
+2
+leg
+Top rail GND (-), col 47
+leg straight into the rail
+common GND
+GND
+Common ground
+R3
+Resistor, metal film  |  10 k
+CAD: R3 Resistor 10k  (X, Y, Z = 400, 92, 12.5 mm)
+1
+leg
+Top rail 3V3 (+), col 50
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+Tach pull-up to 3.3 V (never 5/12 V)
+2
+leg
+Breadboard hole a50
+shares with: W27 to PB H24, W29 to ESP32 GPIO27
+ESP32 GPIO27, fan header TACH
+FAN_TACH
+Fan tach pulses to GPIO27
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 6 of 27
+
+=====PAGE 7
+ESP32 DevKit V1 (U1): every header pin
+Owned DevKit V1, 30-pin, micro-USB (classic WROOM-32). Laptop USB only. Check the silkscreen against this map.
+Top header - breadboard row b, cols 6-20
+PIN
+WIRE
+GOES TO
+REACHES / DOES
+VIN
+hole b6
+not used
+Leave EMPTY - never connect 5V_AUX here
+GND
+hole b7
+W18
+a7 -> BB top GND rail
+col 8
+common GND
+Common ground
+D13
+hole b8
+not used
+not used
+D12
+hole b9
+not used
+not used
+D14
+hole b10
+not used
+not used
+GPIO27
+hole b11
+W29
+a11 -> BB b50
+R3.2
+fan header TACH, R3.2
+Fan tach pulse input (PCNT/interrupt)
+GPIO26
+hole b12
+W58
+a12 -> BB d41
+level converter LV4
+level converter LV4
+HX711 SCK (via converter)
+GPIO25
+hole b13
+W24
+a13 -> BB c43
+R1.1
+R1.1
+Fan PWM 25 kHz (LEDC)
+GPIO33
+hole b14
+W57
+a14 -> BB d40
+level converter LV3
+level converter LV3
+HX711 DT (via converter)
+GPIO32
+hole b15
+W74
+a15 -> BB c59
+C5.1 / R9.1
+C5.1, R8.2, R9.1
+Heated-probe ADC1_CH4
+GPIO35
+hole b16
+W71
+a16 -> BB c56
+C4.1 / R6.2
+C4.1, R6.2, RT1.1
+Ambient NTC ADC1_CH7 (input only)
+GPIO34
+hole b17
+W67
+a17 -> BB b53
+C3.1
+C3.1, RV1.Wiper
+Knob ADC1_CH6 (input only)
+VN
+hole b18
+not used
+not used
+VP
+hole b19
+not used
+not used
+EN
+hole b20
+not used
+not used
+Bottom header - breadboard row j, cols 6-20
+PIN
+WIRE
+GOES TO
+REACHES / DOES
+3V3
+hole j6
+W17 FJ1
+f6 -> BB top 3V3 rail
+col 24
+all 3.3 V parts (top rail)
+3.3 V regulator output (supplies 3.3 V sensors)
+GND
+hole j7
+not used
+Second GND pin - not needed
+D15
+hole j8
+not used
+not used
+D2
+hole j9
+not used
+not used
+D4
+hole j10
+not used
+not used
+RX2
+hole j11
+not used
+not used
+TX2
+hole j12
+not used
+not used
+D5
+hole j13
+not used
+not used
+GPIO18
+hole j14
+W78 FJ4
+i14 -> BB e27
+servo signal node
+SG90 servo Orange
+Optional servo signal (3.3 V, direct)
+D19
+hole j15
+not used
+not used
+GPIO21
+hole j16
+W30 FJ2
+g16 -> BB e25
+SDA bus
+level converter LV1, BMP280 #1 SDA, MPU6050 SDA...
+I2C SDA
+RX0
+hole j17
+not used
+not used
+TX0
+hole j18
+not used
+not used
+GPIO22
+hole j19
+W31 FJ3
+h19 -> BB e26
+SCL bus
+level converter LV2, BMP280 #1 SCL, MPU6050 SCL...
+I2C SCL
+D23
+hole j20
+not used
+not used
+USB connector
+W14
+Laptop USB port: power + serial. This is the ONLY supply for the ESP32.
+- Top header pins sit in row b; each has ONE free hole in row a (the ESP32 covers rows c-i). Bottom header pins sit in row j and have NO free hole.
+- So 3V3, GPIO21, GPIO22 (and optional GPIO18) leave the bottom header through flat wires FJ1-FJ4 (22 AWG solid U-kit pieces, re-bent into an L) laid under the board BEFORE it is pushed in.
+- VIN is left empty. Never feed 5V_AUX or USB 5 V into it. GPIO34/35 are input-only (fine for the knob and NTC).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 7 of 27
+
+=====PAGE 8
+Level converter U3 and the I2C pull-ups
+Measure the row spacing first: LV pins always row e; HV pins row g if the rows are 0.4 in apart, row h if 0.5 in. Ch 1-2 = LCD I2C, ch 3-4 = HX711.
+U3
+4-channel bidirectional logic level converter, 10 k pull-ups (one board)  |  BSS138 4-ch
+CAD: R16 Logic level converter BSS138 4-ch  (X, Y, Z = 360, 65, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+LV side (3.3 V) - row e, cols 36-41
+LV1
+leg
+Breadboard hole e36
+shares with: R4.2, W47 to SDA bus, W92 to U10.SDA
+ESP32 GPIO21, BMP280 #1 SDA, MPU6050 SDA +2
+more
+I2C_SDA_3V3
+SDA 3.3 V side
+LV2
+leg
+Breadboard hole e37
+shares with: R5.2, W48 to SCL bus
+ESP32 GPIO22, BMP280 #1 SCL, MPU6050 SCL +2
+more
+I2C_SCL_3V3
+SCL 3.3 V side
+LV
+leg
+Breadboard hole e38
+shares with: W49 to BB top 3V3 rail
+ESP32 3V3 (top rail)
+3V3
+Low-voltage reference 3.3 V
+Measure the pin-row spacing (0.4 or 0.5 in) before plugging it into the breadboard
+GND
+leg
+Breadboard hole e39
+shares with: W50 to BB top GND rail
+common GND
+GND
+Common ground
+Both GND pins to common ground
+LV3
+leg
+Breadboard hole e40
+shares with: W57 to ESP32 GPIO33
+ESP32 GPIO33
+HX_DT_3V3
+HX711 DT 3.3 V side
+LV4
+leg
+Breadboard hole e41
+shares with: W58 to ESP32 GPIO26
+ESP32 GPIO26
+HX_SCK_3V3
+HX711 SCK 3.3 V side
+HV side (5 V) - row g (rows 0.4 in apart) or row h (0.5 in apart)
+HV1
+leg
+Breadboard hole g36
+shares with: R10.2, W55 to DS1.SDA
+LCD SDA
+LCD_SDA_5V
+SDA 5 V side (LCD)
+HV2
+leg
+Breadboard hole g37
+shares with: R11.2, W56 to DS1.SCL
+LCD SCL
+LCD_SCL_5V
+SCL 5 V side (LCD)
+HV
+leg
+Breadboard hole g38
+shares with: W51 to BB bottom 5V rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+High-voltage reference 5 V
+GND
+leg
+Breadboard hole g39
+shares with: W52 to BB bottom GND rail
+common GND
+GND
+Common ground
+HV3
+leg
+Breadboard hole g40
+shares with: W60 to U4.DT (DOUT)
+HX711 DT (DOUT)
+HX_DT_5V
+HX711 DT 5 V side
+HV4
+leg
+Breadboard hole g41
+shares with: W61 to U4.SCK (PD_SCK)
+HX711 SCK (PD_SCK)
+HX_SCK_5V
+HX711 SCK 5 V side
+R4
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Top rail 3V3 (+), col 35
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+I2C SDA pull-up - fit only if modules lack pull-ups
+Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7
+k x4 bought: R7 + spares
+2
+leg
+Breadboard hole a36
+shares with: level converter LV1, W47 to SDA bus, W92 to U...
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +3 more
+I2C_SDA_3V3
+I2C data, 3.3 V side
+R5
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Top rail 3V3 (+), col 36
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+I2C SCL pull-up - fit only if modules lack pull-ups
+Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7
+k x4 bought: R7 + spares
+2
+leg
+Breadboard hole a37
+shares with: level converter LV2, W48 to SCL bus
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +3 more
+I2C_SCL_3V3
+I2C clock, 3.3 V side
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 8 of 27
+
+=====PAGE 9
+LCD (DS1) and its 5 V-side pull-ups R10/R11
+JHD162A + black MH PCF8574 backpack (0x27 or 0x3F) at 5 V behind U3 ch 1-2. The backpack has pull-ups: R10/R11 stay off. 100 kHz.
+DS1
+16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned)  |  JHD162A + PCF8574 (0x27 / 0x3F)
+CAD: R07 LCD 1602 + I2C backpack  (X, Y, Z = 290, 102, 55 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+I2C backpack header
+GND
+W53
+BB bottom GND rail
+col 35  |  M-F 30 cm
+common GND
+GND
+Common ground
+Backpack has its own I2C pull-ups (R10/R11 stay off). Address 0x27 (PCF8574) or
+0x3F (PCF8574A): firmware scans both.
+VCC
+W54
+BB bottom 5V rail
+col 35  |  M-F 30 cm
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+5 V supply
+SDA
+W55
+BB i36
+level converter HV1  |  M-F 30 cm
+level converter HV1
+LCD_SDA_5V
+I2C data 5 V side
+SCL
+W56
+BB i37
+level converter HV2  |  M-F 30 cm
+level converter HV2
+LCD_SCL_5V
+I2C clock 5 V side
+R10
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Bottom rail 5V (+), col 34
+leg straight into the rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+LCD-side SDA pull-up to 5 V - fit ONLY if the LCD backpack has no
+pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7)
+DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave
+off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+2
+leg
+Breadboard hole j36
+shares with: level converter HV1, W55 to DS1.SDA
+LCD SDA, level converter HV1
+LCD_SDA_5V
+LCD I2C data, 5 V side
+R11
+Resistor, metal film  |  4.7 k (DNP)
+DNP
+CAD: optional / DNP - not modelled
+1
+leg
+Bottom rail 5V (+), col 36
+leg straight into the rail
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+LCD-side SCL pull-up to 5 V - fit ONLY if the LCD backpack has no
+pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7)
+DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave
+off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+2
+leg
+Breadboard hole j37
+shares with: level converter HV2, W56 to DS1.SCL
+LCD SCL, level converter HV2
+LCD_SCL_5V
+LCD I2C clock, 5 V side
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 9 of 27
+
+=====PAGE 10
+Speed knob: RV1 and C3
+Knob gives 0-3.3 V on GPIO34 (ADC1). The fan stays off until the knob has been turned to zero once (interlock).
+RV1
+Rotary potentiometer (speed knob)  |  10 k pot
+CAD: R08 Speed knob  (X, Y, Z = 400, 117, 50 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Pins, shaft toward you
+CCW end
+W68
+BB top GND rail
+col 54  |  M-M 20 cm (cut 1 end)
+common GND
+GND
+Knob fully anticlockwise = 0 V
+Linear (B10K) taper expected - check the marking
+Wiper
+W69
+BB c53
+C3.1  |  M-M 20 cm (cut 1 end)
+ESP32 GPIO34, C3.1
+POT_ADC
+Speed demand 0-3.3 V
+CW end
+W70
+BB top 3V3 rail
+col 54  |  M-M 20 cm (cut 1 end)
+ESP32 3V3 (top rail)
+3V3
+Knob fully clockwise = 3.3 V
+C3
+Ceramic capacitor (Murata)  |  100 nF (0.1 uF)
+CAD: C3 100 nF  (X, Y, Z = 410, 92, 12.5 mm)
+1
+leg
+Breadboard hole a53
+shares with: W67 to ESP32 GPIO34, W69 to RV1.Wiper
+ESP32 GPIO34, RV1.Wiper
+POT_ADC
+Knob ADC filter
+2
+leg
+Top rail GND (-), col 53
+leg straight into the rail
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 10 of 27
+
+=====PAGE 11
+BMP280 #1 (U5) and MPU6050 (U6) on the 3.3 V I2C bus
+BMP280 #1 in the sealed P10 pod over the settling-chamber static tap. CSB-VCC and SDO-GND links on the back pads cross, so raise / insulate one (I2C, 0x76). GY-521: AD0 low on the module (0x68), no wire. U5 keeps its I2C pull-ups
+U5
+BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)  |  BMP280
+CAD: R14 BMP280 module  (X, Y, Z = 41.5, 78, 114.25 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W32
+BB top 3V3 rail
+col 26  |  2x M-F 30 cm chained
+W36
+U5.CSB
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+R3.2: in the sealed P10 pod over the settling-chamber static tap (X 57); p and T for
+air density + first half of the airspeed pair
+GND
+W33
+BB top GND rail
+col 26  |  2x M-F 30 cm chained
+W37
+U5.SDO
+link soldered on the module
+common GND
+GND
+Common ground
+SCL
+W34
+BB b28
+SCL bus (via L2)  |  2x M-F 30 cm chained
+ESP32 GPIO22, level converter LV2, MPU6050 SCL
++2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W35
+BB a25
+SDA bus  |  2x M-F 30 cm chained
+ESP32 GPIO21, level converter LV1, MPU6050 SDA
++2 more
+I2C_SDA_3V3
+I2C data
+CSB
+W36
+U5.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = I2C mode
+CSB-VCC link soldered on the back pads (I2C mode); it crosses the SDO-GND link -
+raise / insulate one
+SDO
+W37
+U5.GND
+link soldered on the module
+common GND
+GND
+Low = address 0x76
+SDO-GND link soldered on the back pads (address 0x76); crosses the CSB-VCC
+link
+U6
+MPU6050 module GY-521 (owned)  |  MPU6050
+OPTIONAL
+CAD: R15 MPU6050 GY-521  (X, Y, Z = 585.37, -10.5, 28 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W42
+BB top 3V3 rail
+col 28  |  2x M-F 30 cm chained
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+Vibration on fan saddle; axes labelled on board
+GND
+W43
+BB top GND rail
+col 28  |  2x M-F 30 cm chained
+on module
+on the module: joined to AD0
+GY-521 pulls AD0 low on the module (address 0x68) - no wir...
+common GND
+GND
+Common ground
+SCL
+W44
+BB c26
+SCL bus  |  2x M-F 30 cm chained
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+SDA
+W45
+BB c25
+SDA bus  |  2x M-F 30 cm chained
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+XDA
+not connected
+-
+Aux I2C - not used
+XCL
+not connected
+-
+Aux I2C - not used
+AD0
+on module
+on the module: joined to GND
+GY-521 pulls AD0 low on the module (address 0x68) - no wir...
+common GND
+GND
+Low = address 0x68
+GY-521 pulls AD0 low on the module (0x68): no wire needed (W46 not used)
+INT
+not connected
+-
+Interrupt - not used
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 11 of 27
+
+=====PAGE 12
+BMP280 #2 (U10, 0x77): airspeed pair, inside the balance box
+Airspeed pair (dp = p_U5 - p_U10), 0x77 via CSB-VCC + SDO-VCC links. BEFORE fitting: lift its SDA / SCL pull-ups (see below).
+U10
+BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box  |  BMP280
+CAD: R14 BMP280 #2 (U10, 0x77) in the balance box  (X, Y, Z = 336, 32, 52 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Header
+VCC
+W89
+BB top 3V3 rail
+col 34  |  M-F 30 cm
+W93
+U10.CSB
+link soldered on the module
+W94
+U10.SDO
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+3.3 V
+R3.2: balance box = test-section static (via the Ø8 sting hole); p_settle (U5) - p_test
+(U10) gives the airspeed
+GND
+W90
+BB top GND rail
+col 34  |  M-F 30 cm
+common GND
+GND
+Common ground
+SCL
+W91
+BB c28
+SCL bus (via L2)  |  M-F 30 cm
+ESP32 GPIO22, level converter LV2, BMP280 #1
+SCL +2 more
+I2C_SCL_3V3
+I2C clock
+4 leads leave the box through the M28 cable hole with the HX711 leads; seal with
+Blu-Tack
+SDA
+W92
+BB c36
+level converter LV1  |  M-F 30 cm
+ESP32 GPIO21, level converter LV1, BMP280 #1
+SDA +2 more
+I2C_SDA_3V3
+I2C data
+CSB
+W93
+U10.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = I2C mode
+CSB-VCC link soldered on the back pads (I2C mode)
+SDO
+W94
+U10.VCC
+link soldered on the module
+ESP32 3V3 (top rail)
+3V3
+High = address 0x77
+SDO-VCC link (NOT GND as on U5) = address 0x77; both links go to VCC so they
+do not cross
+U10 on wall M28 (1:1 on A3)
+Seen from inside the box, flow (+X) to the right. CAD positions (tunnel_spec.json).
+M28 +Y (inside face)
+U4 HX711
+U10
+W89-W92 leads
+to the hole
+67 mm
+79 mm
+12 mm
+39.5 mm
+Ø6 mm cable hole
+15 mm
+11.5 mm
+6.5 mm
+U10 lower edge 6.5 mm above the hole; header (6 pins) on top
+U10: where it sits and how it is wired
+- Address: solder links W93 (CSB -> VCC, I2C mode) and W94 (SDO -> VCC) on the back pads give 0x77. U5 keeps SDO -> GND (0x76). The I2C scan must show both
+0x76 and 0x77.
+- Where: foam-taped to the inside of the +Y balance-box wall M28 at X 336-351 mm, Y 32-35 mm, Z 52-63.5 mm (just above the Ø6 mm cable hole), header up. It reads the
+test-section static pressure through the Ø8 mm sting hole.
+- Leads: W89-W92 are 30 cm M-F jumpers; they leave through the Ø6 mm M28 cable hole together with the HX711 leads (W59-W62). Seal the hole with Blu-Tack: the box
+must stay airtight except for the sting hole.
+- Breadboard: VCC / GND on the top rails at column 34 (rail column 30 lies under the flat rail bridges W19 / W20); SCL in c28 (SCL bus carried to column 28 by link L2 = W95,
+a26 -> a28); SDA in c36, the SDA strip of U3 LV1 (joined to column 25 by W47). Column 24 is not usable: it lies under flat wire FJ1.
+- Pull-ups (R3.2, PENDING_CHANGES row 6): with every module keeping its pull-ups the LCD lines would sink 3.22 mA through U3 (limit 3 mA). So, module unpowered:
+meter on 20 kOhm, find the resistor that joins SDA to VCC (about 10 kOhm) and the one that joins SCL to VCC, and lift both (iron + tweezers, or break them off with a craft
+knife). Leave the CSB / SDO resistors. Check: SDA-VCC and SCL-VCC now read far above 10 kOhm. Then do the bus check in bring-up section A (2.2-4.0 kOhm).
+- Airspeed: dp = p_U5 - p_U10 = DP_K x 0.5 rho v^2 (DP_K = 1.05). The firmware learns the dp zero with the fan stopped; bench test B6 in Calibration_and_Uncertainty.md.
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 12 of 27
+
+=====PAGE 13
+HX711 (U4) and load cell (LC1)
+HX711 inside the balance box on wall M28 (X 300-334 mm, Y 31-35 mm); 4 x 30 cm M-F jumpers out through the Ø6 mm M28 hole (X 341, Y 38, Z 42.5 mm), shared with the 4 U10 leads. 5 V; DT/SCK via U3 ch 3-4.
+U4
+HX711 load-cell amplifier module, green, 4-pin header (owned)  |  HX711
+CAD: R04 HX711 module  (X, Y, Z = 300, 31, 12 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Logic header (male pins)
+VCC
+W62
+BB bottom 5V rail
+col 40  |  M-F 30 cm
+LM2596 U2 OUT+ (bottom rail)
+5V_AUX
+Supply 5 V from 5V_AUX (higher bridge excitation)
+Header VCC / SCK / DT / GND. Foam-taped vertically to the inside of the +Y
+balance-box wall M28 (X 300-334, Y 31-35, Z 12-33, header toward +X); 4 x 30 cm
+M-F jumpers leave through the M28 cable hole next to it (X 341, Y 38, Z 42.5).
+SCK (PD_SCK)
+W61
+BB i41
+level converter HV4  |  M-F 30 cm
+level converter HV4
+HX_SCK_5V
+Clock in (5 V side of converter)
+DT (DOUT)
+W60
+BB i40
+level converter HV3  |  M-F 30 cm
+level converter HV3
+HX_DT_5V
+Data out (5 V side of converter)
+GND
+W59
+BB bottom GND rail
+col 40  |  M-F 30 cm
+common GND
+GND
+Common ground
+Bridge pads
+E+
+W63
+LC1.Red (E+)
+load cell  |  cell lead
+load cell Red (E+)
+CELL_E+
+Bridge excitation +
+E-
+W64
+LC1.Black (E-)
+load cell  |  cell lead
+load cell Black (E-)
+CELL_E-
+Bridge excitation -
+A-
+W66
+LC1.White (A-)
+load cell  |  cell lead
+load cell White (A-)
+CELL_A-
+Bridge signal - (channel A)
+A+
+W65
+LC1.Green (A+)
+load cell  |  cell lead
+load cell Green (A+)
+CELL_A+
+Bridge signal + (channel A)
+B-
+not connected
+-
+Channel B - not used
+B+
+not connected
+-
+Channel B - not used
+LC1
+Bar load cell 1 kg (owned)  |  1 kg bar, 4-wire
+CAD: R03 Load cell  (X, Y, Z = 313.31, -67.5, 57.3 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Cell leads
+Red (E+)
+W63
+U4.E+
+HX711  |  cell lead
+HX711 E+
+CELL_E+
+Excitation +
+Colours of the owned 1 kg cell: red E+, black E-, green A+ (S+), white A- (S-). Cable
+runs inside the box from the fixed end (Y -67.5) to the HX711 pads, ~15 cm
+Black (E-)
+W64
+U4.E-
+HX711  |  cell lead
+HX711 E-
+CELL_E-
+Excitation -
+Green (A+)
+W65
+U4.A+
+HX711  |  cell lead
+HX711 A+
+CELL_A+
+Signal +
+White (A-)
+W66
+U4.A-
+HX711  |  cell lead
+HX711 A-
+CELL_A-
+Signal -
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 13 of 27
+
+=====PAGE 14
+Ambient NTC divider: R6, RT1, C4
+3V3 -> R6 10k -> NTC_AMB (GPIO35) -> RT1 HaiWang MF58 10 k B3950 (glass axial) -> GND; C4 100 nF. About 1.65 V at 25 C.
+R6
+Resistor, metal film  |  10 k
+CAD: R6 Resistor 10k  (X, Y, Z = 400, 98, 12.5 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+1
+leg
+Top rail 3V3 (+), col 56
+leg straight into the rail
+ESP32 3V3 (top rail)
+3V3
+Ambient NTC divider top
+Measure actual value for calibration (tolerance unknown)
+2
+leg
+Breadboard hole a56
+shares with: C4.1, W71 to ESP32 GPIO35, W72 to RT1.1
+ESP32 GPIO35, C4.1, RT1.1
+NTC_AMB
+Ambient NTC voltage to GPIO35
+RT1
+NTC thermistor, glass axial DO-35 (ambient)  |  HaiWang MF58 10 k B3950
+CAD: R17 NTC probe  (X, Y, Z = 274.66, -18, 133 mm)
+1
+W72
+BB d56
+C4.1 / R6.2  |  silicone red 460 mm + tape
+ESP32 GPIO35, C4.1, R6.2
+NTC_AMB
+Ambient NTC
+Glass bead through the test-section lid collar at X 274.7, Y -18 (bead ~22 mm below
+the lid). Beta 3950 K in the firmware
+2
+W73
+BB top GND rail
+col 58  |  silicone black 460 mm
+common GND
+GND
+Common ground
+C4
+Ceramic capacitor (Murata)  |  100 nF (0.1 uF)
+CAD: C4 100 nF  (X, Y, Z = 410, 98, 12.5 mm)
+1
+leg
+Breadboard hole b56
+shares with: R6.2, W71 to ESP32 GPIO35, W72 to RT1.1
+ESP32 GPIO35, R6.2, RT1.1
+NTC_AMB
+Ambient ADC filter
+2
+leg
+Top rail GND (-), col 57
+leg straight into the rail
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 14 of 27
+
+=====PAGE 15
+Heated probe: R7, RT2, R8, R9, C5
+HOLD
+HOLD - build only after the bead power rating is confirmed. 12 V parts (R7, R8) live on the perfboard; R9/C5 sit at the ESP32.
+R7
+Resistor, metal film  |  4.7 k
+HOLD
+CAD: R7 Resistor 4.7k  (X, Y, Z = 613, 86, 12.6 mm)
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+1
+leg
+Perfboard hole H8
+shares with: 12V_SW track, C1.+, W04 to SW1.NO, W05 to...
+C1.+, rocker switch NO, LM2596 U2 (5V_AUX) IN+
++2 more
+12V_SW
+Heater current limit from 12 V
+Heated probe held until bead power rating is confirmed
+2
+leg
+Perfboard hole L8
+shares with: HEAT_NODE track, R8.1, W76 to RT2.1
+R8.1, RT2.1
+HEAT_NODE
+Heated bead node - up to 12 V, never to a GPIO
+RT2
+NTC thermistor (heated probe)  |  10 k NTC (type HOLD)
+HOLD
+CAD: R18 NTC probe  (X, Y, Z = 289.66, 18, 133 mm)
+1
+W76
+PB L10
+HEAT_NODE track  |  silicone red 730 mm + tape
+R7.2, R8.1
+HEAT_NODE
+Self-heated NTC
+Heated probe HOLD (bead power rating unknown). Not bought separately; an MF58
+10 k B3950 is the candidate once checked. Lid collar X 289.7, Y 18
+2
+W77
+PB R10
+GND track  |  silicone black 710 mm
+common GND
+GND
+Common ground
+R8
+Resistor, metal film  |  47 k
+HOLD
+CAD: R8 Resistor 47k  (X, Y, Z = 613, 96, 12.6 mm)
+1
+leg
+Perfboard hole L12
+shares with: HEAT_NODE track, R7.2, W76 to RT2.1
+R7.2, RT2.1
+HEAT_NODE
+ADC divider upper
+2
+leg
+Perfboard hole P12
+shares with: NTC_HEAT track, W75 to C5.1 / R9.1
+ESP32 GPIO32, C5.1, R9.1
+NTC_HEAT
+Heated-probe divided voltage to GPIO32
+R9
+Resistor, metal film  |  10 k
+HOLD
+CAD: R9 Resistor 10k  (X, Y, Z = 420, 98, 12.5 mm)
+1
+leg
+Breadboard hole a59
+shares with: C5.1, W74 to ESP32 GPIO32, W75 to PB Q15
+ESP32 GPIO32, C5.1, R8.2
+NTC_HEAT
+ADC divider lower
+2
+leg
+Top rail GND (-), col 59
+leg straight into the rail
+common GND
+GND
+Common ground
+C5
+Ceramic capacitor (Murata)  |  100 nF (0.1 uF)
+HOLD
+CAD: C5 100 nF  (X, Y, Z = 430, 98, 12.5 mm)
+1
+leg
+Breadboard hole b59
+shares with: R9.1, W74 to ESP32 GPIO32, W75 to PB Q15
+ESP32 GPIO32, R8.2, R9.1
+NTC_HEAT
+Heated ADC filter
+2
+leg
+Top rail GND (-), col 60
+leg straight into the rail
+common GND
+GND
+Common ground
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 15 of 27
+
+=====PAGE 16
+Optional servo: LM2596 U9 (SG90 supply) and SG90 (J4)
+OPTIONAL
+LM2596 U9 (2nd of the 2 bought) set to 5.0 V on switched 12 V; its capacitors replace C2. GPIO18 signal direct (3.3 V) - bench-check: 3.3 V signal is not guaranteed by the SG90 listing.
+U9
+LM2596 buck module U9 - optional SG90 supply (2 of 2 bought)  |  LM2596S-ADJ
+OPTIONAL
+CAD: optional / DNP - not modelled
+PIN
+WIRE
+GOES TO (PLUG INTO)
+THEN REACHES
+NET
+WHAT IT DOES
+Input pads
+IN+
+W87
+U2.IN+
+LM2596 U2 (5V_AUX)  |  silicone red 130 mm
+C1.+, R7.1, rocker switch NO +2 more
+12V_SW
+Buck input (switched 12 V)
+Only if the SG90 is fitted. Set OUT to 5.0 V with a meter BEFORE connecting the
+servo; its own module capacitors replace C2 (not bought)
+IN-
+W88
+U2.IN-
+LM2596 U2 (5V_AUX)  |  silicone black 130 mm
+on module
+on the module: joined to OUT-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Common ground
+IN- and OUT- are the same copper on the module
+Output pads
+OUT+
+W84
+PB O24
+SERVO_5V_PWR track  |  silicone red 110 mm
+SG90 servo Red
+5V_SERVO
+Servo 5 V supply
+OUT-
+W85
+PB P24
+SERVO_GND track  |  silicone black 110 mm
+on module
+on the module: joined to IN-
+IN- and OUT- are the same copper on the LM2596 module
+common GND
+GND
+Servo current return
+Servo current returns here only
+J4
+SG90 micro servo (owned, optional)  |  SG90
+OPTIONAL
+CAD: optional / DNP - not modelled
+Servo plug (onto a 1 x 3 header on the perfboard)
+Brown
+leg
+Perfboard hole M22
+shares with: SERVO_GND track, W85 to U9.OUT-
+common GND
+GND
+Ground
+Servo current returns to U9 OUT- through the perfboard servo track, never through
+the breadboard or load-cell wiring
+Red
+leg
+Perfboard hole M23
+shares with: SERVO_5V_PWR track, W84 to U9.OUT+
+LM2596 U9 (SG90 supply) OUT+
+5V_SERVO
++5 V from LM2596 U9 (optional SG90 supply)
+Orange
+leg
+Perfboard hole M24
+shares with: SERVO_SIG track, W86 to servo signal node
+ESP32 GPIO18
+SERVO_3V3
+PWM 50 Hz, 3.3 V straight from GPIO18
+Bench-check: a 3.3 V signal is not guaranteed by the SG90 listing
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Modules
+Page 16 of 27
+
+=====PAGE 17
+Breadboard layout (top view, 830-point)
+Logic only: 3.3 V and 5 V. No 12 V on this board. Build order: flat wires FJ1-FJ4, then ESP32, then U3, parts, U-kit hops, jumpers, and last the module leads.
+GND
+3V3
+5V
+GND
+1
+1
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+13
+13
+14
+14
+15
+15
+16
+16
+17
+17
+18
+18
+19
+19
+20
+20
+24
+24
+25
+25
+26
+26
+27
+27
+28
+28
+29
+29
+30
+30
+33
+33
+34
+34
+35
+35
+36
+36
+37
+37
+38
+38
+39
+39
+40
+40
+41
+41
+42
+42
+43
+43
+44
+44
+45
+45
+46
+46
+47
+47
+48
+48
+50
+50
+53
+53
+54
+54
+55
+55
+56
+56
+57
+57
+58
+58
+59
+59
+60
+60
+a
+a
+b
+b
+c
+c
+d
+d
+e
+e
+f
+f
+g
+g
+h
+h
+i
+i
+j
+j
+FJ1
+FJ2
+FJ3
+FJ4
+USB
+U1  ESP32 DevKit V1 (covers rows c-i)
+USB end toward column 1
+VIN
+GND
+D13
+D12
+D14
+27
+26
+25
+33
+32
+35
+34
+VN
+VP
+EN
+3V3
+GND
+D15
+D2
+D4
+RX2
+TX2
+D5
+18
+D19
+21
+RX0
+TX0
+22
+D23
+0.5 in board: HV pins in row h
+U3 converter
+LV1
+LV2
+LV
+G
+LV3
+LV4
+HV1
+HV2
+HV
+G
+HV3
+HV4
+R1
+R2
+R3
+R6
+R9
+R4
+R5
+R10
+R11
+C3
+C4
+C5
+E
+B
+C
+Q1
+flat face toward row d
+L2 W95
+W74  NTC_HEAT
+W71  NTC_AMB
+W29  FAN_TACH
+W67  POT_ADC
+W24  ESP_PWM
+W58  HX_SCK_3V3
+W57  HX_DT_3V3
+Module leads that land on the breadboard (coloured dots)
+W15
+bottom 5V @46
+U2.OUT+  LM2596 U2 (5V_AUX)
+W16
+bottom GND @46
+U2.OUT-  LM2596 U2 (5V_AUX)
+W26
+a48
+PB G24  FAN_PWM track
+W27
+c50
+PB H24  FAN_TACH track
+W28
+bottom GND @44
+PB R24  GND track
+W32
+top 3V3 @26
+U5.VCC  BMP280 #1
+W33
+top GND @26
+U5.GND  BMP280 #1
+W34
+b28
+U5.SCL  BMP280 #1
+W35
+a25
+U5.SDA  BMP280 #1
+W38
+top 3V3 @27
+U7.VCC  INA219
+W39
+top GND @27
+U7.GND  INA219
+W40
+b26
+U7.SCL  INA219
+W41
+b25
+U7.SDA  INA219
+W42
+top 3V3 @28
+U6.VCC  MPU6050
+W43
+top GND @28
+U6.GND  MPU6050
+W44
+c26
+U6.SCL  MPU6050
+W45
+c25
+U6.SDA  MPU6050
+W53
+bottom GND @35
+DS1.GND  LCD
+W54
+bottom 5V @35
+DS1.VCC  LCD
+W55
+i36
+DS1.SDA  LCD
+W56
+i37
+DS1.SCL  LCD
+W59
+bottom GND @40
+U4.GND  HX711
+W60
+i40
+U4.DT (DOUT)  HX711
+W61
+i41
+U4.SCK (PD_SCK)  HX711
+W62
+bottom 5V @40
+U4.VCC  HX711
+W68
+top GND @54
+RV1.CCW end  speed knob
+W69
+c53
+RV1.Wiper  speed knob
+W70
+top 3V3 @54
+RV1.CW end  speed knob
+W72
+d56
+RT1.1  ambient NTC
+W73
+top GND @58
+RT1.2  ambient NTC
+W75
+d59
+PB Q15  NTC_HEAT track
+W86
+d27
+PB N24  SERVO_SIG track
+W89
+top 3V3 @34
+U10.VCC  BMP280 #2
+W90
+top GND @34
+U10.GND  BMP280 #2
+W91
+c28
+U10.SCL  BMP280 #2
+W92
+c36
+U10.SDA  BMP280 #2
+- ESP32 pins: top header (GPIO side) in row b, bottom header (3V3/I2C side) in row j, columns 6-20. Free holes: row a only, one per top-header pin (a6-a20). Rows c-i under the board are covered; bottom-header pins have no free hole.
+- FJ1-FJ4 are 22 AWG solid U-kit pieces (re-bent into an L) laid flat under the ESP32 BEFORE it is pressed in; they bring 3V3, SDA, SCL (and optional GPIO18) out to columns 24-27. FJ4 only if the servo is fitted. Other short hops = U-kit; ESP32 arcs and the knob = 20 cm M-M; module
+leads = 30 cm M-F (see the Stock column of the wire table).
+- Rails: top = 3V3 (inner) / GND (outer); bottom = 5V_AUX (inner) / GND (outer). Red ticks = assumed mid-board break; the four bridge wires at columns 29-33 are fitted anyway - they only work if your break lies between columns 29 and 33. Check first: meter on continuity, probe each rail at
+col 2 and col 60; no beep = split, walk the probe to find the gap; if it is elsewhere, move the bridges to straddle it. W23 joins the top and bottom GND rails.
+- U3 level converter: MEASURE THE ROW SPACING FIRST (between its two 6-pin rows). LV pins always go in row e, columns 36-41. 0.4 in (10.2 mm) apart: HV pins in row g (as drawn). 0.5 in (12.7 mm) apart: HV pins in row h, same columns (dashed). Rows g and h of columns 36-41 are
+kept free, so no wire moves. R4/R5 and R10/R11 are DNP: holes reserved only.
+- R3.2 (BMP280 #2, U10): link L2 (W95, a26 -> a28, over a27) carries the SCL bus to column 28: U5.SCL W34 moved from a26 to b28, U10.SCL W91 in c28. U10.SDA W92 goes in c36 (SDA strip of U3 LV1, joined to column 25 by W47); column 24 is not used because flat wire FJ1 lies over
+a24-e24. U10 VCC / GND (W89 / W90) on the top rails at column 34 (rail holes 30 and 32 lie under the flat bridges W19-W22).
+- Drawing key: dot with a short tick = a module lead plugs in here (list above); arcs above the board = ESP32 jumpers from row a; outlines dashed amber = HOLD, dashed blue = OPTIONAL, dashed grey = DNP. Hole-by-hole list: breadboard_holes.csv (next to this guide).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Layout
+Page 17 of 27
+
+=====PAGE 18
+12 V side: perfboard and power modules
+Perfboard 5 x 7 cm: COUNT THE HOLES FIRST - this plan needs 24 columns x 18 rows (A-R, 1-24). Thick lines = solder-bridge tracks (one net each). F1 (PCB fuse holder) and D1 sit ON this board.
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+12V_SW track
+GND track
+12V_FUSED
+12V_PROT
+HEAT_NODE (HOLD)
+NTC_HEAT (HOLD)
+12V_FAN
+TACH
+PWM
+R7 4.7k
+R8 47k
+F1 1 A 5x20 fuse in PCB holder with lid
+pins B3 (IN) / B12 (OUT), 9 holes apart
+D1 1N5822: A F12, band F6
++
+C1 + H16 / - H17
+1
+2
+3
+4
+B
+R
+O
+J2 fan header: fan plug pushes on here
+(W10-W13; pin 1 = GND = E19)
+J4 servo plug (OPTIONAL)
+brown M22, red M23, orange M24
+J1 DC jack adapter
+RIVER FOX 12 V / 2 A
+-
++
+W01 12V_RAW to the fuse holder
+SW1 rocker (panel)
+KCD1-101, SPST
+COM
+NO
+W03 12V_PROT
+W04 12V_SW
+W08 GND
+U7 INA219 (CJMCU-219)
+measures fan power only, 0x40
+VIN+
+VIN-
+W05
+W07
+Logic header VCC / GND / SCL / SDA goes to the
+breadboard (W38-W41, see the I2C page)
+U2 LM2596 buck (5V_AUX)
+set OUT to 5.00 V before connecting loads
+IN+
+IN-
+OUT+
+OUT-
+W06
+W09
+W15  5V_AUX
+to breadboard bottom 5V rail @46 (M-F; header pin on the pad)
+W16  GND
+to breadboard bottom GND rail @46
+IN+/IN- also take the U9 input wires (W87/W88) if the servo is fitted
+U9 LM2596 (SG90 supply)
+OPTIONAL - set OUT to 5.0 V first
+IN+
+IN-
+OUT+
+OUT-
+W87/W88 from U2 IN
+W84/W85 to O24/P24
+W76 RT2 lead 1 (HOLD)
+W77 RT2 lead 2 (HOLD)
+W26  FAN_PWM
+to breadboard a48 (Q1 collector)
+W27  FAN_TACH
+to breadboard c50 (R3 / GPIO27)
+W86  SERVO_3V3
+from breadboard d27 (GPIO18, 3.3 V direct) - OPTIONAL
+W84  5V_SERVO
+servo pair: from LM2596 U9 OUT+ - OPTIONAL
+W85  GND
+servo pair: from LM2596 U9 OUT- - OPTIONAL
+W75  NTC_HEAT
+to breadboard d59 (R9 / C5 / GPIO32) - HOLD
+W28  GND ref
+to breadboard bottom GND rail @44
+- Count the holes first: the common 5 x 7 cm board has 24 x 18. If yours has 26 columns,
+leave columns 25-26 empty and start at column 1 on the DC-jack side; if it has fewer than
+24 x 18, stop and re-plan.
+- F1 holder: 2 pins about 22.6 mm apart = 9 holes (B3 to B12) - measure yours first. If its
+pins or the 1N5822 leads (~1.3 mm thick) do not pass the holes, open those holes with a
+1.3-1.5 mm drill. Fuse in, lid closed; the 2 spare fuses stay in the kit.
+- Orientation (matches the CAD): column 1 toward the DC jack (+X), row A toward the
+control panel (+Y). CAD R24 perfboard X 568-638: fuse holder X 602.2-629.2, Y
+115.3-124.8, Z 12.6 (body 27 x 9.5 x 14); D1 X 607.1-616.6, Y 107.2-112.5, Z 12.6 (body
+9.5 x 5.3 x 5.3). The old inline holder at X 645 is gone. INA219 X 462-488, LM2596 U2 X
+520-563.
+- Order: tracks first (12V_RAW B1-B3, 12V_FUSED B12-F12, 12V_PROT F4-F6, 12V_SW row H 1-16 + B15-G15 + column 1 I-Q, GND row R + columns 17 and 19; servo tracks only if fitted), then F1 holder, D1, C1 and J2, then the leads. R7/R8 are HOLD - leave H8/L8 and L12/P12 empty.
+- Meter checks before power, INA219 leads (W05, W07) NOT yet fitted: 12V_SW to GND must NOT beep (C1 may chirp); J2 pin 1 (E19) to GND beeps; 12V_FAN (A20-E20) to 12V_SW must NOT beep (once the INA219 is wired it reads ~0.1 ohm - expected); D1 on diode test F12 to F6 about
+0.2-0.4 V, reversed open.
+- Stock: every 12 V and servo-supply lead is silicone 22 AWG, red = +, black = GND, soldered; G24, H24, R24 (and Q15, N24) get a header pin for a 30 cm M-F jumper. Tie leads to the base within 5 cm and label both ends with the W number.
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Layout
+Page 18 of 27
+
+=====PAGE 19
+Wire table 1 of 5  (W01-W23)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+12 V power path
+W01
+J1.+ (centre)
+DC jack
+PB B1
+12V_RAW track
+12V_RAW
+red
+silicone red 110 mm
+12 V adapter positive to the fuse holder (12V_RAW track B1-B3)
+W02
+not used - number kept because other documents cite W numbers
+none
+was the inline-holder lead F1 OUT -> perfboard; F1 now sits in a PCB holder on the perfboard
+W03
+PB F4
+12V_PROT track
+SW1.COM
+rocker switch
+12V_PROT
+red
+silicone red 280 mm
+Master switch input
+W04
+SW1.NO
+rocker switch
+PB H2
+12V_SW track
+12V_SW
+red
+silicone red 280 mm
+Master switch output
+W05
+PB B15
+12V_SW track
+U7.VIN+
+INA219
+12V_SW
+red
+silicone red 200 mm
+High-side shunt input (from switch)
+INA219 screw terminal VIN+
+W06
+PB Q1
+12V_SW track
+U2.IN+
+LM2596 U2 (5V_AUX)
+12V_SW
+red
+silicone red 190 mm
+Buck input
+W07
+U7.VIN-
+INA219
+PB A20
+12V_FAN track
+12V_FAN
+red
+silicone red 190 mm
+High-side shunt output (to fan +12 V)
+INA219 screw terminal VIN-
+W08
+J1.- (sleeve)
+DC jack
+PB R2
+GND track
+GND
+black
+silicone black 80 mm
+Adapter ground
+W09
+PB R4
+GND track
+U2.IN-
+LM2596 U2 (5V_AUX)
+GND
+black
+silicone black 180 mm
+Common ground
+W10
+FAN1.lead 1 (black)
+fan
+J2.GND
+fan header
+GND
+fan lead: black
+fan cable
+Fan plug pin 1 (black lead) onto J2
+W11
+FAN1.lead 2 (yellow)
+fan
+J2.+12V
+fan header
+12V_FAN
+fan lead: yellow fan cable
+Fan plug pin 2 (yellow lead) onto J2
+W12
+FAN1.lead 3 (green)
+fan
+J2.TACH
+fan header
+FAN_TACH
+fan lead: green fan cable
+Fan plug pin 3 (green lead) onto J2
+W13
+FAN1.lead 4 (blue)
+fan
+J2.PWM
+fan header
+FAN_PWM
+fan lead: blue
+fan cable
+Fan plug pin 4 (blue lead) onto J2
+Breadboard rails and ESP32 power
+W14
+U1.USB
+ESP32
+Laptop USB port
+off-board
+USB_5V
+USB cable
+USB cable
+ESP32 power + serial (USB only)
+W15
+U2.OUT+
+LM2596 U2 (5V_AUX)
+BB bottom 5V rail
+col 46
+5V_AUX
+orange
+M-F 30 cm
+200 mm
+5 V auxiliary rail
+W16
+U2.OUT-
+LM2596 U2 (5V_AUX)
+BB bottom GND rail
+col 46
+GND
+black
+M-F 30 cm
+200 mm
+Common ground
+W17
+FJ1
+BB f6
+ESP32 3V3
+BB top 3V3 rail
+col 24
+3V3
+white
+U-kit 30-hole
+3.3 V regulator output (supplies 3.3 V sensors)
+Flat wire laid BEFORE the ESP32: row f to col 24, then up
+W18
+BB a7
+ESP32 GND
+BB top GND rail
+col 8
+GND
+black
+U-kit 3-hole
+Common ground
+W19
+BB top GND rail
+col 29
+BB top GND rail
+col 33
+GND
+black
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W20
+BB top 3V3 rail
+col 29
+BB top 3V3 rail
+col 33
+3V3
+white
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W21
+BB bottom 5V rail
+col 29
+BB bottom 5V rail
+col 33
+5V_AUX
+orange
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W22
+BB bottom GND rail
+col 29
+BB bottom GND rail
+col 33
+GND
+black
+U-kit 4-hole
+Bridge over the mid-board rail break (fit always)
+W23
+BB top GND rail
+col 42
+BB bottom GND rail
+col 42
+GND
+black
+U-kit 20-hole
+Joins top and bottom GND rails
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 19 of 27
+
+=====PAGE 20
+Wire table 2 of 5  (W24-W46)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Fan driver and tach
+W24
+BB a13
+ESP32 GPIO25
+BB c43
+R1.1
+ESP_PWM
+yellow
+M-M 20 cm
+130 mm
+Fan PWM 25 kHz (LEDC)
+W25
+BB a46
+Q1.E
+BB top GND rail
+col 46
+GND
+black
+U-kit 3-hole
+Q1 emitter to ground
+W26
+PB G24
+FAN_PWM track
+BB a48
+Q1.C
+FAN_PWM
+yellow
+M-F 30 cm
+240 mm
+Fan PWM input to Q1 collector
+W27
+PB H24
+FAN_TACH track
+BB c50
+R3.2
+FAN_TACH
+yellow
+M-F 30 cm
+230 mm
+Fan tach to R3 pull-up / GPIO27
+W28
+PB R24
+GND track
+BB bottom GND rail
+col 44
+GND
+black
+M-F 30 cm
+240 mm
+Ground reference for fan PWM/tach - run it with them
+W29
+BB a11
+ESP32 GPIO27
+BB b50
+R3.2
+FAN_TACH
+yellow
+M-M 20 cm
+150 mm
+Fan tach pulse input (PCNT/interrupt)
+I2C bus and 3.3 V sensors
+W30
+FJ2
+BB g16
+ESP32 GPIO21
+BB e25
+SDA bus
+I2C_SDA_3V3
+blue
+U-kit 20-hole
+I2C SDA
+Flat wire laid BEFORE the ESP32: row g to col 25, then up
+W31
+FJ3
+BB h19
+ESP32 GPIO22
+BB e26
+SCL bus
+I2C_SCL_3V3
+green
+U-kit 20-hole
+I2C SCL
+Flat wire laid BEFORE the ESP32: row h to col 26, then up
+W32
+U5.VCC
+BMP280 #1
+BB top 3V3 rail
+col 26
+3V3
+white
+2x M-F 30 cm chained
+deviation; rule: silicone red 510 mm
+3.3 V
+W33
+U5.GND
+BMP280 #1
+BB top GND rail
+col 26
+GND
+black
+2x M-F 30 cm chained
+deviation; rule: silicone black 510...
+Common ground
+W34
+U5.SCL
+BMP280 #1
+BB b28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+2x M-F 30 cm chained
+deviation; rule: silicone black 510...
+I2C clock
+R3.2: moved from a26 (a26 now holds link L2 = W95)
+W35
+U5.SDA
+BMP280 #1
+BB a25
+SDA bus
+I2C_SDA_3V3
+blue
+2x M-F 30 cm chained
+deviation; rule: silicone red 500 m...
+I2C data
+W36
+U5.CSB
+BMP280 #1
+U5.VCC
+BMP280 #1
+3V3
+white
+U-kit 4-hole (solder)
+High = I2C mode
+Solder on the back pads; raise / insulate this link (it crosses W37)
+W37
+U5.SDO
+BMP280 #1
+U5.GND
+BMP280 #1
+GND
+black
+U-kit 4-hole (solder)
+Low = address 0x76
+Solder on the back pads (address 0x76); crosses W36
+W38
+U7.VCC
+INA219
+BB top 3V3 rail
+col 27
+3V3
+white
+M-F 30 cm
+210 mm
+Logic supply 3.3 V
+W39
+U7.GND
+INA219
+BB top GND rail
+col 27
+GND
+black
+M-F 30 cm
+210 mm
+Common ground
+W40
+U7.SCL
+INA219
+BB b26
+SCL bus
+I2C_SCL_3V3
+green
+M-F 30 cm
+210 mm
+I2C clock
+W41
+U7.SDA
+INA219
+BB b25
+SDA bus
+I2C_SDA_3V3
+blue
+M-F 30 cm
+210 mm
+I2C data
+W42
+OPTIONAL
+U6.VCC
+MPU6050
+BB top 3V3 rail
+col 28
+3V3
+white
+2x M-F 30 cm chained
+deviation; rule: silicone red 360 mm
+3.3 V
+W43
+OPTIONAL
+U6.GND
+MPU6050
+BB top GND rail
+col 28
+GND
+black
+2x M-F 30 cm chained
+deviation; rule: silicone black 360...
+Common ground
+W44
+OPTIONAL
+U6.SCL
+MPU6050
+BB c26
+SCL bus
+I2C_SCL_3V3
+green
+2x M-F 30 cm chained
+deviation; rule: silicone black 370...
+I2C clock
+W45
+OPTIONAL
+U6.SDA
+MPU6050
+BB c25
+SDA bus
+I2C_SDA_3V3
+blue
+2x M-F 30 cm chained
+deviation; rule: silicone red 380 m...
+I2C data
+W46
+not used - number kept because other documents cite W numbers
+none
+was the MPU6050 AD0-GND link; the GY-521 pulls AD0 low on the module (0x68)
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 20 of 27
+
+=====PAGE 21
+Wire table 3 of 5  (W47-W66)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Level converter U3
+W47
+BB d25
+SDA bus
+BB d36
+level converter LV1
+I2C_SDA_3V3
+blue
+U-kit 20-hole
+SDA 3.3 V side
+W48
+BB d26
+SCL bus
+BB d37
+level converter LV2
+I2C_SCL_3V3
+green
+U-kit 20-hole
+SCL 3.3 V side
+W49
+BB d38
+level converter LV
+BB top 3V3 rail
+col 38
+3V3
+white
+U-kit 5-hole
+Low-voltage reference 3.3 V
+W50
+BB d39
+level converter GND
+BB top GND rail
+col 39
+GND
+black
+U-kit 6-hole
+Common ground
+W51
+BB j38
+level converter HV
+BB bottom 5V rail
+col 38
+5V_AUX
+orange
+U-kit 2-hole
+High-voltage reference 5 V
+W52
+BB j39
+level converter GND
+BB bottom GND rail
+col 39
+GND
+black
+U-kit 3-hole
+Common ground
+LCD (5 V side)
+W53
+DS1.GND
+LCD
+BB bottom GND rail
+col 35
+GND
+black
+M-F 30 cm
+160 mm
+Common ground
+W54
+DS1.VCC
+LCD
+BB bottom 5V rail
+col 35
+5V_AUX
+orange
+M-F 30 cm
+160 mm
+5 V supply
+W55
+DS1.SDA
+LCD
+BB i36
+level converter HV1
+LCD_SDA_5V
+blue
+M-F 30 cm
+160 mm
+I2C data 5 V side
+W56
+DS1.SCL
+LCD
+BB i37
+level converter HV2
+LCD_SCL_5V
+green
+M-F 30 cm
+160 mm
+I2C clock 5 V side
+HX711 and load cell
+W57
+BB a14
+ESP32 GPIO33
+BB d40
+level converter LV3
+HX_DT_3V3
+purple
+M-M 20 cm
+120 mm
+HX711 DT (via converter)
+W58
+BB a12
+ESP32 GPIO26
+BB d41
+level converter LV4
+HX_SCK_3V3
+purple
+M-M 20 cm
+130 mm
+HX711 SCK (via converter)
+W59
+U4.GND
+HX711
+BB bottom GND rail
+col 40
+GND
+black
+M-F 30 cm
+190 mm
+Common ground
+W60
+U4.DT (DOUT)
+HX711
+BB i40
+level converter HV3
+HX_DT_5V
+purple
+M-F 30 cm
+180 mm
+Data out (5 V side of converter)
+W61
+U4.SCK (PD_SCK)
+HX711
+BB i41
+level converter HV4
+HX_SCK_5V
+purple
+M-F 30 cm
+190 mm
+Clock in (5 V side of converter)
+W62
+U4.VCC
+HX711
+BB bottom 5V rail
+col 40
+5V_AUX
+orange
+M-F 30 cm
+190 mm
+Supply 5 V from 5V_AUX (higher bridge excitation)
+W63
+LC1.Red (E+)
+load cell
+U4.E+
+HX711
+CELL_E+
+cell lead: red
+cell lead
+Excitation +
+W64
+LC1.Black (E-)
+load cell
+U4.E-
+HX711
+CELL_E-
+cell lead: black
+cell lead
+Excitation -
+W65
+LC1.Green (A+)
+load cell
+U4.A+
+HX711
+CELL_A+
+cell lead: green cell lead
+Signal +
+W66
+LC1.White (A-)
+load cell
+U4.A-
+HX711
+CELL_A-
+cell lead: white
+cell lead
+Signal -
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 21 of 27
+
+=====PAGE 22
+Wire table 4 of 5  (W67-W88)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+Speed knob
+W67
+BB a17
+ESP32 GPIO34
+BB b53
+C3.1
+POT_ADC
+grey
+M-M 20 cm
+150 mm
+Knob ADC1_CH6 (input only)
+W68
+RV1.CCW end
+speed knob
+BB top GND rail
+col 54
+GND
+black
+M-M 20 cm (cut 1 end)
+150 mm
+Knob fully anticlockwise = 0 V
+W69
+RV1.Wiper
+speed knob
+BB c53
+C3.1
+POT_ADC
+grey
+M-M 20 cm (cut 1 end)
+140 mm
+Speed demand 0-3.3 V
+W70
+RV1.CW end
+speed knob
+BB top 3V3 rail
+col 54
+3V3
+white
+M-M 20 cm (cut 1 end)
+150 mm
+Knob fully clockwise = 3.3 V
+Ambient NTC
+W71
+BB a16
+ESP32 GPIO35
+BB c56
+C4.1 / R6.2
+NTC_AMB
+grey
+M-M 20 cm
+160 mm
+Ambient NTC ADC1_CH7 (input only)
+W72
+RT1.1
+ambient NTC
+BB d56
+C4.1 / R6.2
+NTC_AMB
+grey
+silicone red 460 mm + tape
+red + grey tape
+Ambient NTC
+W73
+RT1.2
+ambient NTC
+BB top GND rail
+col 58
+GND
+black
+silicone black 460 mm
+Common ground
+Heated probe (HOLD)
+HOLD
+W74
+HOLD
+BB a15
+ESP32 GPIO32
+BB c59
+C5.1 / R9.1
+NTC_HEAT
+grey
+M-M 20 cm
+170 mm
+Heated-probe ADC1_CH4
+W75
+HOLD
+PB Q15
+NTC_HEAT track
+BB d59
+C5.1 / R9.1
+NTC_HEAT
+grey
+M-F 30 cm
+200 mm
+Divided heated-probe voltage to R9/C5 and GPIO32
+W76
+HOLD
+RT2.1
+heated NTC
+PB L10
+HEAT_NODE track
+HEAT_NODE
+grey
+silicone red 730 mm + tape
+red + grey tape
+Self-heated NTC
+W77
+HOLD
+RT2.2
+heated NTC
+PB R10
+GND track
+GND
+black
+silicone black 710 mm
+Common ground
+Optional servo
+OPTIONAL
+W78
+FJ4
+OPTIONAL
+BB i14
+ESP32 GPIO18
+BB e27
+servo signal node
+SERVO_3V3
+yellow
+U-kit 20-hole
+Optional servo signal (3.3 V, direct)
+Optional flat wire laid BEFORE the ESP32: row i to col 27, then up
+W79
+not used - number kept because other documents cite W numbers
+none
+was servo node -> U8 LV1 (second level converter not bought)
+W80
+not used - number kept because other documents cite W numbers
+none
+was U8 LV -> 3V3 rail (U8 not bought)
+W81
+not used - number kept because other documents cite W numbers
+none
+was U8 GND (LV side) (U8 not bought)
+W82
+not used - number kept because other documents cite W numbers
+none
+was U8 GND (HV side) (U8 not bought)
+W83
+not used - number kept because other documents cite W numbers
+none
+was U8 HV -> 5V rail (U8 not bought)
+W84
+OPTIONAL
+U9.OUT+
+LM2596 U9 (SG90 supply)
+PB O24
+SERVO_5V_PWR track
+5V_SERVO
+orange
+silicone red 110 mm
+Servo +5 V from U9 OUT+ (twisted pair with the next wire)
+W85
+OPTIONAL
+U9.OUT-
+LM2596 U9 (SG90 supply)
+PB P24
+SERVO_GND track
+GND
+black
+silicone black 110 mm
+Servo ground back to U9 OUT- (twisted pair)
+W86
+OPTIONAL
+BB d27
+servo signal node
+PB N24
+SERVO_SIG track
+SERVO_3V3
+yellow
+M-F 30 cm
+270 mm
+Servo signal: GPIO18 (3.3 V) straight to the J4 header
+W87
+OPTIONAL
+U2.IN+
+LM2596 U2 (5V_AUX)
+U9.IN+
+LM2596 U9 (SG90 supply)
+12V_SW
+red
+silicone red 130 mm
+U9 input: second wire on the U2 IN+ pad (switched 12 V)
+W88
+OPTIONAL
+U2.IN-
+LM2596 U2 (5V_AUX)
+U9.IN-
+LM2596 U9 (SG90 supply)
+GND
+black
+silicone black 130 mm
+U9 input ground: second wire on the U2 IN- pad
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 22 of 27
+
+=====PAGE 23
+Wire table 5 of 5  (W89-W95)
+One row per physical wire. Tick the box when it is in. BB = breadboard hole, PB = perfboard hole, @n = rail hole near column n.
+WIRE
+FROM
+TO
+NET
+COLOUR
+STOCK
+PURPOSE
+BMP280 #2 (U10, 0x77) - airspeed pair, R3.2
+W89
+U10.VCC
+BMP280 #2
+BB top 3V3 rail
+col 34
+3V3
+white
+M-F 30 cm
+130 mm
+3.3 V
+out through the M28 cable hole with the HX711 leads; Blu-Tack seal
+W90
+U10.GND
+BMP280 #2
+BB top GND rail
+col 34
+GND
+black
+M-F 30 cm
+130 mm
+Common ground
+out through the M28 cable hole with the HX711 leads
+W91
+U10.SCL
+BMP280 #2
+BB c28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+M-F 30 cm
+140 mm
+I2C clock
+SCL bus on column 28 (link L2 = W95)
+W92
+U10.SDA
+BMP280 #2
+BB c36
+level converter LV1
+I2C_SDA_3V3
+blue
+M-F 30 cm
+140 mm
+I2C data
+SDA strip of U3 LV1, joined to column 25 by W47 (column 24 lies under FJ1)
+W93
+U10.CSB
+BMP280 #2
+U10.VCC
+BMP280 #2
+3V3
+white
+U-kit 4-hole (solder)
+High = I2C mode
+Solder on the back pads (I2C mode); runs beside W94, no crossing
+W94
+U10.SDO
+BMP280 #2
+U10.VCC
+BMP280 #2
+3V3
+white
+U-kit 5-hole (solder)
+High = address 0x77
+Solder on the back pads: SDO high = address 0x77 (U5: SDO-GND = 0x76)
+W95
+L2
+BB a26
+SCL bus
+BB a28
+SCL bus (via L2)
+I2C_SCL_3V3
+green
+U-kit 2-hole
+SCL bus extension: column 26 -> column 28 (hops over a27)
+U-kit link; makes room for W34 (b28) and W91 (c28)
+Total: 88 wires, numbered W01-W95 (7 numbers not used: W02, W46, W79, W80, W81, W82, W83). Pins and nets: design/electrical_connections.csv; this table is also saved as wire_list.csv (with lengths).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire list
+Page 23 of 27
+
+=====PAGE 24
+Wire stock budget (R3.2)
+Every wire has a stock item and a length (wire table, wire_list.csv). Checked against what was bought: jumpers M-F 30 cm x40 and M-M 20 cm x40 (no F-F), U-kit 140 pcs, silicone 2 m red + 2 m black, 1x40 header.
+Rules: U-kit 22 AWG solid for the 4 flat wires under the ESP32 and the short breadboard hops; 20 cm M-M for the ESP32 row-a arcs and the knob (one end cut, soldered to the pot lug); 30 cm M-F from module headers (INA219, LCD, HX711) and from header pins soldered at
+perfboard exits / LM2596 U2 outputs; silicone 22 AWG (red/black only, signals tape-coded) for all 12 V leads and the NTC runs. The rule also asks silicone for the BMP280 / MPU6050 runs (> 20 cm); the bought silicone cannot cover that (table A), so the ACTIVE plan (table B)
+chains M-F jumpers there - a deviation approved by the team on 31 Oct 2026.
+Lengths: routes in design/tunnel_spec.json "cables" where one exists, else the CAD positions as a Manhattan path; +10 % slack, +2 cm for jumper ends, +3 cm for solder ends. A jumper longer than its stock length is chained (male into female, 1 cm lost per joint). The U-kit is
+assumed to be 14 spans x 10 pieces (1-10, 20, 30, 40, 50 holes).
+A. Literal wiring rule (silicone for BMP280 / MPU6050 runs > 20 cm) - for reference
+SCENARIO
+M-F 30 CM
+M-M 20 CM
+U-KIT
+SILICONE RED (M)
+SILICONE BLACK (M)
+HEADER PINS
+RESULT
+available
+40
+40
+140
+2.0
+2.0
+40
+base build
+21
+9
+21
+2.72
+1.74
+15
+FAIL: silicone red
++ OPTIONAL (servo, MPU6050)
+22
+9
+22
+3.70
+2.71
+23
+FAIL: silicone red, silicone black
++ HOLD heated probe
+23
+10
+22
+4.43
+3.42
+24
+FAIL: silicone red, silicone black
+U-kit pieces used (with OPTIONAL), by span: 2-hole x2, 3-hole x3, 4-hole x7, 5-hole x2, 6-hole x1, 20-hole x6, 30-hole x1  (10 of each in the kit)
+B. ACTIVE plan used in the wire table: BMP280 + MPU6050 on chained 30 cm M-F (deviation from the rule - approved by the team on 31 Oct 2026)
+SCENARIO
+M-F 30 CM
+M-M 20 CM
+U-KIT
+SILICONE RED (M)
+SILICONE BLACK (M)
+HEADER PINS
+RESULT
+available
+40
+40
+140
+2.0
+2.0
+40
+base build
+29
+9
+21
+1.71
+0.72
+11
+PASS
++ OPTIONAL (servo, MPU6050)
+38
+9
+22
+1.95
+0.96
+15
+PASS
++ HOLD heated probe
+39
+10
+22
+2.68
+1.67
+16
+FAIL: silicone red
+U-kit pieces used (with OPTIONAL), by span: 2-hole x2, 3-hole x3, 4-hole x7, 5-hole x2, 6-hole x1, 20-hole x6, 30-hole x1  (10 of each in the kit)
+What to do
+- DEVIATION from the wiring rule - approved by the team on 31 Oct 2026. Taken literally (silicone for the BMP280 / MPU6050 runs over 20 cm) the base build needs 2.72 m of red silicone, but 2.0 m red + 2.0 m black were bought. The ACTIVE plan (wire table,
+wire_list.csv) therefore runs the BMP280 (W32-W35) and MPU6050 (W42-W45) leads on two 30 cm M-F jumpers each, chained male into female (tape every joint, label both ends); silicone stays for the 12 V leads and the NTC. Wires affected: W32, W33, W34,
+W35, W42, W43, W44, W45.
+- The heated probe (HOLD, not built now) still does not fit: its two leads (W76, W77) need 0.7 m more red silicone. Buy about 1 m more before that build (red + black together need 4.3 m of the 4.0 m, so re-colouring alone does not help).
+- Physical colours: silicone is red/black only - tape-code the signals (blue = SDA, green = SCL, grey = NTC) and label both ends with the W number. U-kit colours follow the kit length code, not the net colours in this guide. For Dupont jumpers pick the net colour
+while the ribbon still has it, otherwise any colour + W label.
+- Header pins from the 1x40 strip: J2 (4), J4 (3, optional), one per M-F female end on a perfboard exit or an LM2596 output pad, one per silicone end that plugs into the breadboard (soldered + heat-shrink or tape).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Wire stock
+Page 24 of 27
+
+=====PAGE 25
+Cross-reference 1 of 2: BOM - schematic ref - physical - simulation - CAD
+Simulation column says how each part is REPRESENTED (no results claimed). CAD origin = instance origin in design/tunnel_spec.json, global mm.
+BOM ITEM
+REF
+STATUS
+PHYSICAL CONNECTION
+SIMULATION
+CAD INSTANCE
+CAD ORIGIN X, Y, Z (MM)
+DC barrel jack to screw terminal (female), 5.5 x 2.1 mm
+centre-positive
+J1
+OK
+wires W01, W08
+Bench test only (decks use an ideal 12 V source)
+R10 DC jack screw-terminal adapter
+657, 80, 3
+Glass fuse in a PCB 5x20 fuse holder with lid (on the 5x7 cm
+perfboard), 1 A 5 x 20 mm
+F1
+OK
+PB B3, PB B12
+SPICE deck 11 (inrush): holder + fuse resistance
+only; fusing is bench test
+R11 PCB fuse holder 5x20 with lid
+602.2, 115.3, 12.6
+Schottky diode (reverse-polarity protection), 1N5822 3 A 40 V axial D1
+OK
+PB F12, PB F6
+SPICE deck 11 (inrush): 1N5822 model
+D1 Schottky 1N5822 reverse-polarity
+607.1, 107.2, 12.6
+Rocker switch SPST, KCD1-101
+SW1
+OK
+wires W03-W04
+SPICE deck 11 (inrush): ideal switch closing
+R09 Power switch
+440, 127, 50
+Electrolytic capacitor, Rubycon 100 uF 25 V
+C1
+OK
+PB H16, PB H17
+Power-budget calculation (deck 08) + SPICE deck 11
+(inrush)
+C1 100 uF 25 V Rubycon
+578, 86, 12.6
+INA219 current/power module (CJMCU-219), INA219 + 0.1 ohm
+shunt (R100)
+U7
+OK
+wires W05, W07, W38-W41
+Wokwi custom-chip mock (INA219)
+R13 INA219 module
+462, 100, 3
+Fan header (4-pin male strip), 2.54 mm 1x4
+J2
+OK
+PB E19, PB E20, PB E21, PB E22; wires W10-W13
+Bench test only
+J2 Fan header 1x4
+593, 86, 12.6
+Arctic P12 Pro 120 mm PWM fan, ACFAN00305A 12 V 0.33 A
+FAN1
+OK
+wires W10-W13
+SPICE deck 01/09: fan PWM-input model only (no
+motor); Wokwi clock generator = tach stimulus
+R01 Fan P12 Pro
+567.37, 0, 120
+LM2596 buck module U2 - 5V_AUX (1 of 2 bought),
+LM2596S-ADJ
+U2
+OK
+wires W06, W09, W15-W16, W87-W88
+Bench test only (decks use an ideal 5 V source)
+R12 LM2596 buck module
+520, 98, 3
+NPN transistor, 2N2222A TO-92 (ALJ, E-B-C)
+Q1
+OK
+BB c46, BB c47, BB c48
+SPICE deck 01 (+ 09 re-run)
+Q1 2N2222 TO-92
+382, 92, 12.5
+Resistor, metal film, 1 k
+R1
+OK
+BB b43, BB b47
+SPICE deck 01 (+ 09 re-run)
+R1 Resistor 1k
+390, 92, 12.5
+Resistor, metal film, 10 k
+R2
+OK
+BB a47, BB TOP-GND col 47
+SPICE deck 01 (+ 09 re-run)
+R2 Resistor 10k
+390, 98, 12.5
+Resistor, metal film, 10 k
+R3
+OK
+BB TOP-3V3 col 50, BB a50
+SPICE deck 02 (tach input)
+R3 Resistor 10k
+400, 92, 12.5
+ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32,
+owned), ESP32
+U1
+OK
+BB rows b + j, cols 6-20; USB to laptop
+Wokwi ESP32 DevKit V1
+R05 ESP32 DevKit V1 30-pin
+300, 73, 12.5
+4-channel bidirectional logic level converter, 10 k pull-ups (one
+board), BSS138 4-ch
+U3
+OK
+BB e36-e41 (LV) / g36-g41 (HV, 0.4 in) or h36-h41 (HV, 0.5
+in)
+SPICE deck 07 (one BSS138 channel)
+R16 Logic level converter BSS138 4-ch
+360, 65, 12.5
+16x2 LCD JHD162A with black MH PCF8574 I2C backpack
+(owned), JHD162A + PCF8574 (0x27 / 0x3F)
+DS1
+OK
+wires W53-W56
+Wokwi LCD1602 I2C
+R07 LCD 1602 + I2C backpack
+290, 102, 55
+Rotary potentiometer (speed knob), 10 k pot
+RV1
+OK
+wires W68-W70
+Wokwi potentiometer; SPICE deck 05 (10 k pot)
+R08 Speed knob
+400, 117, 50
+Ceramic capacitor (Murata), 100 nF (0.1 uF)
+C3
+OK
+BB a53, BB TOP-GND col 53
+SPICE deck 05 (RC filter)
+C3 100 nF
+410, 92, 12.5
+HX711 load-cell amplifier module, green, 4-pin header (owned),
+HX711
+U4
+OK
+wires W59-W66; inside the balance box
+Wokwi HX711; SPICE deck 07 (DT/SCK via
+converter)
+R04 HX711 module
+300, 31, 12
+Bar load cell 1 kg (owned), 1 kg bar, 4-wire
+LC1
+OK
+wires W63-W66
+Wokwi load cell (5 kg part)
+R03 Load cell
+313.31, -67.5, 57.3
+BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3
+V), BMP280
+U5
+OK
+wires W32-W37
+Wokwi custom-chip mock (BMP280)
+R14 BMP280 module
+41.5, 78, 114.25
+BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the
+balance box, BMP280
+U10
+OK
+wires W89-W95; inside the balance box
+Bench test only (R3.2: Wokwi 0x77 mock written;
+Wokwi and ngspice decks 06 / 07 runs still to do)
+R14 BMP280 #2 (U10, 0x77) in the balance
+box
+336, 32, 52
+MPU6050 module GY-521 (owned), MPU6050
+U6
+OPTIONAL
+wires W42-W45
+Wokwi MPU6050
+R15 MPU6050 GY-521
+585.37, -10.5, 28
+Resistor, metal film, 4.7 k (DNP)
+R4
+DNP
+BB TOP-3V3 col 35, BB a36
+SPICE deck 06 (case C, 4.7 k fitted)
+optional / DNP - not modelled
+-
+Resistor, metal film, 4.7 k (DNP)
+R5
+DNP
+BB TOP-3V3 col 36, BB a37
+SPICE deck 06 (case C, 4.7 k fitted)
+optional / DNP - not modelled
+-
+Resistor, metal film, 4.7 k (DNP)
+R10
+DNP
+BB BOT-5V col 34, BB j36
+SPICE decks 06/07 (4.7 k cases: fit only if the
+backpack has no pull-ups)
+optional / DNP - not modelled
+-
+Resistor, metal film, 4.7 k (DNP)
+R11
+DNP
+BB BOT-5V col 36, BB j37
+SPICE decks 06/07 (4.7 k cases: fit only if the
+backpack has no pull-ups)
+optional / DNP - not modelled
+-
+Resistor, metal film, 10 k
+R6
+OK
+BB TOP-3V3 col 56, BB a56
+SPICE deck 03
+R6 Resistor 10k
+400, 98, 12.5
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Cross-reference
+Page 25 of 27
+
+=====PAGE 26
+Cross-reference 2 of 2: BOM - schematic ref - physical - simulation - CAD
+Simulation column says how each part is REPRESENTED (no results claimed). CAD origin = instance origin in design/tunnel_spec.json, global mm.
+BOM ITEM
+REF
+STATUS
+PHYSICAL CONNECTION
+SIMULATION
+CAD INSTANCE
+CAD ORIGIN X, Y, Z (MM)
+NTC thermistor, glass axial DO-35 (ambient), HaiWang MF58 10 k
+B3950
+RT1
+OK
+wires W72-W73
+SPICE deck 03; Wokwi NTC temperature sensor
+module
+R17 NTC probe
+274.66, -18, 133
+Ceramic capacitor (Murata), 100 nF (0.1 uF)
+C4
+OK
+BB b56, BB TOP-GND col 57
+SPICE deck 03 / 05
+C4 100 nF
+410, 98, 12.5
+Resistor, metal film, 4.7 k
+R7
+HOLD
+PB H8, PB L8
+SPICE deck 04 (+ 10 re-run)
+R7 Resistor 4.7k
+613, 86, 12.6
+NTC thermistor (heated probe), 10 k NTC (type HOLD)
+RT2
+HOLD
+wires W76-W77
+SPICE deck 04 (+ 10 re-run)
+R18 NTC probe
+289.66, 18, 133
+Resistor, metal film, 47 k
+R8
+HOLD
+PB L12, PB P12
+SPICE deck 04 (+ 10 re-run)
+R8 Resistor 47k
+613, 96, 12.6
+Resistor, metal film, 10 k
+R9
+HOLD
+BB a59, BB TOP-GND col 59
+SPICE deck 04 (+ 10 re-run)
+R9 Resistor 10k
+420, 98, 12.5
+Ceramic capacitor (Murata), 100 nF (0.1 uF)
+C5
+HOLD
+BB b59, BB TOP-GND col 60
+SPICE deck 04
+C5 100 nF
+430, 98, 12.5
+LM2596 buck module U9 - optional SG90 supply (2 of 2 bought),
+LM2596S-ADJ
+U9
+OPTIONAL
+wires W84-W85, W87-W88
+SPICE deck 11 (inrush): servo-supply load (cases
+3-6, 8)
+optional / DNP - not modelled
+-
+SG90 micro servo (owned, optional), SG90
+J4
+OPTIONAL
+PB M22, PB M23, PB M24
+Bench test only (not in the Wokwi project)
+optional / DNP - not modelled
+-
+Breadboard 830-point (owned)
+-
+OK
+holds U1, U3 and small parts
+-
+R06 Breadboard 830-pt
+290, 60, 3
+Perfboard 5 x 7 cm (12 V side)
+-
+OK
+holds F1 (PCB holder), D1, J2, C1, J4 (optional), R7/R8
+(HOLD) and the 12 V / GND tracks
+-
+R24 Perfboard 70 x 50
+568, 76, 11
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Cross-reference
+Page 26 of 27
+
+=====PAGE 27
+Bring-up checklist
+Do the sections in order. Values are design targets, not measurements - write what your meter shows. Stop at the first surprise.
+A. Power OFF - meter on continuity (adapter and USB unplugged)
+EXPECT
+MEASURED
+12V_SW track to GND track (perfboard)
+no beep (C1 may chirp once)
+Breadboard 3V3 rail to GND, and 5V rail to GND
+no beep
+J1 sleeve - perfboard GND - both breadboard GND rails - ESP32 GND (b7)
+beep everywhere (one ground)
+Before the bridges: each rail col 2 to col 60; if no beep, find the break
+break must lie between col 29 and 33
+Each rail from column 2 to column 60 (bridges W19-W22 fitted)
+beep
+ESP32 VIN (b6) to the 5V rail; any 12 V point to any breadboard hole
+no beep
+Q1 2N2222A (ALJ, E-B-C; flat face to you, legs down): diode test, red on the middle leg
+0.6-0.7 V to both = B
+Q1 E vs C: meter hFE socket (NPN) or the ALJ datasheet
+higher hFE (~100-300) = right E/C
+D1 1N5822 on diode test, red on anode (PB F12), black on band (PB F6)
+0.2-0.4 V; reversed: open
+Level converter: measure the gap between its two pin rows before plugging it in
+0.4 in: HV row g; 0.5 in: row h
+Perfboard: count the holes (24 x 18 expected); the plan uses columns 1-24 and rows A-R only
+at least 24 x 18
+I2C pull-ups (U10 lifted), 20 kOhm range: red on top 3V3 rail, black on SDA col 25, then SCL col 26
+2.2-4.0 kOhm OK; under 2.2: lift U5 pull-ups too
+B. First power - one step at a time (design values; write your reading)
+EXPECT
+MEASURED
+Adapter in, SW1 off: J1 + to -
+12 V nominal (regulated adapter)
+SW1 on, LM2596 output NOT connected, ESP32 not connected yet: adjust LM2596 OUT
+5.00 V before any load
+Fan alone on J2, W27 not yet on the breadboard: J2 pin 3 (tach) to GND
+must be 3.3 V or less - else stop
+Connect W15/W16: bottom rail 5V to GND
+5.0 V
+ESP32 on laptop USB only: top rail 3V3 to GND
+3.3 V
+Probe every ESP32 jumper hole (a11-a17, SDA/SCL buses)
+never above 3.3 V
+Normal start-up from now on: SW1 OFF, plug the USB, then SW1 ON
+fan stays off until the knob has been at zero once
+U3: LV pin and HV pin to GND
+LV 3.3 V, HV 5.0 V
+Servo only: LM2596 U9 (SG90 supply) OUT with nothing connected (adjust), then plug J4
+5.0 V before the servo goes on
+C. Firmware checks
+EXPECT
+MEASURED
+I2C scan at 100 kHz
+0x40 INA219, 0x76 + 0x77 BMP280 pair, 0x27 or 0x3F LCD, 0x68 MPU6050 (if fitted)
+Airspeed pair: fan stopped for 10 s after start-up, then read dp_Pa / v_dp_mps (serial)
+dp near 0 Pa, v_dp 0; no 0x2000 / 0x4000 flag
+Device missing from the scan
+re-check its 4 leads; R4/R5, R10/R11 stay off
+Knob fully anticlockwise / clockwise (GPIO34)
+about 0 V / 3.3 V; fan off until knob was at zero
+Fan speed with knob; INA219 current at full speed
+rises smoothly; at most 0.33 A (fan rating)
+Tach: RPM = 60 x f / PPR, PPR = 2 assumed
+compare with a phone strobe / tachometer
+Ambient NTC on GPIO35 at room temperature
+about 1.65 V at 25 C; then 2-point calibration
+HX711: press the sting lightly
+reading changes; clock 6 us high / 6 us low (at least 5 us), under 50 us
+SW1 OFF, USB in: serial / LCD status
+12 V reported off (INA219 < 10 V); fan off; no error loop
+SW1 OFF, USB in: U3 LV pins with a meter
+3.3 V side stays at 3.3 V logic (no back-feed from 5V_AUX)
+Knob at 5-10 %: fan PWM pin (J2 pin 4) duty / fan speed
+fan turns slowly and steadily (about 5-10 % duty)
+Servo only: sweep it from GPIO18 (3.3 V signal; bench-check - not guaranteed by the SG90 listing)
+moves, no ESP32 reset
+Unplug USB with the fan running
+fan runs at FULL speed (not safe); SW1 is the stop
+Calibration
+Ambient NTC: uncalibrated error can reach +/-4.9 C from part tolerances (SPICE tolerance study). Calibrate against a reference thermometer at two temperatures before using the readings. RT1 is a HaiWang MF58 10 k, B = 3950 K. The heated probe stays
+HOLD (do not build).
+ENR206 wind tunnel  |  Wiring guide  |  generated from design/electrical_connections.csv
+Bring-up
+Page 27 of 27
