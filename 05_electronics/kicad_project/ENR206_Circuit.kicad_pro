@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "filename": "ENR206_Circuit.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "single_global_label": "warning",
+      "four_way_junction": "warning",
+      "simulation_model_issue": "warning",
+      "footprint_filter": "warning"
+    }
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "page_layout_descr_file": "ENR206_drawing_sheet.kicad_wks"
+  },
+  "sheets": [
+    [
+      "655e4ac6-a81b-52ff-9c48-828432cc2b0c",
+      "Root"
+    ],
+    [
+      "00495b05-840d-5b0b-9ecc-517c59d0127b",
+      "Power input, 5 V rail and fan control"
+    ],
+    [
+      "d639686e-baca-593b-bdb3-d6e7d118166a",
+      "ESP32 controller, LCD, load cell and speed knob"
+    ],
+    [
+      "f98d2865-fcdb-518d-a061-044b3ccd52ff",
+      "I2C sensors and NTC temperature channels"
+    ],
+    [
+      "c025dc00-eb75-593d-94e2-1b1440ea7a14",
+      "Optional SG90 servo interface"
+    ]
+  ],
+  "text_variables": {}
+}

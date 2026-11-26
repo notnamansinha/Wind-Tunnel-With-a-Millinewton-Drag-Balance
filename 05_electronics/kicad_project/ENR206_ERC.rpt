@@ -1,0 +1,17 @@
+ERC report (2026-10-31T14:23:03, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /Power input, 5 V rail and fan control/
+
+***** Sheet /ESP32 controller, LCD, load cell and speed knob/
+
+***** Sheet /I2C sensors and NTC temperature channels/
+
+***** Sheet /Optional SG90 servo interface/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - None

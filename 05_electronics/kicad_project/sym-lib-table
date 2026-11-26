@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ENR")(type "KiCad")(uri "${KIPRJMOD}/ENR.kicad_sym")(options "")(descr "ENR206 module and circuit symbols"))
+)

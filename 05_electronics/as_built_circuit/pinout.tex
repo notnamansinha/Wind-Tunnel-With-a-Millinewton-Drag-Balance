@@ -1,0 +1,46 @@
+\PassOptionsToPackage{gray}{xcolor}
+% ESP32 DevKit V1 (30 pin) - pins used in the as-built tunnel
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{tikz}
+\definecolor{cB}{HTML}{000000}
+\definecolor{cO}{HTML}{000000}
+\definecolor{cA}{HTML}{000000}
+\definecolor{ink2}{HTML}{000000}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[font=\footnotesize]
+% board
+\draw[thick, rounded corners=3pt, fill=black!4] (0,0) rectangle (3.8,8.4);
+\draw[fill=black!15] (1.3,7.0) rectangle (2.5,8.25);
+\node[font=\tiny, align=center] at (1.9,7.6) {ESP32-\\WROOM-32};
+\draw[fill=black!25] (1.55,-0.15) rectangle (2.25,0.35);
+\node[font=\tiny] at (1.9,0.55) {USB};
+\node[font=\small\bfseries, align=center, rotate=90] at (1.9,3.6) {ESP32 DevKit V1};
+% left column, top to bottom
+\foreach \i/\p/\u/\c in {
+  0/EN/{}/ink2, 1/VP (36)/{}/ink2, 2/VN (39)/{}/ink2, 3/D34/{tied to GND (no knob)}/ink2,
+  4/D35/{NTC divider (ADC1 ch 7)}/cA!70!black, 5/D32/{}/ink2, 6/D33/{HX711 DT via U3 LV2}/cB, 7/D25/{not used (no PWM wire)}/ink2,
+  8/D26/{HX711 SCK via U3 LV3}/cB, 9/D27/{fan tach, 10 k$\Omega$ pull-up}/cO, 10/D14/{}/ink2, 11/D12/{}/ink2,
+  12/D13/{}/ink2, 13/GND/{common ground}/black, 14/VIN/{not used}/ink2}{
+  \pgfmathsetmacro{\y}{7.8-0.5*\i}
+  \fill (0,\y) circle (1.6pt);
+  \node[anchor=west, font=\scriptsize] at (0.12,\y) {\p};
+  \ifx\u\empty\else \draw[\c, thick] (0,\y) -- (-0.5,\y); \node[anchor=east, text=\c, font=\scriptsize] at (-0.55,\y) {\u}; \fi
+}
+% right column, top to bottom
+\foreach \i/\p/\u/\c in {
+  0/D23/{}/ink2, 1/D22/{SCL, I$^2$C bus 1}/cB, 2/TX0/{USB serial}/ink2, 3/RX0/{USB serial}/ink2,
+  4/D21/{SDA, I$^2$C bus 1}/cB, 5/D19/{}/ink2, 6/D18/{}/ink2, 7/D5/{}/ink2,
+  8/TX2 (17)/{SCL2, BMP180 \#2}/cB, 9/RX2 (16)/{SDA2, BMP180 \#2}/cB, 10/D4/{spare for HX711 DT}/ink2, 11/D2/{on-board blue LED}/ink2,
+  12/D15/{}/ink2, 13/GND/{common ground}/black, 14/3V3/{3.3 V to all sensors}/cO}{
+  \pgfmathsetmacro{\y}{7.8-0.5*\i}
+  \fill (3.8,\y) circle (1.6pt);
+  \node[anchor=east, font=\scriptsize] at (3.68,\y) {\p};
+  \ifx\u\empty\else \draw[\c, thick] (3.8,\y) -- (4.3,\y); \node[anchor=west, text=\c, font=\scriptsize] at (4.35,\y) {\u}; \fi
+}
+\end{tikzpicture}
+\end{document}

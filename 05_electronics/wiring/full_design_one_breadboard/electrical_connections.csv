@@ -1,0 +1,129 @@
+ref,part,value_or_model,pin,pin_label,function,net,status,notes
+J1,DC barrel jack to screw terminal (female),5.5 x 2.1 mm centre-positive,1,+ (centre),12 V adapter positive,12V_RAW,OK,"Adapter: RIVER FOX 12 V / 2 A, 5.5 x 2.1 mm. Check centre-positive with a meter before connecting (D1 blocks a reversed adapter)."
+J1,DC barrel jack to screw terminal (female),5.5 x 2.1 mm centre-positive,2,- (sleeve),Adapter ground,GND,OK,
+F1,Glass fuse in a PCB 5x20 fuse holder with lid (on the 5x7 cm perfboard),1 A 5 x 20 mm,1,IN,Fuse input,12V_RAW,OK,"PCB 5x20 holder with lid on the perfboard (perfboard pins B3 / B12; CAD X 602.2-629.2, Y 115.3-124.8, Z 12.6 (body 27 x 9.5 x 14)). 3 fuses bought: 1 fitted + 2 spares. Write down the end-cap marking (F1A or T1A)."
+F1,Glass fuse in a PCB 5x20 fuse holder with lid (on the 5x7 cm perfboard),1 A 5 x 20 mm,2,OUT,Fuse output,12V_FUSED,OK,
+D1,Schottky diode (reverse-polarity protection),1N5822 3 A 40 V axial,A,Anode,From fuse,12V_FUSED,OK,"Blocks a reversed adapter; ~0.4 V drop. Axial on the perfboard F12 / F6 (CAD X 607.1-616.6, Y 107.2-112.5, Z 12.6 (body 9.5 x 5.3 x 5.3)). Leads ~1.3 mm: open the two holes if they do not fit."
+D1,Schottky diode (reverse-polarity protection),1N5822 3 A 40 V axial,K,Cathode (band),To switch,12V_PROT,OK,
+SW1,Rocker switch SPST,KCD1-101,1,COM,Master switch input,12V_PROT,OK,"Hardware OFF for fan, 5 V rail and the optional servo supply. ESP32 stays on USB. Confirm the DC rating on the switch body."
+SW1,Rocker switch SPST,KCD1-101,2,NO,Master switch output,12V_SW,OK,
+C1,Electrolytic capacitor,Rubycon 100 uF 25 V,+,+,12 V bulk decoupling near fan header,12V_SW,OK,Observe polarity (stripe = -)
+C1,Electrolytic capacitor,Rubycon 100 uF 25 V,-,-,,GND,OK,
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),VCC,VCC,Logic supply 3.3 V,3V3,OK,I2C address 0x40 (A0=A1=GND default)
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),GND,GND,,GND,OK,
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),SCL,SCL,I2C clock,I2C_SCL_3V3,OK,
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),SDA,SDA,I2C data,I2C_SDA_3V3,OK,
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),VIN+,VIN+,High-side shunt input (from switch),12V_SW,OK,Fan branch only so power = fan power
+U7,INA219 current/power module (CJMCU-219),INA219 + 0.1 ohm shunt (R100),VIN-,VIN-,High-side shunt output (to fan +12 V),12V_FAN,OK,
+J2,Fan header (4-pin male strip),2.54 mm 1x4,1,GND,Fan ground (black),GND,OK,Standard 4-pin PWM fan pinout; confirm keyed plug orientation
+J2,Fan header (4-pin male strip),2.54 mm 1x4,2,+12V,Fan supply (yellow on most fans),12V_FAN,OK,Do not PWM this line
+J2,Fan header (4-pin male strip),2.54 mm 1x4,3,TACH,Open-collector tach output (green),FAN_TACH,OK,PPR assumed 2 until measured
+J2,Fan header (4-pin male strip),2.54 mm 1x4,4,PWM,25 kHz PWM control input (blue),FAN_PWM,OK,Fan has internal pull-up; Q1 sinks it
+FAN1,Arctic P12 Pro 120 mm PWM fan,ACFAN00305A 12 V 0.33 A,1-4,4-pin plug,Plugs onto J2,(J2),OK,600-3000 rpm; stops below ~5 % PWM
+U2,"LM2596 buck module U2 - 5V_AUX (1 of 2 bought)",LM2596S-ADJ,IN+,IN+,Buck input,12V_SW,OK,Set output to 5.00 V with a meter BEFORE connecting loads
+U2,"LM2596 buck module U2 - 5V_AUX (1 of 2 bought)",LM2596S-ADJ,IN-,IN-,,GND,OK,
+U2,"LM2596 buck module U2 - 5V_AUX (1 of 2 bought)",LM2596S-ADJ,OUT+,OUT+,5 V auxiliary rail,5V_AUX,OK,Feeds LCD backpack / HX711 / converter HV side (not the servo: LM2596 U9 is the optional SG90 supply)
+U2,"LM2596 buck module U2 - 5V_AUX (1 of 2 bought)",LM2596S-ADJ,OUT-,OUT-,,GND,OK,
+Q1,NPN transistor,"2N2222A TO-92 (ALJ, E-B-C)",E,E,Emitter to ground,GND,OK,"ALJ 2N2222A pinout E-B-C: flat face toward you, legs down: E, B, C. Confirm B with the meter diode test."
+Q1,NPN transistor,"2N2222A TO-92 (ALJ, E-B-C)",B,B,Base,Q1_BASE,OK,
+Q1,NPN transistor,"2N2222A TO-92 (ALJ, E-B-C)",C,C,Collector sinks fan PWM pin (open collector),FAN_PWM,OK,Inverts: GPIO HIGH = fan PWM LOW
+R1,"Resistor, metal film",1 k,1,1,Base series resistor,ESP_PWM,OK,
+R1,"Resistor, metal film",1 k,2,2,,Q1_BASE,OK,
+R2,"Resistor, metal film",10 k,1,1,Base pull-down (Q1 off during boot),Q1_BASE,OK,
+R2,"Resistor, metal film",10 k,2,2,,GND,OK,
+R3,"Resistor, metal film",10 k,1,1,Tach pull-up to 3.3 V (never 5/12 V),3V3,OK,
+R3,"Resistor, metal film",10 k,2,2,,FAN_TACH,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,3V3,3V3,3.3 V regulator output (supplies 3.3 V sensors),3V3,OK,Owned DevKit V1 30-pin (micro-USB). Pin map valid for the classic ESP32 only (not C3/S3): check the silkscreen against the guide.
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,GND,GND,Common ground,GND,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,USB,USB,Power + serial from laptop,USB_5V,OK,Do NOT feed VIN from the 5 V rail at the same time
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D21,GPIO21,I2C SDA,I2C_SDA_3V3,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D22,GPIO22,I2C SCL,I2C_SCL_3V3,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D25,GPIO25,Fan PWM 25 kHz (LEDC),ESP_PWM,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D27,GPIO27,Fan tach pulse input (PCNT/interrupt),FAN_TACH,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D34,GPIO34,Knob ADC1_CH6 (input only),POT_ADC,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D26,GPIO26,HX711 SCK (via converter),HX_SCK_3V3,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D33,GPIO33,HX711 DT (via converter),HX_DT_3V3,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D35,GPIO35,Ambient NTC ADC1_CH7 (input only),NTC_AMB,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D32,GPIO32,Heated-probe ADC1_CH4,NTC_HEAT,OK,
+U1,"ESP32 DevKit V1 30-pin, micro-USB (classic ESP32-WROOM-32, owned)",ESP32,D18,GPIO18,"Optional servo signal (3.3 V, direct)",SERVO_3V3,OPTIONAL,Drives the SG90 signal directly at 3.3 V (no level converter)
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,LV,LV,Low-voltage reference 3.3 V,3V3,OK,Measure the pin-row spacing (0.4 or 0.5 in) before plugging it into the breadboard
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,HV,HV,High-voltage reference 5 V,5V_AUX,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,GND_LV,GND,,GND,OK,Both GND pins to common ground
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,GND_HV,GND,,GND,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,LV1,LV1,SDA 3.3 V side,I2C_SDA_3V3,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,HV1,HV1,SDA 5 V side (LCD),LCD_SDA_5V,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,LV2,LV2,SCL 3.3 V side,I2C_SCL_3V3,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,HV2,HV2,SCL 5 V side (LCD),LCD_SCL_5V,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,LV3,LV3,HX711 DT 3.3 V side,HX_DT_3V3,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,HV3,HV3,HX711 DT 5 V side,HX_DT_5V,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,LV4,LV4,HX711 SCK 3.3 V side,HX_SCK_3V3,OK,
+U3,"4-channel bidirectional logic level converter, 10 k pull-ups (one board)",BSS138 4-ch,HV4,HV4,HX711 SCK 5 V side,HX_SCK_5V,OK,
+DS1,16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned),JHD162A + PCF8574 (0x27 / 0x3F),GND,GND,,GND,OK,Backpack has its own I2C pull-ups (R10/R11 stay off). Address 0x27 (PCF8574) or 0x3F (PCF8574A): firmware scans both.
+DS1,16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned),JHD162A + PCF8574 (0x27 / 0x3F),VCC,VCC,5 V supply,5V_AUX,OK,
+DS1,16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned),JHD162A + PCF8574 (0x27 / 0x3F),SDA,SDA,I2C data 5 V side,LCD_SDA_5V,OK,
+DS1,16x2 LCD JHD162A with black MH PCF8574 I2C backpack (owned),JHD162A + PCF8574 (0x27 / 0x3F),SCL,SCL,I2C clock 5 V side,LCD_SCL_5V,OK,
+RV1,Rotary potentiometer (speed knob),10 k pot,1,CCW end,Knob fully anticlockwise = 0 V,GND,OK,Linear (B10K) taper expected - check the marking
+RV1,Rotary potentiometer (speed knob),10 k pot,2,Wiper,Speed demand 0-3.3 V,POT_ADC,OK,
+RV1,Rotary potentiometer (speed knob),10 k pot,3,CW end,Knob fully clockwise = 3.3 V,3V3,OK,
+C3,Ceramic capacitor (Murata),100 nF (0.1 uF),1,1,Knob ADC filter,POT_ADC,OK,
+C3,Ceramic capacitor (Murata),100 nF (0.1 uF),2,2,,GND,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,VCC,VCC,Supply 5 V from 5V_AUX (higher bridge excitation),5V_AUX,OK,"Header VCC / SCK / DT / GND. Foam-taped vertically to the inside of the +Y balance-box wall M28 (X 300-334, Y 31-35, Z 12-33, header toward +X); 4 x 30 cm M-F jumpers leave through the M28 cable hole next to it (X 341, Y 38, Z 42.5)."
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,GND,GND,,GND,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,DT,DT (DOUT),Data out (5 V side of converter),HX_DT_5V,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,SCK,SCK (PD_SCK),Clock in (5 V side of converter),HX_SCK_5V,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,E+,E+,Bridge excitation +,CELL_E+,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,E-,E-,Bridge excitation -,CELL_E-,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,A+,A+,Bridge signal + (channel A),CELL_A+,OK,
+U4,"HX711 load-cell amplifier module, green, 4-pin header (owned)",HX711,A-,A-,Bridge signal - (channel A),CELL_A-,OK,
+LC1,Bar load cell 1 kg (owned),"1 kg bar, 4-wire",RED,Red (E+),Excitation +,CELL_E+,OK,"Colours of the owned 1 kg cell: red E+, black E-, green A+ (S+), white A- (S-). Cable runs inside the box from the fixed end (Y -67.5) to the HX711 pads, ~15 cm"
+LC1,Bar load cell 1 kg (owned),"1 kg bar, 4-wire",BLK,Black (E-),Excitation -,CELL_E-,OK,
+LC1,Bar load cell 1 kg (owned),"1 kg bar, 4-wire",GRN,Green (A+),Signal +,CELL_A+,OK,
+LC1,Bar load cell 1 kg (owned),"1 kg bar, 4-wire",WHT,White (A-),Signal -,CELL_A-,OK,
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,VCC,VCC,3.3 V,3V3,OK,R3.2: in the sealed P10 pod over the settling-chamber static tap (X 57); p and T for air density + first half of the airspeed pair
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,GND,GND,,GND,OK,
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,SCL,SCL,I2C clock,I2C_SCL_3V3,OK,
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,SDA,SDA,I2C data,I2C_SDA_3V3,OK,
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,CSB,CSB,High = I2C mode,3V3,OK,CSB-VCC link soldered on the back pads (I2C mode); it crosses the SDO-GND link - raise / insulate one
+U5,"BMP280 pressure/temperature module (GY-BMP280, 6-pin, 3.3 V)",BMP280,SDO,SDO,Low = address 0x76,GND,OK,SDO-GND link soldered on the back pads (address 0x76); crosses the CSB-VCC link
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,VCC,VCC,3.3 V,3V3,OK,R3.2: balance box = test-section static (via the Ø8 sting hole); p_settle (U5) - p_test (U10) gives the airspeed
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,GND,GND,,GND,OK,
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,SCL,SCL,I2C clock,I2C_SCL_3V3,OK,4 leads leave the box through the M28 cable hole with the HX711 leads; seal with Blu-Tack
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,SDA,SDA,I2C data,I2C_SDA_3V3,OK,
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,CSB,CSB,High = I2C mode,3V3,OK,CSB-VCC link soldered on the back pads (I2C mode)
+U10,"BMP280 #2 (GY-BMP280, 6-pin, 3.3 V) - airspeed pair, in the balance box",BMP280,SDO,SDO,High = address 0x77,3V3,OK,SDO-VCC link (NOT GND as on U5) = address 0x77; both links go to VCC so they do not cross
+U6,MPU6050 module GY-521 (owned),MPU6050,VCC,VCC,3.3 V,3V3,OPTIONAL,Vibration on fan saddle; axes labelled on board
+U6,MPU6050 module GY-521 (owned),MPU6050,GND,GND,,GND,OPTIONAL,
+U6,MPU6050 module GY-521 (owned),MPU6050,SCL,SCL,I2C clock,I2C_SCL_3V3,OPTIONAL,
+U6,MPU6050 module GY-521 (owned),MPU6050,SDA,SDA,I2C data,I2C_SDA_3V3,OPTIONAL,
+U6,MPU6050 module GY-521 (owned),MPU6050,AD0,AD0,Low = address 0x68,GND,OPTIONAL,GY-521 pulls AD0 low on the module (0x68): no wire needed (W46 not used)
+R4,"Resistor, metal film",4.7 k (DNP),1,1,I2C SDA pull-up - fit only if modules lack pull-ups,3V3,DNP,Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7 k x4 bought: R7 + spares
+R4,"Resistor, metal film",4.7 k (DNP),2,2,,I2C_SDA_3V3,DNP,
+R5,"Resistor, metal film",4.7 k (DNP),1,1,I2C SCL pull-up - fit only if modules lack pull-ups,3V3,DNP,Fit only if the bus has no pull-ups (U3 LV side and the modules already pull up). 4.7 k x4 bought: R7 + spares
+R5,"Resistor, metal film",4.7 k (DNP),2,2,,I2C_SCL_3V3,DNP,
+R10,"Resistor, metal film",4.7 k (DNP),1,1,LCD-side SDA pull-up to 5 V - fit ONLY if the LCD backpack has no pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7),5V_AUX,DNP,DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+R10,"Resistor, metal film",4.7 k (DNP),2,2,,LCD_SDA_5V,DNP,
+R11,"Resistor, metal film",4.7 k (DNP),1,1,LCD-side SCL pull-up to 5 V - fit ONLY if the LCD backpack has no pull-ups; keep LCD wires <= 30 cm (SPICE deck 6/7),5V_AUX,DNP,DNP: the MH backpack has its own pull-ups (plus U3 10 k on the HV side) - leave off. Keep LCD wires <= 30 cm (SPICE deck 6/7)
+R11,"Resistor, metal film",4.7 k (DNP),2,2,,LCD_SCL_5V,DNP,
+R6,"Resistor, metal film",10 k,1,1,Ambient NTC divider top,3V3,OK,Measure actual value for calibration (tolerance unknown)
+R6,"Resistor, metal film",10 k,2,2,,NTC_AMB,OK,
+RT1,"NTC thermistor, glass axial DO-35 (ambient)",HaiWang MF58 10 k B3950,1,1,Ambient NTC,NTC_AMB,OK,"Glass bead through the test-section lid collar at X 274.7, Y -18 (bead ~22 mm below the lid). Beta 3950 K in the firmware"
+RT1,"NTC thermistor, glass axial DO-35 (ambient)",HaiWang MF58 10 k B3950,2,2,,GND,OK,
+C4,Ceramic capacitor (Murata),100 nF (0.1 uF),1,1,Ambient ADC filter,NTC_AMB,OK,
+C4,Ceramic capacitor (Murata),100 nF (0.1 uF),2,2,,GND,OK,
+R7,"Resistor, metal film",4.7 k,1,1,Heater current limit from 12 V,12V_SW,HOLD,Heated probe held until bead power rating is confirmed
+R7,"Resistor, metal film",4.7 k,2,2,,HEAT_NODE,HOLD,
+RT2,NTC thermistor (heated probe),10 k NTC (type HOLD),1,1,Self-heated NTC,HEAT_NODE,HOLD,"Heated probe HOLD (bead power rating unknown). Not bought separately; an MF58 10 k B3950 is the candidate once checked. Lid collar X 289.7, Y 18"
+RT2,NTC thermistor (heated probe),10 k NTC (type HOLD),2,2,,GND,HOLD,
+R8,"Resistor, metal film",47 k,1,1,ADC divider upper,HEAT_NODE,HOLD,
+R8,"Resistor, metal film",47 k,2,2,,NTC_HEAT,HOLD,
+R9,"Resistor, metal film",10 k,1,1,ADC divider lower,NTC_HEAT,HOLD,
+R9,"Resistor, metal film",10 k,2,2,,GND,HOLD,
+C5,Ceramic capacitor (Murata),100 nF (0.1 uF),1,1,Heated ADC filter,NTC_HEAT,HOLD,
+C5,Ceramic capacitor (Murata),100 nF (0.1 uF),2,2,,GND,HOLD,
+U9,"LM2596 buck module U9 - optional SG90 supply (2 of 2 bought)",LM2596S-ADJ,IN+,IN+,Buck input (switched 12 V),12V_SW,OPTIONAL,Only if the SG90 is fitted. Set OUT to 5.0 V with a meter BEFORE connecting the servo; its own module capacitors replace C2 (not bought)
+U9,"LM2596 buck module U9 - optional SG90 supply (2 of 2 bought)",LM2596S-ADJ,IN-,IN-,,GND,OPTIONAL,IN- and OUT- are the same copper on the module
+U9,"LM2596 buck module U9 - optional SG90 supply (2 of 2 bought)",LM2596S-ADJ,OUT+,OUT+,Servo 5 V supply,5V_SERVO,OPTIONAL,
+U9,"LM2596 buck module U9 - optional SG90 supply (2 of 2 bought)",LM2596S-ADJ,OUT-,OUT-,Servo current return,GND,OPTIONAL,Servo current returns here only
+J4,"SG90 micro servo (owned, optional)",SG90,BRN,Brown,Ground,GND,OPTIONAL,"Servo current returns to U9 OUT- through the perfboard servo track, never through the breadboard or load-cell wiring"
+J4,"SG90 micro servo (owned, optional)",SG90,RED,Red,+5 V from LM2596 U9 (optional SG90 supply),5V_SERVO,OPTIONAL,
+J4,"SG90 micro servo (owned, optional)",SG90,ORG,Orange,"PWM 50 Hz, 3.3 V straight from GPIO18",SERVO_3V3,OPTIONAL,Bench-check: a 3.3 V signal is not guaranteed by the SG90 listing

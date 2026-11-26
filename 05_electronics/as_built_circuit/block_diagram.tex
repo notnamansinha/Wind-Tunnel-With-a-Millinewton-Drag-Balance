@@ -1,0 +1,85 @@
+\PassOptionsToPackage{gray}{xcolor}
+% Block diagram of the measurement system (as built, 17 Nov 2026)
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\definecolor{cB}{HTML}{000000}
+\definecolor{cO}{HTML}{000000}
+\definecolor{cA}{HTML}{000000}
+\definecolor{ink}{HTML}{000000}
+\definecolor{ink2}{HTML}{000000}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2.2mm]},
+  q/.style={draw=ink2, rounded corners=2pt, fill=white, align=center, minimum height=10mm, text width=26mm, font=\footnotesize},
+  s/.style={draw=cB, thick, rounded corners=2pt, fill=cB!8, align=center, minimum height=10mm, text width=30mm, font=\footnotesize},
+  c/.style={draw=cA!80!black, thick, rounded corners=2pt, fill=cA!8, align=center, minimum height=10mm, text width=30mm, font=\footnotesize},
+  m/.style={draw=ink, very thick, rounded corners=3pt, fill=cO!10, align=center, text width=30mm, font=\footnotesize},
+  o/.style={draw=cO, thick, rounded corners=2pt, fill=cO!8, align=center, minimum height=10mm, text width=32mm, font=\footnotesize},
+  p/.style={draw=ink2, dashed, rounded corners=2pt, align=center, minimum height=9mm, text width=30mm, font=\footnotesize},
+  lab/.style={font=\scriptsize\itshape, text=ink2},
+  w/.style={->, thick, ink}
+]
+% column headings
+\node[font=\bfseries\small] at (0,1.2)   {Quantity};
+\node[font=\bfseries\small] at (3.6,1.2) {Sensor};
+\node[font=\bfseries\small] at (7.4,1.2) {Signal conditioning};
+\node[font=\bfseries\small] at (11.4,1.2) {Controller};
+\node[font=\bfseries\small] at (15.4,1.2) {Output};
+
+% rows
+\node[q] (qF) at (0,0)    {Drag force on the model (mN)};
+\node[s] (sF) at (3.6,0)  {1 kg bar load cell\\(strain-gauge bridge)};
+\node[c] (cF) at (7.4,0)  {HX711, 24-bit ADC, gain 128\\+ BSS138 level shifter};
+
+\node[q] (qP) at (0,-1.6)   {Static pressure, settling chamber};
+\node[s] (sP) at (3.6,-1.6) {BMP180 \#1 (U5)\\in sealed pod P10};
+\node[c] (cP) at (7.4,-1.6) {on-chip ADC + compensation\\I$^2$C bus 1 (GPIO 21/22)};
+
+\node[q] (qP2) at (0,-3.2)   {Static pressure, balance box};
+\node[s] (sP2) at (3.6,-3.2) {BMP180 \#2 (U10)\\in pod on the box};
+\node[c] (cP2) at (7.4,-3.2) {I$^2$C bus 2\\(GPIO 16/17)};
+
+\node[q] (qT) at (0,-4.8)   {Air temperature};
+\node[s] (sT) at (3.6,-4.8) {NTC 10 k$\Omega$, B 3950\\(lid port)};
+\node[c] (cT) at (7.4,-4.8) {divider with 10 k$\Omega$\\+ 100 nF, ESP32 ADC};
+
+\node[q] (qN) at (0,-6.4)   {Fan speed (rpm)};
+\node[s] (sN) at (3.6,-6.4) {fan tach output\\(2 pulses / turn)};
+\node[c] (cN) at (7.4,-6.4) {10 k$\Omega$ pull-up to 3.3 V\\falling-edge interrupt};
+
+\node[q] (qV) at (0,-8.0)   {Vibration};
+\node[s] (sV) at (3.6,-8.0) {MPU6050\\on the fan saddle};
+\node[c] (cV) at (7.4,-8.0) {I$^2$C bus 1\\RMS over 1 s};
+
+\node[m, minimum height=88mm] (mcu) at (11.4,-4.0) {\textbf{ESP32 DevKit V1}\\[2mm]
+  force = counts / $K$\\[1mm] $\rho = p/(R\,T)$\\[1mm] $\Delta p = p_1 - p_2$\\[1mm] rpm from tach edges\\[1mm]
+  auto-tare when the fan has stopped\\[1mm] CSV line every 0.1 s};
+
+\node[o] (lcd) at (15.4,-1.0) {16$\times$2 LCD (I$^2$C, 5 V)\\rpm, force, speed, $T$};
+\node[o] (pc)  at (15.4,-4.0) {Laptop over USB\\Python logger $\rightarrow$ CSV};
+\node[o] (an)  at (15.4,-7.0) {Analysis: step method,\\$C_D$, airspeed, graphs};
+
+\foreach \a/\b/\c in {qF/sF/cF, qP/sP/cP, qP2/sP2/cP2, qT/sT/cT, qN/sN/cN, qV/sV/cV}{
+  \draw[w] (\a) -- (\b); \draw[w] (\b) -- (\c); \draw[w] (\c.east) -- (\c.east -| mcu.west);
+}
+\draw[w] (mcu.east |- lcd) -- (lcd);
+\draw[w] (mcu.east |- pc) -- (pc);
+\draw[w] (pc) -- (an);
+
+% power
+\node[p] (lab) at (3.6,-10.1) {Lab supply 12.0 V\\(1 A limit)};
+\node[p] (fan) at (0,-10.1)   {Arctic P12 Pro fan\\pulls the air};
+\node[p] (buck) at (7.4,-10.1) {LM2596 buck\\12 V $\rightarrow$ 5.0 V};
+\node[p] (usb) at (11.4,-10.1) {Laptop USB 5 V\\$\rightarrow$ ESP32 3.3 V};
+\draw[->, thick, cO] (lab) -- (fan);
+\draw[->, thick, cO] (lab) -- (buck);
+\draw[->, thick, cO] (buck.south) -- ++(0,-0.55) -| node[pos=0.25, below, lab]{5 V to the LCD, HX711 and level shifter} (17.75,-1.0) -- (lcd.east);
+\draw[->, thick, cO] (usb) -- node[right, lab]{3.3 V to the sensors} (mcu.south);
+\end{tikzpicture}
+\end{document}

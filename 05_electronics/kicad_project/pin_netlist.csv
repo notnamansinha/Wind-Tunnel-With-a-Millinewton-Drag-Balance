@@ -1,0 +1,123 @@
+sheet,ref,pin,pin_label,net,status
+01_Power_and_Fan.kicad_sch,J1,1,+ (centre),12V_RAW,OK
+01_Power_and_Fan.kicad_sch,J1,2,- (sleeve),GND,OK
+01_Power_and_Fan.kicad_sch,F1,1,IN,12V_RAW,OK
+01_Power_and_Fan.kicad_sch,F1,2,OUT,12V_FUSED,OK
+01_Power_and_Fan.kicad_sch,D1,A,Anode,12V_FUSED,OK
+01_Power_and_Fan.kicad_sch,D1,K,Cathode (band),12V_PROT,OK
+01_Power_and_Fan.kicad_sch,SW1,1,COM,12V_PROT,OK
+01_Power_and_Fan.kicad_sch,SW1,2,NO,12V_SW,OK
+01_Power_and_Fan.kicad_sch,C1,+,+,12V_SW,OK
+01_Power_and_Fan.kicad_sch,C1,-,-,GND,OK
+01_Power_and_Fan.kicad_sch,U7,VCC,VCC,3V3,OK
+01_Power_and_Fan.kicad_sch,U7,GND,GND,GND,OK
+01_Power_and_Fan.kicad_sch,U7,SCL,SCL,I2C_SCL_3V3,OK
+01_Power_and_Fan.kicad_sch,U7,SDA,SDA,I2C_SDA_3V3,OK
+01_Power_and_Fan.kicad_sch,U7,VIN+,VIN+,12V_SW,OK
+01_Power_and_Fan.kicad_sch,U7,VIN-,VIN-,12V_FAN,OK
+01_Power_and_Fan.kicad_sch,J2,1,GND,GND,OK
+01_Power_and_Fan.kicad_sch,J2,2,+12V,12V_FAN,OK
+01_Power_and_Fan.kicad_sch,J2,3,TACH,FAN_TACH,OK
+01_Power_and_Fan.kicad_sch,J2,4,PWM,FAN_PWM,OK
+01_Power_and_Fan.kicad_sch,FAN1,1-4,4-pin plug,(J2),OK
+01_Power_and_Fan.kicad_sch,U2,IN+,IN+,12V_SW,OK
+01_Power_and_Fan.kicad_sch,U2,IN-,IN-,GND,OK
+01_Power_and_Fan.kicad_sch,U2,OUT+,OUT+,5V_AUX,OK
+01_Power_and_Fan.kicad_sch,U2,OUT-,OUT-,GND,OK
+01_Power_and_Fan.kicad_sch,Q1,E,E,GND,OK
+01_Power_and_Fan.kicad_sch,Q1,B,B,Q1_BASE,OK
+01_Power_and_Fan.kicad_sch,Q1,C,C,FAN_PWM,OK
+01_Power_and_Fan.kicad_sch,R1,1,1,ESP_PWM,OK
+01_Power_and_Fan.kicad_sch,R1,2,2,Q1_BASE,OK
+01_Power_and_Fan.kicad_sch,R2,1,1,Q1_BASE,OK
+01_Power_and_Fan.kicad_sch,R2,2,2,GND,OK
+01_Power_and_Fan.kicad_sch,R3,1,1,3V3,OK
+01_Power_and_Fan.kicad_sch,R3,2,2,FAN_TACH,OK
+02_Controller_Display_Force.kicad_sch,U1,3V3,3V3,3V3,OK
+02_Controller_Display_Force.kicad_sch,U1,GND,GND,GND,OK
+02_Controller_Display_Force.kicad_sch,U1,USB,USB,USB_5V,OK
+02_Controller_Display_Force.kicad_sch,U1,D21,GPIO21,I2C_SDA_3V3,OK
+02_Controller_Display_Force.kicad_sch,U1,D22,GPIO22,I2C_SCL_3V3,OK
+02_Controller_Display_Force.kicad_sch,U1,D25,GPIO25,ESP_PWM,OK
+02_Controller_Display_Force.kicad_sch,U1,D27,GPIO27,FAN_TACH,OK
+02_Controller_Display_Force.kicad_sch,U1,D34,GPIO34,POT_ADC,OK
+02_Controller_Display_Force.kicad_sch,U1,D26,GPIO26,HX_SCK_3V3,OK
+02_Controller_Display_Force.kicad_sch,U1,D33,GPIO33,HX_DT_3V3,OK
+02_Controller_Display_Force.kicad_sch,U1,D35,GPIO35,NTC_AMB,OK
+02_Controller_Display_Force.kicad_sch,U1,D32,GPIO32,NTC_HEAT,OK
+02_Controller_Display_Force.kicad_sch,U1,D18,GPIO18,SERVO_3V3,OPTIONAL
+02_Controller_Display_Force.kicad_sch,U3,LV,LV,3V3,OK
+02_Controller_Display_Force.kicad_sch,U3,HV,HV,5V_AUX,OK
+02_Controller_Display_Force.kicad_sch,U3,GND_LV,GND,GND,OK
+02_Controller_Display_Force.kicad_sch,U3,GND_HV,GND,GND,OK
+02_Controller_Display_Force.kicad_sch,U3,LV1,LV1,I2C_SDA_3V3,OK
+02_Controller_Display_Force.kicad_sch,U3,HV1,HV1,LCD_SDA_5V,OK
+02_Controller_Display_Force.kicad_sch,U3,LV2,LV2,I2C_SCL_3V3,OK
+02_Controller_Display_Force.kicad_sch,U3,HV2,HV2,LCD_SCL_5V,OK
+02_Controller_Display_Force.kicad_sch,U3,LV3,LV3,HX_DT_3V3,OK
+02_Controller_Display_Force.kicad_sch,U3,HV3,HV3,HX_DT_5V,OK
+02_Controller_Display_Force.kicad_sch,U3,LV4,LV4,HX_SCK_3V3,OK
+02_Controller_Display_Force.kicad_sch,U3,HV4,HV4,HX_SCK_5V,OK
+02_Controller_Display_Force.kicad_sch,DS1,GND,GND,GND,OK
+02_Controller_Display_Force.kicad_sch,DS1,VCC,VCC,5V_AUX,OK
+02_Controller_Display_Force.kicad_sch,DS1,SDA,SDA,LCD_SDA_5V,OK
+02_Controller_Display_Force.kicad_sch,DS1,SCL,SCL,LCD_SCL_5V,OK
+02_Controller_Display_Force.kicad_sch,RV1,1,CCW end,GND,OK
+02_Controller_Display_Force.kicad_sch,RV1,2,Wiper,POT_ADC,OK
+02_Controller_Display_Force.kicad_sch,RV1,3,CW end,3V3,OK
+02_Controller_Display_Force.kicad_sch,C3,1,1,POT_ADC,OK
+02_Controller_Display_Force.kicad_sch,C3,2,2,GND,OK
+02_Controller_Display_Force.kicad_sch,U4,VCC,VCC,5V_AUX,OK
+02_Controller_Display_Force.kicad_sch,U4,GND,GND,GND,OK
+02_Controller_Display_Force.kicad_sch,U4,DT,DT (DOUT),HX_DT_5V,OK
+02_Controller_Display_Force.kicad_sch,U4,SCK,SCK (PD_SCK),HX_SCK_5V,OK
+02_Controller_Display_Force.kicad_sch,U4,E+,E+,CELL_E+,OK
+02_Controller_Display_Force.kicad_sch,U4,E-,E-,CELL_E-,OK
+02_Controller_Display_Force.kicad_sch,U4,A+,A+,CELL_A+,OK
+02_Controller_Display_Force.kicad_sch,U4,A-,A-,CELL_A-,OK
+02_Controller_Display_Force.kicad_sch,LC1,RED,Red (E+),CELL_E+,OK
+02_Controller_Display_Force.kicad_sch,LC1,BLK,Black (E-),CELL_E-,OK
+02_Controller_Display_Force.kicad_sch,LC1,GRN,Green (A+),CELL_A+,OK
+02_Controller_Display_Force.kicad_sch,LC1,WHT,White (A-),CELL_A-,OK
+03_Sensors.kicad_sch,U5,VCC,VCC,3V3,OK
+03_Sensors.kicad_sch,U5,GND,GND,GND,OK
+03_Sensors.kicad_sch,U5,SCL,SCL,I2C_SCL_3V3,OK
+03_Sensors.kicad_sch,U5,SDA,SDA,I2C_SDA_3V3,OK
+03_Sensors.kicad_sch,U5,CSB,CSB,3V3,OK
+03_Sensors.kicad_sch,U5,SDO,SDO,GND,OK
+03_Sensors.kicad_sch,U6,VCC,VCC,3V3,OPTIONAL
+03_Sensors.kicad_sch,U6,GND,GND,GND,OPTIONAL
+03_Sensors.kicad_sch,U6,SCL,SCL,I2C_SCL_3V3,OPTIONAL
+03_Sensors.kicad_sch,U6,SDA,SDA,I2C_SDA_3V3,OPTIONAL
+03_Sensors.kicad_sch,U6,AD0,AD0,GND,OPTIONAL
+03_Sensors.kicad_sch,R4,1,1,3V3,DNP
+03_Sensors.kicad_sch,R4,2,2,I2C_SDA_3V3,DNP
+03_Sensors.kicad_sch,R5,1,1,3V3,DNP
+03_Sensors.kicad_sch,R5,2,2,I2C_SCL_3V3,DNP
+02_Controller_Display_Force.kicad_sch,R10,1,1,5V_AUX,DNP
+02_Controller_Display_Force.kicad_sch,R10,2,2,LCD_SDA_5V,DNP
+02_Controller_Display_Force.kicad_sch,R11,1,1,5V_AUX,DNP
+02_Controller_Display_Force.kicad_sch,R11,2,2,LCD_SCL_5V,DNP
+03_Sensors.kicad_sch,R6,1,1,3V3,OK
+03_Sensors.kicad_sch,R6,2,2,NTC_AMB,OK
+03_Sensors.kicad_sch,RT1,1,1,NTC_AMB,OK
+03_Sensors.kicad_sch,RT1,2,2,GND,OK
+03_Sensors.kicad_sch,C4,1,1,NTC_AMB,OK
+03_Sensors.kicad_sch,C4,2,2,GND,OK
+03_Sensors.kicad_sch,R7,1,1,12V_SW,HOLD
+03_Sensors.kicad_sch,R7,2,2,HEAT_NODE,HOLD
+03_Sensors.kicad_sch,RT2,1,1,HEAT_NODE,HOLD
+03_Sensors.kicad_sch,RT2,2,2,GND,HOLD
+03_Sensors.kicad_sch,R8,1,1,HEAT_NODE,HOLD
+03_Sensors.kicad_sch,R8,2,2,NTC_HEAT,HOLD
+03_Sensors.kicad_sch,R9,1,1,NTC_HEAT,HOLD
+03_Sensors.kicad_sch,R9,2,2,GND,HOLD
+03_Sensors.kicad_sch,C5,1,1,NTC_HEAT,HOLD
+03_Sensors.kicad_sch,C5,2,2,GND,HOLD
+04_Optional_Servo.kicad_sch,U9,IN+,IN+,12V_SW,OPTIONAL
+04_Optional_Servo.kicad_sch,U9,IN-,IN-,GND,OPTIONAL
+04_Optional_Servo.kicad_sch,U9,OUT+,OUT+,5V_SERVO,OPTIONAL
+04_Optional_Servo.kicad_sch,U9,OUT-,OUT-,GND,OPTIONAL
+04_Optional_Servo.kicad_sch,J4,BRN,Brown,GND,OPTIONAL
+04_Optional_Servo.kicad_sch,J4,RED,Red,5V_SERVO,OPTIONAL
+04_Optional_Servo.kicad_sch,J4,ORG,Orange,SERVO_3V3,OPTIONAL
