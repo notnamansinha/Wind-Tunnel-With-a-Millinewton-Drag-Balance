@@ -116,7 +116,7 @@ def silence_stdout(test: unittest.TestCase) -> io.StringIO:
 def find_wokwi_capture():
     """(path or None, list of folders looked in) for the Wokwi serial capture."""
     candidates = [
-        LOGGER_DIR.parent / "Simulation" / "Wokwi",                        # working tree
+        LOGGER_DIR.parent.parent / "09_simulations" / "3_Wokwi_firmware", LOGGER_DIR.parent / "Simulation" / "Wokwi",                        # working tree
         LOGGER_DIR.parent.parent / "06_Simulations" / "3_Wokwi_firmware",  # hand-over package
         LOGGER_DIR.parent / "06_Simulations" / "3_Wokwi_firmware",
     ]
@@ -806,7 +806,7 @@ class TestAirspeedPair(unittest.TestCase):
 
     def test_firmware_header_matches(self):
         """CSV_HEADER in the .ino must equal FIRMWARE_COLUMNS."""
-        ino = LOGGER_DIR.parent / "ENR206_WindTunnel" / "ENR206_WindTunnel.ino"
+        ino = LOGGER_DIR.parent.parent / "06_firmware" / "NEW_ENR206_WindTunnel" / "NEW_ENR206_WindTunnel.ino"
         if not ino.exists():
             self.skipTest("firmware source not found")
         text = ino.read_text(encoding="utf-8")
