@@ -1,0 +1,62 @@
+ENR206 wind tunnel - what the NEW firmware prints in the serial monitor (115200 baud)
+=====================================================================================
+PREVIEW rendered on the PC (15 Nov 2026) from the firmware's own print code, with MADE-UP sensor
+values (fan ramped 0 -> 60 % over 40 s with 'duty'). It is NOT a measurement. Real output will differ.
+As built: no knob, no INA219, no servo (speed = 'duty <pct>', 'stop'; fan_V / fan_mA / fan_mW always NA),
+two BMP180s (main I2C bus + second bus on GPIO16/17).
+
+Type one of these in the serial monitor and press Enter:
+  view csv    (default after every reset)  one CSV line every 100 ms   - for the laptop logger
+  view dash   text dashboard every 1 s, bar graphs + 40 s history      - for reading by eye
+  view plot   name:value lines every 100 ms                            - Arduino IDE 2 Serial Plotter
+
+-------------------------------------------------------------------------------------------
+1) view csv  - 10 lines per second (header printed at boot and on 'header' / 'view csv')
+-------------------------------------------------------------------------------------------
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags,p_test_Pa,dp_Pa,v_dp_mps
+40000,60.0,1800,60.00,12614,0.057600,100950.0,25.30,24.80,NA,NA,NA,NA,1.1771,0.0260,0x0000,100861.0,88.99,12.00
+40100,60.0,1800,60.00,12631,0.057676,100950.1,25.30,24.80,NA,NA,NA,NA,1.1771,0.0260,0x0000,100861.2,88.90,11.99
+40200,60.0,1800,60.00,12598,0.057526,100950.0,25.30,24.80,NA,NA,NA,NA,1.1771,0.0260,0x0000,100860.9,89.08,12.01
+
+-------------------------------------------------------------------------------------------
+2) view dash - one block per second (scenario 1: sensors fitted, fan at 60 %;
+   scenario 2: no HX711 / BMP180 #2 / MPU yet, NTC open, fan stopped)
+-------------------------------------------------------------------------------------------
+# ================== ENR206 WIND TUNNEL   t = 40.0 s ==================
+# FAN    duty   60.0 %      [############........]  (serial duty)
+# RPM     1800 rpm          [############........]  tach 60.0 Hz, PPR 2 (unverified)
+# AIR    v   12.00 m/s      [############........]  dp 88.99 Pa  rho 1.1771 kg/m3
+# FORCE  F   0.057600 N     [..........|#.........] raw 12614
+# VIB    0.0260 g rms       [#...................]
+# PRESS  settle 100950.0 Pa   test 100861.0 Pa
+# TEMP   NTC 24.80 C   BMP180 25.30 C
+# STATUS 0x0000 all ok
+# HISTORY last 40 s, newest on the right (_.:-=+*#%@ = low..high, ? = no data)
+#   rpm    |_______..::--==+++**##%%@@@@@@@@@@@@@@@@| 0 .. 1800
+#   v m/s  |_______..::--==+++**##%%@@@@@@@@@@@@@@@@| 0.00 .. 12.00
+#   F N    |__________....::--==+*##%@@@@@@@@@@@@@@@| 0.000000 .. 0.057600
+#   vib g  |_______..::--==+++**##%%@@@@@@@@@@@@@@@@| 0.0020 .. 0.0260
+#   T C    |___....::::-----====++++*****####%%%%@@@| 24.6 .. 24.8
+#
+(view plot line for the same moment:)
+duty_pct:60.0,rpm_div100:18.00,v_mps:12.00,dp_Pa:89.0,F_mN:57.600,T_C:24.80,vib_mg:26.0
+
+----- scenario 2 -----
+# ================== ENR206 WIND TUNNEL   t = 12.0 s ==================
+# FAN    duty    0.0 %      [....................]  (stopped - type duty <pct>)
+# RPM        0 rpm          [....................]  tach 0.0 Hz, PPR 2 (unverified)
+# AIR    v      NA m/s      [   no data          ]  dp NA Pa  rho 1.1771 kg/m3  (zero not learnt: fan off ~10 s)
+# FORCE  F         NA N     [   no data           ] raw NA  (HX711 no data)
+# VIB        NA g rms       [   no data          ]
+# PRESS  settle 100950.0 Pa   test NA Pa
+# TEMP   NTC NA C   BMP180 25.30 C
+# STATUS 0x7298 HX_MISSING NO_CAL MPU_MISSING NTC_FAULT TARE_PENDING BMP2_MISSING DP_NOZERO
+# HISTORY last 40 s, newest on the right (_.:-=+*#%@ = low..high, ? = no data)
+#   rpm    |                            ------------| 0 .. 0
+#   v m/s  |                            ????????????| no data
+#   F N    |                            ????????????| no data
+#   vib g  |                            ????????????| no data
+#   T C    |                            ------------| 25.3 .. 25.3
+#
+(view plot line for the same moment:)
+duty_pct:0.0,rpm_div100:0.00,T_C:25.30

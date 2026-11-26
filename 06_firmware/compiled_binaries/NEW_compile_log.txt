@@ -1,0 +1,8 @@
+# NEW_ENR206_WindTunnel compile log - 2026-11-15T20:44:25+05:30 (2x BMP180, no knob / INA219 / servo)
+# arduino-cli (esp32 3.3.12, --warnings all): warnings in the sketch / bmp180.h: none
+Sketch uses 358059 bytes (27%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 26192 bytes (7%) of dynamic memory, leaving 301488 bytes for local variables. Maximum is 327680 bytes.
+# PlatformIO (espressif32 7.0.1 = core 2.0.17): warnings in the sketch / bmp180.h: none
+RAM:   [=         ]   7.5% (used 24492 bytes from 327680 bytes)
+Flash: [===       ]  26.7% (used 349649 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 13.31 seconds =========================

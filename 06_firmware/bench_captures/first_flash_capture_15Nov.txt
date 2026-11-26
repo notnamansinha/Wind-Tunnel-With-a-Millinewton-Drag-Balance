@@ -1,0 +1,150 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+
+# ENR206 wind tunnel firmware (as built 15 Nov 2026, 1 NTC, lab supply) - classic ESP32 DevKit V1
+# Arduino-ESP32 core 2.0.17
+# tach PPR = 2 (UNVERIFIED), PWM 25000 Hz inverted
+# LCD    : found at 0x27
+# BMP280 : MISSING - p, T, rho = NA
+# BMP280b: MISSING (0x77) - p_test, dp, v_dp = NA
+# INA219 : MISSING - fan V/mA/mW = NA, 12 V check off
+# MPU6050: ok (0x68)
+# servo  : disabled - GPIO18 driven LOW[  1668][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+
+# load cell: not calibrated - force = NA (use: cal <counts_per_N>)
+# INTERLOCK: fan stays off until the knob is turned to zero
+# tare: pending - waits for valid HX711 data (lab supply OUTPUT on) with the fan stopped
+# commands: help | tare | cal <counts_per_N> | cal | duty <pct> | auto | i2cscan | header | pzero | servo <deg>
+# views   : view csv (default, for the logger) | view dash (dashboard, 1 s) | view plot (Arduino Serial Plotter)
+# force = (hx_raw - tare offset) / counts_per_N ; NA until cal is set
+# v_dp = sqrt(2 dp / (rho * 1.050)) ; dp zero not learnt yet
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags,p_test_Pa,dp_Pa,v_dp_mps
+# knob at zero: fan control enabled
+1779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+1879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+1979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2479,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2579,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,NA,0x7078,NA,NA,NA
+2679,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+2779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+2879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+2979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3479,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3579,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+3679,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+3779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+3879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+3979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4479,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4579,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0045,0x7078,NA,NA,NA
+4679,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+4779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+4879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+4979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5479,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5579,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0042,0x7078,NA,NA,NA
+5679,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+5779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+# i2c scan: 0x27 0x68 0x77  (3 devices)
+# expected: 0x27/0x3F LCD, 0x40 INA219, 0x68 MPU6050, 0x76 BMP280 (settling), 0x77 BMP280 (balance-box pod)
+5879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+5979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6479,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6579,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+6679,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+6779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+6879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+6979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+7079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+7179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+7279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0037,0x7078,NA,NA,NA
+# ================== ENR206 WIND TUNNEL   t = 7.4 s ==================
+# FAN    duty    0.0 %      [....................]  (knob)
+# RPM        0 rpm          [....................]  tach 0.0 Hz, PPR 2 (unverified)
+# AIR    v      NA m/s      [   no data          ]  dp NA Pa  rho NA kg/m3  (zero not learnt: fan off ~10 s)
+# FORCE  F         NA N     [   no data           ] raw NA  (HX711 no data)
+# POWER      NA mA          [   no data          ]  NA V  NA mW
+# VIB    0.0037 g rms       [....................]
+# PRESS  settle NA Pa   test NA Pa
+# TEMP   NTC 116.15 C   BMP280 NA C
+# STATUS 0x7078 HX_MISSING NO_CAL BMP_MISSING INA_MISSING TARE_PENDING BMP2_MISSING DP_NOZERO
+# HISTORY last 40 s, newest on the right (_.:-=+*#%@ = low..high, ? = no data)
+#   rpm    |                                   -----| 0 .. 0
+#   v m/s  |                                   ?????| no data
+#   F N    |                                   ?????| no data
+#   fan mA |                                   ?????| no data
+#   vib g  |                                   +@+*_| 0.0037 .. 0.0045
+#   T C    |                                   -----| 116.1 .. 116.1
+#
+# ================== ENR206 WIND TUNNEL   t = 8.4 s ==================
+# FAN    duty    0.0 %      [....................]  (knob)
+# RPM        0 rpm          [....................]  tach 0.0 Hz, PPR 2 (unverified)
+# AIR    v      NA m/s      [   no data          ]  dp NA Pa  rho NA kg/m3  (zero not learnt: fan off ~10 s)
+# FORCE  F         NA N     [   no data           ] raw NA  (HX711 no data)
+# POWER      NA mA          [   no data          ]  NA V  NA mW
+# VIB    0.0038 g rms       [....................]
+# PRESS  settle NA Pa   test NA Pa
+# TEMP   NTC 116.15 C   BMP280 NA C
+# STATUS 0x7078 HX_MISSING NO_CAL BMP_MISSING INA_MISSING TARE_PENDING BMP2_MISSING DP_NOZERO
+# HISTORY last 40 s, newest on the right (_.:-=+*#%@ = low..high, ? = no data)
+#   rpm    |                                  ------| 0 .. 0
+#   v m/s  |                                  ??????| no data
+#   F N    |                                  ??????| no data
+#   fan mA |                                  ??????| no data
+#   vib g  |                                  +@+*_.| 0.0037 .. 0.0045
+#   T C    |                                  ------| 116.1 .. 116.1
+#
+# ================== ENR206 WIND TUNNEL   t = 9.4 s ==================
+# FAN    duty    0.0 %      [....................]  (knob)
+# RPM        0 rpm          [....................]  tach 0.0 Hz, PPR 2 (unverified)
+# AIR    v      NA m/s      [   no data          ]  dp NA Pa  rho NA kg/m3  (zero not learnt: fan off ~10 s)
+# FORCE  F         NA N     [   no data           ] raw NA  (HX711 no data)
+# POWER      NA mA          [   no data          ]  NA V  NA mW
+# VIB    0.0046 g rms       [....................]
+# PRESS  settle NA Pa   test NA Pa
+# TEMP   NTC 116.15 C   BMP280 NA C
+# STATUS 0x7078 HX_MISSING NO_CAL BMP_MISSING INA_MISSING TARE_PENDING BMP2_MISSING DP_NOZERO
+# HISTORY last 40 s, newest on the right (_.:-=+*#%@ = low..high, ? = no data)
+#   rpm    |                                 -------| 0 .. 0
+#   v m/s  |                                 ???????| no data
+#   F N    |                                 ???????| no data
+#   fan mA |                                 ???????| no data
+#   vib g  |                                 +@+*_.@| 0.0037 .. 0.0046
+#   T C    |                                 -------| 116.1 .. 116.1
+#
+millis,duty_cmd_pct,rpm,tach_hz,hx_raw,force_N_or_NA,p_Pa,T_bmp_C,T_ntc_C,v_heat_mV,fan_V,fan_mA,fan_mW,rho,acc_rms_g,status_flags,p_test_Pa,dp_Pa,v_dp_mps
+9779,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+9879,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+9979,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+10079,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+10179,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+10279,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
+10379,0.0,0,0.00,NA,NA,NA,NA,116.15,NA,NA,NA,NA,NA,0.0043,0x7078,NA,NA,NA
