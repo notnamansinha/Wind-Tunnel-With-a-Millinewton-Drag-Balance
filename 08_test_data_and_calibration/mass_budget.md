@@ -1,3 +1,11 @@
+> **Working notes from the bench, kept as they were written.** Some numbers here are early estimates. The final values are
+> in the main README (Steps 26 to 29): (6.1 ± 0.4) m/s at full fan (3037 rpm), 0.00201 (m/s)/rpm, cube drag 3.96 mN,
+> calibration −293 800 counts per newton. Paths refer to our original project folder. In this repository:
+> `NEW_BringUp_Tests/logs/` is `08_test_data_and_calibration/raw_bench_logs_15-17Nov2026/`; `src/main.cpp` and its
+> `platformio.ini` are in `06_firmware/bring_up_test_firmware/`; `bringup.py`, `analyze.py` and the other bench scripts are in
+> `07_logger_and_analysis/bench_tools/`; `Logger/` is `07_logger_and_analysis/logger/`; `_firmware_backups/` is
+> `06_firmware/history/`; the `NEW_` prefix was dropped from the file names.
+
 # Mass budget - ENR206 desktop wind tunnel (as built)
 
 16 Nov 2026. Data: `NEW_mass_budget.csv` (one row per part, with the basis of every number).

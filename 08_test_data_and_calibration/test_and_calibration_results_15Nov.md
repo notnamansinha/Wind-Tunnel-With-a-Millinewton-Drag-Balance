@@ -1,3 +1,11 @@
+> **Working notes from the bench, kept as they were written.** Some numbers here are early estimates. The final values are
+> in the main README (Steps 26 to 29): (6.1 ± 0.4) m/s at full fan (3037 rpm), 0.00201 (m/s)/rpm, cube drag 3.96 mN,
+> calibration −293 800 counts per newton. Paths refer to our original project folder. In this repository:
+> `NEW_BringUp_Tests/logs/` is `08_test_data_and_calibration/raw_bench_logs_15-17Nov2026/`; `src/main.cpp` and its
+> `platformio.ini` are in `06_firmware/bring_up_test_firmware/`; `bringup.py`, `analyze.py` and the other bench scripts are in
+> `07_logger_and_analysis/bench_tools/`; `Logger/` is `07_logger_and_analysis/logger/`; `_firmware_backups/` is
+> `06_firmware/history/`; the `NEW_` prefix was dropped from the file names.
+
 # ENR206 wind tunnel: test and calibration results (15 Nov 2026, as built)
 
 **Hardware tested:** ESP32 on two breadboards, lab supply at 11.8 V, LM2596 giving 5 V. This build has no knob (D34 is tied to GND), no INA219, no PWM wire (the fan runs at full speed) and no servo.
