@@ -1,4 +1,4 @@
-# Desktop Wind Tunnel With a Millinewton Drag Balance
+# Wind Tunnel With a Millinewton Drag Balance
 
 **The full step-by-step guide on Instructables:** [instructables.com/Desktop-Wind-Tunnel-With-a-Millinewton-Drag-Balanc/](https://www.instructables.com/Desktop-Wind-Tunnel-With-a-Millinewton-Drag-Balanc/)  
 **Demo video (one minute, with sound):** [youtu.be/pgWLS2pkmtU](https://youtu.be/pgWLS2pkmtU)  
