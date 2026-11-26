@@ -1,0 +1,15 @@
+Compiled 27 Nov 2026 from NEW_ENR206_WindTunnel.ino (the as-built firmware, with the 17 Nov fixes)
+PlatformIO, platform espressif32@7.0.1 (Arduino-ESP32 core 2.0.17), board esp32dev, libraries LiquidCrystal_I2C@1.1.4 and Adafruit MPU6050@2.2.9
+
+Easiest: flash the merged image at address 0x0, for example with esptool:
+  python -m esptool --chip esp32 --port COM3 --baud 460800 write_flash 0x0 NEW_ENR206_WindTunnel.merged.bin
+(or the Espressif web flasher: https://espressif.github.io/esptool-js/ , offset 0x0).
+Separate parts, if you prefer: 0x1000 bootloader.bin, 0x8000 partitions.bin, 0xe000 boot_app0.bin, 0x10000 NEW_ENR206_WindTunnel.bin
+Flash settings: dio, 40 MHz, 4 MB. Keep the fan's +12 V lead unplugged while flashing.
+
+SHA-256:
+de7a8f64d68e0e21c8c96dd8cf2523b3dcde51b9da795bc6a802597bc39e1c80 *NEW_ENR206_WindTunnel.bin
+9c5a86c7d58328a74c6198a4dc7a0e9b2493cab0d34c55ca17c1e72aafefef95 *NEW_ENR206_WindTunnel.merged.bin
+f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0 *boot_app0.bin
+3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8 *bootloader.bin
+148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1 *partitions.bin
