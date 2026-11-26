@@ -1,0 +1,7 @@
+# port COM3  cmd 'bmp 10'
+[ 60591][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+BMP,1,ok,BMP,2,MISSING
+BMP,1,T_C,27.5,p_Pa,100917.1,sd_Pa,64.70,n,99,err,0
+BMP,2,T_C,0.0,p_Pa,nan,sd_Pa,nan,n,0,err,0
+DP,p1_minus_p2_Pa,nan,sd_Pa,nan,n,0
+#END bmp

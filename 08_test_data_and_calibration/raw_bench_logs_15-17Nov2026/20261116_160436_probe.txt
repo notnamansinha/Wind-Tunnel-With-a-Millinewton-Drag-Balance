@@ -1,0 +1,3 @@
+# port COM3  cmd 'probe 33'
+PROBE,GPIO33,with_pulldown,0,with_pullup,0,held LOW
+#END probe

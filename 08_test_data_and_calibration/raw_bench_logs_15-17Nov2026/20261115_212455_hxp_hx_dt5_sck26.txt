@@ -1,0 +1,3 @@
+# port COM3  cmd 'hxp 5 26'
+HXPSUM,DT_GPIO5,SCK_GPIO26,reads,0,timeouts,8 (real HX711 data: ~100 ms apart, values vary)
+#END hxp

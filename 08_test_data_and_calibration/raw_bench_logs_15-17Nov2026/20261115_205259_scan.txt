@@ -1,0 +1,6 @@
+# port COM3  cmd 'scan'
+SCAN,main_D21_D22,0x68 0x77 ,2
+SCAN,second_D16_D17,,0
+ID,main_0x77,0x55 (BMP180)
+ID,main_0x68,0x68 (MPU WHO_AM_I)
+#END scan

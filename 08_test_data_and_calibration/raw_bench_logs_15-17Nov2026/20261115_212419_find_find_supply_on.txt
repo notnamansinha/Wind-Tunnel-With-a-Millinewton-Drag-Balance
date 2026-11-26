@@ -1,0 +1,51 @@
+# port COM3  cmd 'find'
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+# ENR206 BRING-UP TEST FIRMWARE (15 Nov 2026) - not the final firmware
+LINE,SDA_D21,1
+LINE,SCL_D22,1
+LINE,SDA2_D16,1
+LINE,SCL2_D17,1
+LINE,HX_DT_D33,0
+LINE,TACH_D27,1
+LINE,D34_mV,142
+LINE,D35_mV,1497
+MPU,whoami,0x68
+# boot: BMP180#1 ok, BMP180#2 ok, MPU ok, LCD answers (not started)
+# commands: lines | scan | ntc | knob | bmp [s] | mpu | lcd | hx [n] | tach [s] | log [s] | all
+READY
+FIND,GPIO2,with_pulldown,0,with_pullup,0,held LOW (wire to GND / unpowered module clamps it)
+FIND,GPIO4,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO5,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO12,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO13,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO14,with_pulldown,1,with_pullup,0,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO15,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO16,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO17,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO18,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO19,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO23,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO25,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO32,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+PAIR,SDA_GPIO5,SCL_GPIO14,0x77,-
+PAIR,SDA_GPIO5,SCL_GPIO16,0x77,-
+PAIR,SDA_GPIO5,SCL_GPIO17,0x77,-
+PAIR,SDA_GPIO14,SCL_GPIO5,0x77,-
+PAIR,SDA_GPIO14,SCL_GPIO16,0x77,-
+PAIR,SDA_GPIO14,SCL_GPIO17,0x77,-
+PAIR,SDA_GPIO16,SCL_GPIO5,0x77,FOUND
+PAIR,SDA_GPIO16,SCL_GPIO14,0x77,FOUND
+PAIR,SDA_GPIO16,SCL_GPIO17,0x77,FOUND
+PAIR,SDA_GPIO17,SCL_GPIO5,0x77,-
+PAIR,SDA_GPIO17,SCL_GPIO14,0x77,-
+PAIR,SDA_GPIO17,SCL_GPIO16,0x77,-
+CHIP,ESP32-D0WD-V3,rev,3,flash_MB,4,cores,2
+#END find

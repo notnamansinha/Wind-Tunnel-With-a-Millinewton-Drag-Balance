@@ -1,0 +1,68 @@
+# port COM3  cmd 'all'
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+# ENR206 BRING-UP TEST FIRMWARE (15 Nov 2026) - not the final firmware
+LINE,SDA_D21,1
+LINE,SCL_D22,1
+LINE,SDA2_D16,0
+LINE,SCL2_D17,0
+LINE,HX_DT_D33,0
+LINE,TACH_D27,1
+LINE,D34_mV,142
+LINE,D35_mV,1484
+[   336][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+MPU,whoami,0x68
+# boot: BMP180#1 ok, BMP180#2 MISSING, MPU ok, LCD ok
+# commands: lines | scan | ntc | knob | bmp [s] | mpu | lcd | hx [n] | tach [s] | log [s] | all
+READY
+LINE,SDA_D21,1
+LINE,SCL_D22,1
+LINE,SDA2_D16,1
+LINE,SCL2_D17,1
+LINE,HX_DT_D33,0
+LINE,TACH_D27,1
+LINE,D34_mV,142
+LINE,D35_mV,1488
+SCAN,main_D21_D22,0x27 0x68 0x77 ,3
+SCAN,second_D16_D17,,0
+ID,main_0x77,0x55 (BMP180)
+ID,main_0x68,0x68 (MPU WHO_AM_I)
+NTC,mV,1477.0,R_ohm,8102,T_C,29.81
+KNOB,D34_mV,142.0
+[  1624][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+BMP,1,ok,BMP,2,MISSING
+BMP,1,T_C,27.5,p_Pa,100877.4,sd_Pa,25.67,n,29,err,0
+BMP,2,T_C,0.0,p_Pa,nan,sd_Pa,nan,n,0,err,0
+DP,p1_minus_p2_Pa,nan,sd_Pa,nan,n,0
+MPU,ax_g,1.017,ay_g,-0.082,az_g,-0.036,|a|_g,1.021,rms_mg,3.0,n,200,bad,0
+LCD,ok,0x27 (text written: 'ENR206 BRING-UP' / 'LCD ok 0x27')
+HX,7965,-1
+HX,7965,-1
+HX,7966,-1
+HX,7966,-1
+HX,7966,-1
+HX,7967,-32
+HX,7967,0
+HX,7968,0
+HX,7968,0
+HX,7968,0
+HX,7969,0
+HX,7969,0
+HX,7980,-1
+HX,7980,-1
+HX,7981,-1
+HX,7981,-1
+HX,7981,-1
+HX,7982,-1
+HX,7982,-1
+HX,7982,-1
+HXSUM,n,20,mean,-2.2,sd,7.0,min,-32,max,0,timeouts,0,saturated,13
+TACH,pulses,0,s,3.0,hz,0.00,rpm_ppr2,0,line,1
+#END all

@@ -1,0 +1,23 @@
+# port COM3  cmd 'find'
+FIND,GPIO2,with_pulldown,0,with_pullup,0,held LOW (wire to GND / unpowered module clamps it)
+FIND,GPIO4,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO5,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO12,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO13,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO14,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO15,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO16,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO17,with_pulldown,1,with_pullup,1,PULLED UP externally (wire to a pull-up / powered module)
+FIND,GPIO18,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO19,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO23,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO25,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+FIND,GPIO32,with_pulldown,0,with_pullup,1,open (nothing, or an unpowered module)
+PAIR,SDA_GPIO5,SCL_GPIO16,0x77,-
+PAIR,SDA_GPIO5,SCL_GPIO17,0x77,-
+PAIR,SDA_GPIO16,SCL_GPIO5,0x77,FOUND
+PAIR,SDA_GPIO16,SCL_GPIO17,0x77,FOUND
+PAIR,SDA_GPIO17,SCL_GPIO5,0x77,-
+PAIR,SDA_GPIO17,SCL_GPIO16,0x77,-
+CHIP,ESP32-D0WD-V3,rev,3,flash_MB,4,cores,2
+#END find

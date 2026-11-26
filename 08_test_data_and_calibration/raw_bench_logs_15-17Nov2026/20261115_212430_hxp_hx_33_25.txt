@@ -1,0 +1,11 @@
+# port COM3  cmd 'hxp 33 25'
+HXP,DT_GPIO33,SCK_GPIO25,ms,11309,dt_ms,0,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11310,dt_ms,1,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11310,dt_ms,0,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11321,dt_ms,11,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11321,dt_ms,0,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11322,dt_ms,1,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11332,dt_ms,10,raw,0
+HXP,DT_GPIO33,SCK_GPIO25,ms,11333,dt_ms,1,raw,0
+HXPSUM,DT_GPIO33,SCK_GPIO25,reads,8,timeouts,0 (real HX711 data: ~100 ms apart, values vary)
+#END hxp

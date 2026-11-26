@@ -1,0 +1,3 @@
+# port COM3  cmd 'ntc'
+NTC,mV,1418.4,R_ohm,7538,T_C,31.50
+#END ntc

@@ -1,0 +1,5 @@
+# port COM3  cmd 'try 21 22'
+TRY,SDA_GPIO21,pulled_up,1,SCL_GPIO22,pulled_up,1
+SCAN,try,0x68 0x77 ,2
+ID,try_0x77,0x55
+#END try

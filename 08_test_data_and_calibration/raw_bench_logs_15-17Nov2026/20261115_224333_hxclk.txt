@@ -1,0 +1,3 @@
+# port COM3  cmd 'hxclk 6'
+# HX clock half-period 6 us
+#END hxclk

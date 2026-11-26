@@ -1,0 +1,3 @@
+# port COM3  cmd 'lcd'
+LCD,ok,0x27 (text written: 'ENR206 BRING-UP' / 'LCD ok 0x27')
+#END lcd

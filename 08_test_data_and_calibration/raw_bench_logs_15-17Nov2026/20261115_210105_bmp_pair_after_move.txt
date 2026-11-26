@@ -1,0 +1,6 @@
+# port COM3  cmd 'bmp 10'
+BMP,1,ok,BMP,2,ok
+BMP,1,T_C,29.7,p_Pa,101122.8,sd_Pa,7.25,n,100,err,0
+BMP,2,T_C,29.2,p_Pa,102399.5,sd_Pa,15.63,n,100,err,0
+DP,p1_minus_p2_Pa,-1276.66,sd_Pa,10.74,n,100
+#END bmp

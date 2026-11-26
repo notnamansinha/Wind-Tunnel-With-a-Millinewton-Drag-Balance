@@ -1,0 +1,14 @@
+# port COM3  cmd 'probe 4 5 12 13 14 15 18 19 23 25 32 33'
+PROBE,GPIO4,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO5,with_pulldown,1,with_pullup,1,PULLED UP externally (connected)
+PROBE,GPIO12,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO13,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO14,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO15,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO18,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO19,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO23,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO25,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO32,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+PROBE,GPIO33,with_pulldown,0,with_pullup,1,FLOATING (nothing connected)
+#END probe
